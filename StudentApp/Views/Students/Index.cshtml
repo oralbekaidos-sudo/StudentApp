@@ -23,7 +23,14 @@
 @if (Model.TotalCount == 0)
 {
     <div class="alert alert-info">
-        «@Model.SearchString» сұрауы бойынша ештеңе табылмады.
+        @if (string.IsNullOrEmpty(Model.SearchString))
+        {
+            <text>Әзірге бірде-бір студент жоқ.</text>
+        }
+        else
+        {
+            <text>«@Model.SearchString» сұрауы бойынша ештеңе табылмады.</text>
+        }
     </div>
 }
 else

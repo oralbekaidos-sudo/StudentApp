@@ -45,7 +45,7 @@ public class AvatarStorage : IAvatarStorage
         if (string.IsNullOrEmpty(ext) || !Allowed.TryGetValue(ext, out var expectedMime))
             return "Тек .jpg, .jpeg және .png суреттеріне рұқсат етіледі.";
 
-        if (!string.Equals(file.ContentType, expectedMime, StringComparison.OrdinalIgnoreCase))
+        if (!IsAcceptedContentType(file.ContentType, expectedMime))
             return "Файлдың мазмұн түрі (Content-Type) кеңейтіміне сәйкес емес.";
 
         // Кеңейтім мен Content-Type клиенттен келеді, сондықтан файлдың алғашқы байттарын (сигнатурасын) тексереміз
@@ -85,6 +85,18 @@ public class AvatarStorage : IAvatarStorage
         var root = Path.GetFullPath(Path.Combine(_env.WebRootPath, RelativeFolder));
         if (fullPath.StartsWith(root) && File.Exists(fullPath))
             File.Delete(fullPath);
+    }
+
+    // Кейбір браузерлер/клиенттер JPEG үшін стандарттан тыс "image/jpg" не "image/pjpeg" жібереді.
+    // Нақты қорғаныс — сигнатура тексерісі, сондықтан бұл балама атауларды қабылдау қауіпсіз.
+    private static bool IsAcceptedContentType(string? contentType, string expectedMime)
+    {
+        var ct = (contentType ?? string.Empty).Split(';')[0].Trim();
+        if (string.Equals(ct, expectedMime, StringComparison.OrdinalIgnoreCase))
+            return true;
+        return expectedMime == "image/jpeg" &&
+               (ct.Equals("image/jpg", StringComparison.OrdinalIgnoreCase) ||
+                ct.Equals("image/pjpeg", StringComparison.OrdinalIgnoreCase));
     }
 
     private static async Task<bool> HasImageSignatureAsync(IFormFile file, string mime)

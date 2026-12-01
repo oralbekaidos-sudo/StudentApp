@@ -82,7 +82,7 @@ public class StudentsController : Controller
             student.ProfileImagePath = await _avatars.SaveAsync(model.Avatar);
 
         _db.Students.Add(student);
-        await _db.SaveChangesAsync();
+        await SaveOrDiscardImageAsync(student.ProfileImagePath);
         _logger.LogInformation("Студент қосылды: {Id} {Name}", student.Id, student.FullName);
 
         TempData["Message"] = $"«{student.FullName}» қосылды.";
@@ -114,14 +114,15 @@ public class StudentsController : Controller
         }
 
         model.ApplyTo(student);
-        string? oldImage = null;
+        string? oldImage = null, newImage = null;
         if (model.Avatar is { Length: > 0 })
         {
             oldImage = student.ProfileImagePath;
-            student.ProfileImagePath = await _avatars.SaveAsync(model.Avatar);
+            newImage = await _avatars.SaveAsync(model.Avatar);
+            student.ProfileImagePath = newImage;
         }
 
-        await _db.SaveChangesAsync();
+        await SaveOrDiscardImageAsync(newImage);
         _avatars.Delete(oldImage); // ескі сурет тек сәтті сақтаудан кейін өшіріледі
 
         TempData["Message"] = $"«{student.FullName}» өзгертілді.";
@@ -150,6 +151,20 @@ public class StudentsController : Controller
 
         TempData["Message"] = $"«{student.FullName}» жойылды.";
         return RedirectToAction(nameof(Index));
+    }
+
+    // Дерекқорға сақтау сәтсіз болса, жаңа ғана жазылған сурет файлы дискіде "жетім" болып қалмауы үшін өшіріледі
+    private async Task SaveOrDiscardImageAsync(string? newImagePath)
+    {
+        try
+        {
+            await _db.SaveChangesAsync();
+        }
+        catch
+        {
+            _avatars.Delete(newImagePath);
+            throw;
+        }
     }
 
     private async Task ValidateAvatarAsync(StudentFormViewModel model)

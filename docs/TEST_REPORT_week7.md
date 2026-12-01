@@ -49,10 +49,11 @@
 - **Шешімі:** `AccountController.Register` ішінде `HashSet<string>` арқылы бірдей хабарламалар бір рет қосылады;
   техникалық кодтар бұрынғыдай журналға жазылады (`week7/bug2-duplicate-message-after.png`).
 
-### Байқалған ескерту (түзету жоспарланған)
+### Байқалған ескерту (түзетілді)
 - Құрастыру `NU1903/NU1902` ескертулерін береді: транзитивті `SQLitePCLRaw.lib.e_sqlite3 2.1.11` және
   `System.Security.Cryptography.Pkcs 9.0.0` пакеттерінде белгілі осалдық бар. Шешім: EF Core-дың келесі патч
   нұсқасына жаңарту немесе осы пакеттерді түзетілген нұсқамен тікелей `PackageReference` арқылы көрсету.
+- **Түзетілді:** EF Core / Identity пакеттері `10.0.0` → `10.0.15` жаңартылды, `dotnet list package --vulnerable` таза.
 
 ## 3. Production баптаулары
 - `Development`: `UseDeveloperExceptionPage`, миграция іске қосылғанда (`Database:ApplyMigrationsOnStartup = true`).

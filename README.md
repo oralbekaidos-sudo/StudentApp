@@ -3,6 +3,8 @@
 **Студент:** Aidos Oralbek · **Тобы:** ИСК243
 **Пән:** .NET және C# платформасында ақпараттық қосымшаларды әзірлеу
 
+**Репозиторий:** https://github.com/oralbekaidos-sudo/StudentApp
+
 Студенттерді есепке алу веб-қосымшасы: Identity (тіркелу, кіру, Admin/Student рөлдері), CRUD,
 іздеу, пагинация, аватар жүктеу, Production баптаулары.
 
@@ -10,14 +12,14 @@
 | Құрал | Нұсқа |
 |---|---|
 | .NET SDK | 10.0 (`net10.0`) — Visual Studio 2026 / `dotnet --version` ≥ 10.0 |
-| EF Core / Identity | 10.0.0 |
+| EF Core / Identity | 10.0.15 |
 | Дерекқор | SQLite (`studentapp.db`, файл репозиторийге түспейді) |
 | EF құралы | `dotnet tool install --global dotnet-ef` |
 | IIS (міндетті емес) | ASP.NET Core Hosting Bundle 10.0 |
 
 ## Іске қосу (Development)
 ```bash
-git clone https://github.com/<github-user>/StudentApp.git
+git clone https://github.com/oralbekaidos-sudo/StudentApp.git
 cd StudentApp/StudentApp
 dotnet restore
 ```
@@ -61,6 +63,7 @@ Visual Studio-да: `StudentApp.slnx` ашып, профильді таңдаң�
 2. Миграциялар SQL скриптін тексеру: `dotnet ef migrations script --idempotent -o migrate.sql`
 3. Миграцияны қолдану: `dotnet ef database update` (немесе `migrate.sql`)
 4. Release жинағы: `dotnet publish -c Release -o ./publish`
+   (`FolderProfile.pubxml`-да `DeleteExistingFiles=false` — бумадағы `studentapp.db` пен `wwwroot/uploads` өшпейді)
 5. Smoke test: басты бет, кіру, тізім, іздеу, аватар.
 6. **Rollback:** ескі `publish` бумасын және резервтік `.db` көшірмесін қалпына келтіру
    (немесе `dotnet ef database update <алдыңғы_миграция>`).
@@ -77,6 +80,9 @@ Application Pool: **No Managed Code** → пул пайдаланушысына 
 - Аватар: ≤ 2 МБ, тек `.jpg/.jpeg/.png`, Content-Type және файл сигнатурасы (magic bytes) тексеріледі,
   атауы Guid арқылы жаңадан жасалады, `/uploads` үшін `X-Content-Type-Options: nosniff`.
 - Production: `UseExceptionHandler` + `UseHsts` + `UseHttpsRedirection`; Stack Trace тек журналда.
+- `/Home/ThrowTest` (T09) тек `Diagnostics:EnableThrowTest = true` болғанда жұмыс істейді
+  (`StudentApp (Production)` профилінде қосулы), нақты серверде — 404.
+- CDN скрипттері мен стильдері SRI (`integrity`) хэшімен қосылған.
 
 ## Тестілеу
 - 5-апта: [`docs/TEST_PLAN_week5.md`](docs/TEST_PLAN_week5.md)

@@ -28,8 +28,14 @@ public class HomeController : Controller
         return View();
     }
 
-    // 7-апта T09: Production режимінде қатені әдейі туғызу (тек Admin)
+    // 7-апта T09: Production режимінде қатені әдейі туғызу (тек Admin).
+    // Әдепкі бойынша өшірулі: тек Diagnostics:EnableThrowTest = true болса жұмыс істейді
+    // (launchSettings-тағы "StudentApp (Production)" профилінде қосылған), нақты серверде 404.
     [Authorize(Roles = IdentitySeeder.AdminRole)]
-    public IActionResult ThrowTest()
-        => throw new InvalidOperationException("T09 тесті үшін әдейі туғызылған қате.");
+    public IActionResult ThrowTest([FromServices] IConfiguration config)
+    {
+        if (!config.GetValue<bool>("Diagnostics:EnableThrowTest"))
+            return NotFound();
+        throw new InvalidOperationException("T09 тесті үшін әдейі туғызылған қате.");
+    }
 }

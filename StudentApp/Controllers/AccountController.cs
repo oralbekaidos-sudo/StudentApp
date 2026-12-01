@@ -59,7 +59,26 @@ public class AccountController : Controller
         }
 
         // Жаңа пайдаланушыға әдепкі Student рөлі
-        await _userManager.AddToRoleAsync(user, IdentitySeeder.StudentRole);
+        // Рөл жоқ болса (мысалы, seeder миграция қолданылмағандықтан тоқтаса) ерекшелік шығады —
+        // мұндай жағдайда рөлсіз пайдаланушы қалмауы үшін ол жойылады.
+        IdentityResult roleResult;
+        try
+        {
+            roleResult = await _userManager.AddToRoleAsync(user, IdentitySeeder.StudentRole);
+        }
+        catch (InvalidOperationException ex)
+        {
+            _logger.LogError(ex, "Student рөлі табылмады");
+            roleResult = IdentityResult.Failed(new IdentityError { Code = "RoleMissing", Description = ex.Message });
+        }
+        if (!roleResult.Succeeded)
+        {
+            _logger.LogError("Student рөлі берілмеді: {Errors}",
+                string.Join("; ", roleResult.Errors.Select(e => e.Description)));
+            await _userManager.DeleteAsync(user);
+            ModelState.AddModelError(string.Empty, "Тіркелу кезінде сервер қатесі. Кейінірек қайталап көріңіз.");
+            return View(model);
+        }
         _logger.LogInformation("Жаңа пайдаланушы тіркелді: {Email} (Student)", user.Email);
 
         await _signInManager.SignInAsync(user, isPersistent: false);
