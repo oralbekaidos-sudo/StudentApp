@@ -1,0 +1,20 @@
+@model Student
+@{ ViewData["Title"] = Model.FullName; }
+<div class="card col-lg-7">
+    <div class="card-body d-flex gap-4 align-items-center">
+        <partial name="_Avatar" model="Model" view-data='new ViewDataDictionary(ViewData) { ["Size"] = 120 }' />
+        <div>
+            <h3 class="card-title mb-1">@Model.FullName</h3>
+            <p class="mb-1"><b>Мамандығы:</b> @Model.Specialty</p>
+            <p class="mb-1"><b>Тобы:</b> @Model.Group · <b>Курс:</b> @Model.Course</p>
+            <p class="mb-0 text-muted small">@(Model.ProfileImagePath is null ? "Аватар жүктелмеген" : $"Аватар: {Model.ProfileImagePath}")</p>
+        </div>
+    </div>
+</div>
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Тізімге оралу</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Өзгерту</a>
+    }
+</div>

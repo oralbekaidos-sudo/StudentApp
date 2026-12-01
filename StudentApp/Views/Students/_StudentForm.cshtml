@@ -1,0 +1,42 @@
+@model StudentFormViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<input type="hidden" asp-for="Id" />
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Specialty" class="form-label"></label>
+    <input asp-for="Specialty" class="form-control" />
+    <span asp-validation-for="Specialty" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Group" class="form-label"></label>
+        <input asp-for="Group" class="form-control" />
+        <span asp-validation-for="Group" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Course" class="form-label"></label>
+        <input asp-for="Course" class="form-control" type="number" min="1" max="4" />
+        <span asp-validation-for="Course" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Avatar" class="form-label"></label>
+    @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
+    {
+        <div class="mb-2"><img src="@Model.ExistingImagePath" alt="Қазіргі сурет" class="rounded border" width="80" height="80" style="object-fit:cover" /></div>
+    }
+    <input asp-for="Avatar" type="file" class="form-control" accept="image/jpeg,image/png" />
+    <span asp-validation-for="Avatar" class="text-danger"></span>
+    <div class="form-text">Тек JPG/PNG, ең көбі 2 МБ. Файл атауы серверде қайта жасалады.</div>
+</div>

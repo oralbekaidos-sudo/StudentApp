@@ -1,0 +1,7 @@
+body { background: #f7f9fc; }
+.table { background: #fff; }
+.avatar-placeholder {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #dbe4f3; color: #2e5597; font-weight: 600; text-transform: uppercase;
+}
+.object-fit-cover { object-fit: cover; }

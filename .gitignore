@@ -1,0 +1,23 @@
+# Build / IDE
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Publish нәтижесі
+publish/
+**/PublishProfiles/*.pubxml.user
+
+# Дерекқор және құпиялар
+*.db
+*.db-shm
+*.db-wal
+appsettings.Local.json
+secrets.json
+.env
+
+# Пайдаланушы жүктеген файлдар
+StudentApp/wwwroot/uploads/**
+!StudentApp/wwwroot/uploads/avatars/.gitkeep

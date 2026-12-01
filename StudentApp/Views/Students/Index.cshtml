@@ -1,0 +1,81 @@
+@model StudentListViewModel
+@{ ViewData["Title"] = "Студенттер"; var isAdmin = User.IsInRole("Admin"); }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Студенттер тізімі</h2>
+    @if (isAdmin)
+    {
+        <a class="btn btn-success" asp-action="Create">+ Студент қосу</a>
+    }
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3" role="search">
+    <div class="col-md-6">
+        <input type="search" name="searchString" value="@Model.SearchString" class="form-control"
+               placeholder="Аты, тегі немесе мамандығы бойынша іздеу..." maxlength="100" />
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-primary">Іздеу</button></div>
+    @if (!string.IsNullOrEmpty(Model.SearchString))
+    {
+        <div class="col-auto"><a asp-action="Index" class="btn btn-outline-secondary">Тазалау</a></div>
+    }
+</form>
+
+@if (Model.TotalCount == 0)
+{
+    <div class="alert alert-info">
+        «@Model.SearchString» сұрауы бойынша ештеңе табылмады.
+    </div>
+}
+else
+{
+    <p class="text-muted small">
+        Барлығы: @Model.TotalCount · Көрсетілуде: @Model.FirstItemNumber–@Model.LastItemNumber
+        @if (!string.IsNullOrEmpty(Model.SearchString)) { <span>· Іздеу: «@Model.SearchString»</span> }
+    </p>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr><th style="width:60px"></th><th>Тегі, аты</th><th>Мамандығы</th><th>Тобы</th><th>Курс</th><th class="text-end">Әрекет</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model.Items)
+        {
+            <tr>
+                <td><partial name="_Avatar" model="s" view-data='new ViewDataDictionary(ViewData) { ["Size"] = 40 }' /></td>
+                <td><a asp-action="Details" asp-route-id="@s.Id">@s.FullName</a></td>
+                <td>@s.Specialty</td>
+                <td>@s.Group</td>
+                <td>@s.Course</td>
+                <td class="text-end">
+                    @if (isAdmin)
+                    {
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-id="@s.Id">Өзгерту</a>
+                        <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@s.Id">Жою</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <nav aria-label="Беттер">
+        <ul class="pagination">
+            <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageNumber - 1)"
+                   asp-route-searchString="@Model.SearchString">‹ Алдыңғы</a>
+            </li>
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+                <li class="page-item @(p == Model.PageNumber ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@p"
+                       asp-route-searchString="@Model.SearchString">@p</a>
+                </li>
+            }
+            <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                <a class="page-link" asp-action="Index" asp-route-pageNumber="@(Model.PageNumber + 1)"
+                   asp-route-searchString="@Model.SearchString">Келесі ›</a>
+            </li>
+        </ul>
+        <p class="small text-muted">Бет @Model.PageNumber / @Model.TotalPages</p>
+    </nav>
+}
+@* Батырмаларды жасыру — тек UI. Нақты қорғаныс серверде: [Authorize(Roles = "Admin")] *@

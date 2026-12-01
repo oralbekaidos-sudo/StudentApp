@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Қате"; }
+<div class="alert alert-danger">
+    <h2>Кешіріңіз, қате орын алды.</h2>
+    <p>Сұранысты өңдеу кезінде күтпеген қате шықты. Техникалық мәлімет журналға жазылды.</p>
+    @if (ViewData["RequestId"] is string rid)
+    {
+        <p class="small mb-0">Сұраныс нөмірі: <code>@rid</code></p>
+    }
+</div>
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Басты бетке</a>

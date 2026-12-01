@@ -1,0 +1,15 @@
+@model Student
+@{
+    var size = ViewData["Size"] as int? ?? 40;
+    var initials = $"{(Model.FirstName.Length > 0 ? Model.FirstName[0] : ' ')}{(Model.LastName.Length > 0 ? Model.LastName[0] : ' ')}";
+}
+@if (!string.IsNullOrEmpty(Model.ProfileImagePath))
+{
+    <img src="@Model.ProfileImagePath" alt="@Model.FullName" class="rounded-circle object-fit-cover border"
+         width="@size" height="@size" />
+}
+else
+{
+    <span class="avatar-placeholder rounded-circle" style="width:@(size)px;height:@(size)px;font-size:@(size / 2.6)px"
+          title="Сурет жоқ">@initials</span>
+}

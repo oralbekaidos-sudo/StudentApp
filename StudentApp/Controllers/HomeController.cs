@@ -1,0 +1,35 @@
+using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using StudentApp.Data;
+
+namespace StudentApp.Controllers;
+
+public class HomeController : Controller
+{
+    private readonly ILogger<HomeController> _logger;
+
+    public HomeController(ILogger<HomeController> logger) => _logger = logger;
+
+    public IActionResult Index() => View();
+
+    // Production: пайдаланушыға қысқа хабарлама, толық мәлімет — журналға
+    [AllowAnonymous]
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        var feature = HttpContext.Features.Get<IExceptionHandlerPathFeature>();
+        var requestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
+        if (feature?.Error is not null)
+            _logger.LogError(feature.Error, "Өңделмеген қате. Path={Path} RequestId={RequestId}", feature.Path, requestId);
+
+        ViewData["RequestId"] = requestId;
+        return View();
+    }
+
+    // 7-апта T09: Production режимінде қатені әдейі туғызу (тек Admin)
+    [Authorize(Roles = IdentitySeeder.AdminRole)]
+    public IActionResult ThrowTest()
+        => throw new InvalidOperationException("T09 тесті үшін әдейі туғызылған қате.");
+}
