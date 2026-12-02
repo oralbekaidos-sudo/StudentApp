@@ -1,0 +1,24 @@
+@model (List<ChartBar> Bars, string Format, double? Max)
+@{
+    var max = Model.Max ?? (Model.Bars.Count == 0 ? 1 : Model.Bars.Max(b => b.Value));
+    if (max <= 0) max = 1;
+}
+@if (Model.Bars.Count == 0)
+{
+    <p class="text-muted small mb-0">Дерек жоқ.</p>
+}
+else
+{
+    <div class="bars">
+    @foreach (var b in Model.Bars)
+    {
+        // CSS ені мәдениетке тәуелсіз форматта (kk/ru-да ондық бөлгіш үтір болғандықтан)
+        var pct = Math.Max(2, b.Value / max * 100).ToString("0.#", CultureInfo.InvariantCulture);
+        <div class="bar-row">
+            <div class="bar-label" title="@b.Label">@b.Label</div>
+            <div class="bar-track"><div class="bar-fill" style="width:@(pct)%"></div></div>
+            <div class="bar-value">@b.Value.ToString(Model.Format)</div>
+        </div>
+    }
+    </div>
+}

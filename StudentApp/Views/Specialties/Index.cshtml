@@ -1,0 +1,34 @@
+@model List<Specialty>
+@{ ViewData["Title"] = L["Мамандықтар"].Value; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">@L["Мамандықтар"]</h2>
+    <a asp-action="Create" asp-route-facultyId="@ViewBag.FacultyId" class="btn btn-success">+ @L["Қосу"]</a>
+</div>
+<partial name="_Alerts" />
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="facultyId" asp-items="ViewBag.Faculties" class="form-select" onchange="this.form.submit()">
+            <option value="">@L["Барлық факультет"]</option>
+        </select>
+    </div>
+</form>
+<table class="table table-hover align-middle bg-white">
+    <thead class="table-light"><tr><th>Коды</th><th>Мамандық</th><th>Факультет</th><th>Топтар</th><th class="text-end">Әрекет</th></tr></thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Code</td>
+            <td>@s.Name</td>
+            <td>@s.Faculty?.Name</td>
+            <td><a asp-controller="Groups" asp-action="Index" asp-route-specialtyId="@s.Id">@s.Groups.Count</a></td>
+            <td class="text-end text-nowrap">
+                <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-outline-primary btn-sm">@L["Өзгерту"]</a>
+                <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('Өшірілсін бе?')">
+                    <button class="btn btn-outline-danger btn-sm">@L["Жою"]</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

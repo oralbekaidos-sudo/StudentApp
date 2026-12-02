@@ -1,0 +1,18 @@
+@model ArchiveViewModel
+@{ ViewData["Title"] = "Мұрағатқа жіберу"; }
+<h2>Мұрағатқа жіберу</h2>
+<p>«<b>@Model.FullName</b>» (@Model.GroupName) белсенді тізімнен алынады. Бағалары мен қатысуы сақталады, кейін қайтаруға болады.</p>
+<form asp-action="Archive" method="post" class="col-lg-5">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="FullName" />
+    <input type="hidden" asp-for="GroupName" />
+    <div class="mb-3">
+        <label asp-for="Reason" class="form-label"></label>
+        <select asp-for="Reason" asp-items="@(new SelectList(ArchiveViewModel.Reasons))" class="form-select">
+            <option value="">— таңдаңыз —</option>
+        </select>
+        <span asp-validation-for="Reason" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-warning">Мұрағатқа жіберу</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Бас тарту</a>
+</form>

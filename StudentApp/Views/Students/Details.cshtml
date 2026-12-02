@@ -1,20 +1,74 @@
 @model Student
-@{ ViewData["Title"] = Model.FullName; }
-<div class="card col-lg-7">
+@{
+    ViewData["Title"] = Model.FullName;
+    var canSeeGrades = ViewBag.CanSeeGrades is true;
+    var grades = ViewBag.Grades as List<(Grade Grade, GradeResult Result)>;
+    var gpa = ViewBag.Gpa as double?;
+    var attendance = ViewBag.AttendancePercent as double?;
+    var isAdmin = User.IsInRole(IdentitySeeder.AdminRole);
+}
+@if (Model.IsArchived)
+{
+    <div class="alert alert-warning">Мұрағатта: <b>@Model.ArchiveReason</b> (@Model.ArchivedAtUtc?.ToLocalTime().ToString("dd.MM.yyyy"))</div>
+}
+<div class="card col-lg-8">
     <div class="card-body d-flex gap-4 align-items-center">
         <partial name="_Avatar" model="Model" view-data='new ViewDataDictionary(ViewData) { ["Size"] = 120 }' />
         <div>
             <h3 class="card-title mb-1">@Model.FullName</h3>
-            <p class="mb-1"><b>Мамандығы:</b> @Model.Specialty</p>
-            <p class="mb-1"><b>Тобы:</b> @Model.Group · <b>Курс:</b> @Model.Course</p>
+            <p class="mb-1"><b>Факультет:</b> @Model.Group?.Specialty?.Faculty?.Name</p>
+            <p class="mb-1"><b>Мамандығы:</b> @Model.Group?.Specialty?.Name</p>
+            <p class="mb-1"><b>Тобы:</b> @Model.Group?.Name · <b>Курс:</b> @Model.Group?.Course</p>
+            @if (isAdmin)
+            {
+                <p class="mb-1"><b>Email:</b> @(Model.Email ?? "—") · <b>Аккаунт:</b> @(Model.UserId is null ? "байланыспаған" : "байланысқан ✓")</p>
+            }
             <p class="mb-0 text-muted small">@(Model.ProfileImagePath is null ? "Аватар жүктелмеген" : $"Аватар: {Model.ProfileImagePath}")</p>
         </div>
     </div>
 </div>
-<div class="mt-3">
+
+@if (canSeeGrades)
+{
+    <div class="row g-3 mt-1 col-lg-8">
+        <div class="col-6"><div class="card stat-card"><div class="card-body"><div class="text-muted small">GPA</div><div class="fs-3 fw-semibold">@(gpa?.ToString("0.00") ?? "—")</div></div></div></div>
+        <div class="col-6"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Қатысу</div><div class="fs-3 fw-semibold">@(attendance is null ? "—" : attendance.Value.ToString("0.#") + "%")</div></div></div></div>
+    </div>
+    @if (grades is { Count: > 0 })
+    {
+        <h5 class="mt-4">Бағалар</h5>
+        <table class="table table-sm col-lg-8 bg-white">
+            <thead class="table-light"><tr><th>Пән</th><th>РК1</th><th>РК2</th><th>Емтихан</th><th>Қорытынды</th><th>Әріп</th></tr></thead>
+            <tbody>
+            @foreach (var (g, r) in grades)
+            {
+                <tr>
+                    <td>@g.TeachingAssignment?.Subject?.Name</td>
+                    <td>@g.Rk1</td><td>@g.Rk2</td><td>@g.Exam</td>
+                    <td>@r.Final?.ToString("0.#")</td>
+                    <td><span class="badge @(r.Letter == "F" ? "bg-danger" : r.IsComplete ? "bg-success" : "bg-secondary")">@r.Letter</span></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}
+
+<div class="mt-3 d-flex gap-2">
     <a asp-action="Index" class="btn btn-secondary">Тізімге оралу</a>
-    @if (User.IsInRole("Admin"))
+    @if (isAdmin && !Model.IsArchived)
     {
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Өзгерту</a>
+        <a asp-action="Archive" asp-route-id="@Model.Id" class="btn btn-outline-warning">Мұрағатқа</a>
+        @if (Model.UserId is null && !string.IsNullOrEmpty(Model.Email))
+        {
+            <form asp-action="Invite" asp-route-id="@Model.Id" method="post">
+                <button class="btn btn-outline-success">Аккаунт ашып, шақыру жіберу</button>
+            </form>
+        }
+    }
+    else if (isAdmin)
+    {
+        <form asp-action="Restore" asp-route-id="@Model.Id" method="post"><button class="btn btn-success">Мұрағаттан қайтару</button></form>
     }
 </div>

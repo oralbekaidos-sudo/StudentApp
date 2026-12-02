@@ -1,0 +1,27 @@
+@model EnableAuthenticatorViewModel
+@{ ViewData["Title"] = "2FA қосу"; }
+<h2>Екі факторлы аутентификацияны қосу</h2>
+<div class="row g-4">
+    <div class="col-md-6">
+        <ol>
+            <li>Телефонға аутентификатор қолданбасын орнатыңыз (Google Authenticator, Microsoft Authenticator, Aegis т.б.).</li>
+            <li>QR кодты сканерлеңіз немесе кілтті қолмен енгізіңіз:<br /><code class="fs-6">@Model.SharedKey</code></li>
+            <li>Қолданба көрсеткен 6 таңбалы кодты төменге жазыңыз.</li>
+        </ol>
+        <form asp-action="EnableAuthenticator" method="post" class="col-sm-8">
+            <div class="mb-3">
+                <label asp-for="Code" class="form-label"></label>
+                <input asp-for="Code" class="form-control" autocomplete="one-time-code" inputmode="numeric" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Растау және қосу</button>
+            <a asp-action="Index" class="btn btn-secondary">Бас тарту</a>
+        </form>
+    </div>
+    <div class="col-md-6 text-center">
+        @if (Model.QrCodeDataUri is not null)
+        {
+            <img src="@Model.QrCodeDataUri" alt="2FA QR коды" width="220" height="220" class="border rounded bg-white p-2" />
+        }
+    </div>
+</div>

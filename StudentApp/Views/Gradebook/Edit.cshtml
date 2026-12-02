@@ -1,0 +1,60 @@
+@model GradebookViewModel
+@{
+    var a = Model.Assignment;
+    ViewData["Title"] = $"Журнал: {a.Subject?.Name} ({a.Group?.Name})";
+}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+    <div>
+        <h2 class="mb-0">@a.Subject?.Name</h2>
+        <div class="text-muted">@a.Group?.Name · @a.AcademicYear, @a.Semester-семестр · @a.Teacher?.FullName · @a.Subject?.Credits кредит</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Export" asp-route-id="@a.Id" class="btn btn-outline-success">⭳ Excel ведомость</a>
+        <a asp-action="Print" asp-route-id="@a.Id" class="btn btn-outline-secondary" target="_blank">🖶 Басып шығару / PDF</a>
+        <a asp-controller="Attendance" asp-action="Take" asp-route-id="@a.Id" class="btn btn-outline-primary">Қатысу</a>
+    </div>
+</div>
+<partial name="_Alerts" />
+<p class="small text-muted">
+    Жіберу рейтингі (ЖР) = (РК1 + РК2) / 2. Қорытынды = ЖР × 0.6 + Емтихан × 0.4.
+    ЖР &lt; 50 — емтиханға жіберілмейді; емтихан &lt; 50 — F.
+</p>
+@if (Model.Rows.Count == 0)
+{
+    <div class="alert alert-info">Бұл топта белсенді студент жоқ.</div>
+}
+else
+{
+<form asp-action="Edit" asp-route-id="@a.Id" method="post">
+    <div class="table-responsive">
+    <table class="table table-sm align-middle bg-white gradebook">
+        <thead class="table-light">
+            <tr><th>№</th><th>Студент</th><th style="width:90px">РК1</th><th style="width:90px">РК2</th><th>ЖР</th><th style="width:90px">Емтихан</th><th>Қорытынды</th><th>Әріп</th><th>Мәртебе</th></tr>
+        </thead>
+        <tbody>
+        @for (var i = 0; i < Model.Rows.Count; i++)
+        {
+            var r = Model.Rows[i];
+            var res = r.Result!;
+            <tr>
+                <td>@(i + 1)</td>
+                <td>
+                    <input type="hidden" name="rows[@i].StudentId" value="@r.StudentId" />
+                    <a asp-controller="Students" asp-action="Details" asp-route-id="@r.StudentId">@r.StudentName</a>
+                </td>
+                <td><input type="number" name="rows[@i].Rk1" value="@r.Rk1" min="0" max="100" class="form-control form-control-sm" /></td>
+                <td><input type="number" name="rows[@i].Rk2" value="@r.Rk2" min="0" max="100" class="form-control form-control-sm" /></td>
+                <td>@res.AdmissionRating?.ToString("0.#")</td>
+                <td><input type="number" name="rows[@i].Exam" value="@r.Exam" min="0" max="100" class="form-control form-control-sm" disabled="@(res.Status == GradeStatus.NotAdmitted && r.Exam is null)" /></td>
+                <td>@res.Final?.ToString("0.#")</td>
+                <td><span class="badge @(res.Letter == "F" ? "bg-danger" : res.IsComplete ? "bg-success" : "bg-secondary")">@res.Letter</span></td>
+                <td class="small @(res.Status is GradeStatus.NotAdmitted or GradeStatus.ExamFailed ? "text-danger" : "text-muted")">@res.StatusText</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+    <button type="submit" class="btn btn-primary">@L["Сақтау"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@L["Артқа"]</a>
+</form>
+}

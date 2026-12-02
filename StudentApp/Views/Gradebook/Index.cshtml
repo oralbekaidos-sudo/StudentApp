@@ -1,0 +1,45 @@
+@model List<TeachingAssignment>
+@{
+    ViewData["Title"] = L["Журнал"].Value;
+    var years = ViewBag.Years as List<string> ?? new();
+    var year = (string)ViewBag.Year;
+    if (!years.Contains(year)) years.Insert(0, year);
+    var isAdmin = User.IsInRole(IdentitySeeder.AdminRole);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">@L["Журнал"] <small class="text-muted fs-6">@(isAdmin ? "барлық пәндер" : "менің пәндерім")</small></h2>
+    <form method="get">
+        <select name="year" class="form-select" onchange="this.form.submit()">
+            @foreach (var y in years) { <option value="@y" selected="@(y == year)">@y</option> }
+        </select>
+    </form>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Бұл оқу жылына пән тағайындалмаған.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+    @foreach (var a in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title mb-1">@a.Subject?.Name</h5>
+                        <span class="badge bg-light text-primary border">@a.Semester-сем.</span>
+                    </div>
+                    <p class="mb-1"><b>@a.Group?.Name</b> · @a.Subject?.Credits кредит</p>
+                    @if (isAdmin) { <p class="small text-muted mb-0">@a.Teacher?.FullName</p> }
+                </div>
+                <div class="card-footer bg-white d-flex flex-wrap gap-1">
+                    <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-primary btn-sm">@L["Бағалар"]</a>
+                    <a asp-controller="Attendance" asp-action="Take" asp-route-id="@a.Id" class="btn btn-outline-primary btn-sm">@L["Қатысу"]</a>
+                    <a asp-controller="Attendance" asp-action="Report" asp-route-id="@a.Id" class="btn btn-outline-secondary btn-sm">@L["Қатысу есебі"]</a>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+}

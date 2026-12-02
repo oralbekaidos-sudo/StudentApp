@@ -1,9 +1,12 @@
 @model Student
-@{ ViewData["Title"] = "Жою"; }
-<h2>Студентті жою</h2>
-<div class="alert alert-warning">«@Model.FullName» (@Model.Group) жазбасын жойғыңыз келе ме?</div>
-<form asp-action="Delete" method="post">
+@{ ViewData["Title"] = "Біржола жою"; }
+<h2>Студентті біржола жою</h2>
+<div class="alert alert-danger">
+    «@Model.FullName» (@Model.Group?.Name) жазбасы, оның <b>бағалары мен қатысу тарихы</b> толық өшіріледі.
+    Бұл әрекетті қайтару мүмкін емес.
+</div>
+<form asp-action="DeletePermanently" method="post">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Иә, жою</button>
-    <a asp-action="Index" class="btn btn-secondary">Бас тарту</a>
+    <button type="submit" class="btn btn-danger">Иә, біржола жою</button>
+    <a asp-action="Index" asp-route-archived="true" class="btn btn-secondary">Бас тарту</a>
 </form>

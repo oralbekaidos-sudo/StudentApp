@@ -1,0 +1,66 @@
+@model Announcement
+@{
+    ViewData["Title"] = L["Жаңа хабарландыру"].Value;
+    var isAdmin = User.IsInRole(IdentitySeeder.AdminRole);
+}
+<h2>@L["Жаңа хабарландыру"]</h2>
+<form asp-action="Create" method="post" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Body" class="form-label"></label>
+        <textarea asp-for="Body" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="Body" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="Audience" class="form-label"></label>
+            <select asp-for="Audience" class="form-select" id="audience">
+                @if (isAdmin)
+                {
+                    <option value="All">Барлығына</option>
+                    <option value="Teachers">Оқытушыларға</option>
+                    <option value="Faculty">Факультетке</option>
+                    <option value="Course">Курсқа</option>
+                }
+                <option value="Group">Топқа</option>
+            </select>
+        </div>
+        @if (isAdmin)
+        {
+            <div class="col-md-4 mb-3 aud aud-Faculty">
+                <label asp-for="FacultyId" class="form-label"></label>
+                <select asp-for="FacultyId" asp-items="ViewBag.Faculties" class="form-select"><option value="">—</option></select>
+                <span asp-validation-for="FacultyId" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-3 aud aud-Course">
+                <label asp-for="Course" class="form-label"></label>
+                <select asp-for="Course" asp-items="Lookups.Courses(Model.Course)" class="form-select"><option value="">—</option></select>
+                <span asp-validation-for="Course" class="text-danger"></span>
+            </div>
+        }
+        <div class="col-md-4 mb-3 aud aud-Group">
+            <label asp-for="GroupId" class="form-label"></label>
+            <select asp-for="GroupId" asp-items="ViewBag.Groups" class="form-select"><option value="">—</option></select>
+            <span asp-validation-for="GroupId" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">@L["Жариялау"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@L["Бас тарту"]</a>
+</form>
+@section Scripts {
+<script>
+    (function () {
+        const sel = document.getElementById('audience');
+        function sync() {
+            document.querySelectorAll('.aud').forEach(el => el.style.display = el.classList.contains('aud-' + sel.value) ? '' : 'none');
+        }
+        sel.addEventListener('change', sync);
+        sync();
+    })();
+</script>
+}

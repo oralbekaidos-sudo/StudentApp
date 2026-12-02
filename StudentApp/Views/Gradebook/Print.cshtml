@@ -1,0 +1,50 @@
+@model GradebookViewModel
+@{
+    Layout = null;
+    var a = Model.Assignment;
+}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="utf-8" />
+    <title>Ведомость — @a.Subject?.Name — @a.Group?.Name</title>
+    <style>
+        body { font-family: "Times New Roman", serif; margin: 2cm; color: #000; }
+        h1 { font-size: 18pt; text-align: center; margin-bottom: 4px; }
+        .meta { margin: 12px 0; line-height: 1.6; }
+        table { width: 100%; border-collapse: collapse; font-size: 11pt; }
+        th, td { border: 1px solid #000; padding: 4px 6px; text-align: center; }
+        td.name { text-align: left; }
+        .sign { margin-top: 40px; display: flex; justify-content: space-between; }
+        .no-print { margin-bottom: 16px; }
+        @@media print { .no-print { display: none; } body { margin: 1cm; } }
+    </style>
+</head>
+<body>
+    <div class="no-print"><button onclick="window.print()">🖶 Басып шығару / PDF сақтау</button></div>
+    <h1>БАҒАЛАУ ВЕДОМОСІ</h1>
+    <div class="meta">
+        <b>Пән:</b> @a.Subject?.Name (@a.Subject?.Credits кредит)<br />
+        <b>Топ:</b> @a.Group?.Name &nbsp; <b>Оқу жылы:</b> @a.AcademicYear, @a.Semester-семестр<br />
+        <b>Оқытушы:</b> @a.Teacher?.FullName
+    </div>
+    <table>
+        <thead><tr><th>№</th><th>Студенттің аты-жөні</th><th>РК1</th><th>РК2</th><th>ЖР</th><th>Емтихан</th><th>Қорытынды</th><th>Әріп</th><th>GPA</th></tr></thead>
+        <tbody>
+        @for (var i = 0; i < Model.Rows.Count; i++)
+        {
+            var r = Model.Rows[i];
+            <tr>
+                <td>@(i + 1)</td><td class="name">@r.StudentName</td>
+                <td>@r.Rk1</td><td>@r.Rk2</td><td>@r.Result!.AdmissionRating?.ToString("0.#")</td>
+                <td>@r.Exam</td><td>@r.Result.Final?.ToString("0.#")</td><td>@r.Result.Letter</td><td>@r.Result.Points?.ToString("0.00")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <div class="sign">
+        <div>Оқытушы: ____________________ / @a.Teacher?.FullName /</div>
+        <div>Күні: @DateTime.Today.ToString("dd.MM.yyyy")</div>
+    </div>
+</body>
+</html>

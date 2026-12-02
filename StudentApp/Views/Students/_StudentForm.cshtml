@@ -3,31 +3,30 @@
 <input type="hidden" asp-for="Id" />
 <div class="row">
     <div class="col-md-6 mb-3">
-        <label asp-for="FirstName" class="form-label"></label>
-        <input asp-for="FirstName" class="form-control" />
-        <span asp-validation-for="FirstName" class="text-danger"></span>
-    </div>
-    <div class="col-md-6 mb-3">
         <label asp-for="LastName" class="form-label"></label>
         <input asp-for="LastName" class="form-control" />
         <span asp-validation-for="LastName" class="text-danger"></span>
     </div>
-</div>
-<div class="mb-3">
-    <label asp-for="Specialty" class="form-label"></label>
-    <input asp-for="Specialty" class="form-control" />
-    <span asp-validation-for="Specialty" class="text-danger"></span>
+    <div class="col-md-6 mb-3">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
 </div>
 <div class="row">
     <div class="col-md-6 mb-3">
-        <label asp-for="Group" class="form-label"></label>
-        <input asp-for="Group" class="form-control" />
-        <span asp-validation-for="Group" class="text-danger"></span>
+        <label asp-for="GroupId" class="form-label"></label>
+        <select asp-for="GroupId" asp-items="Model.Groups" class="form-select">
+            <option value="0">— таңдаңыз —</option>
+        </select>
+        <span asp-validation-for="GroupId" class="text-danger"></span>
+        <div class="form-text">Мамандық пен курс топтан алынады.</div>
     </div>
     <div class="col-md-6 mb-3">
-        <label asp-for="Course" class="form-label"></label>
-        <input asp-for="Course" class="form-control" type="number" min="1" max="4" />
-        <span asp-validation-for="Course" class="text-danger"></span>
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+        <div class="form-text">Студент осы email-мен тіркеліп, оны растаса — аккаунты осы жазбаға байланысады.</div>
     </div>
 </div>
 <div class="mb-3">

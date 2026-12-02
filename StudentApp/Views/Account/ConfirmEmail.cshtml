@@ -1,0 +1,17 @@
+@model bool
+@{ ViewData["Title"] = "Email растау"; }
+@if (Model)
+{
+    <div class="alert alert-success">
+        <h4>Email расталды ✓</h4>
+        <p class="mb-0">Рахмет! Егер деканат сіздің email-ді студент немесе оқытушы жазбасына енгізген болса, аккаунтыңыз оған байланысты.</p>
+    </div>
+    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary">Басты бетке</a>
+}
+else
+{
+    <div class="alert alert-danger">
+        <h4>Сілтеме жарамсыз</h4>
+        <p class="mb-0">Сілтеменің мерзімі өтіп кеткен немесе ол бұрын қолданылған. Профиль бетінен хатты қайта жіберіңіз.</p>
+    </div>
+}

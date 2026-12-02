@@ -1,6 +1,13 @@
-@{ ViewData["Title"] = "Басты бет"; }
-<div class="p-4 bg-light rounded">
-    <h1>StudentApp</h1>
-    <p>ASP.NET Core MVC Capstone жобасы: Identity және рөлдер, CRUD, іздеу, пагинация, аватар жүктеу.</p>
-    <a class="btn btn-primary" asp-controller="Students" asp-action="Index">Студенттер тізімі</a>
+@{ ViewData["Title"] = L["Басты бет"].Value; }
+<div class="p-4 p-md-5 bg-white rounded shadow-sm">
+    <h1 class="display-6">🎓 StudentApp</h1>
+    <p class="lead">@L["Университетке арналған оқу процесін басқару жүйесі"]</p>
+    <ul class="mb-4">
+        <li>@L["Факультет, мамандық, топ құрылымы және студенттер базасы"]</li>
+        <li>@L["Электрондық журнал: РК1, РК2, емтихан, әріптік баға және GPA"]</li>
+        <li>@L["Сабаққа қатысу, сабақ кестесі және хабарландырулар"]</li>
+        <li>@L["Excel импорт/экспорт, ведомость, үш тіл"]</li>
+    </ul>
+    <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">@L["Кіру"]</a>
+    <a class="btn btn-outline-primary btn-lg" asp-controller="Account" asp-action="Register">@L["Тіркелу"]</a>
 </div>

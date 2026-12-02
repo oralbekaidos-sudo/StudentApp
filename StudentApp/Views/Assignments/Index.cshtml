@@ -1,0 +1,61 @@
+@model List<TeachingAssignment>
+@{
+    ViewData["Title"] = L["Пән тағайындау"].Value;
+    var years = ViewBag.Years as List<string> ?? new();
+    var year = (string)ViewBag.Year;
+    if (!years.Contains(year)) years.Insert(0, year);
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">@L["Пән тағайындау"] <small class="text-muted fs-6">(пән + топ + оқытушы)</small></h2>
+    <a asp-action="Create" class="btn btn-success">+ @L["Қосу"]</a>
+</div>
+<partial name="_Alerts" />
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-2">
+        <select name="year" class="form-select" onchange="this.form.submit()">
+            @foreach (var y in years) { <option value="@y" selected="@(y == year)">@y</option> }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="semester" class="form-select" onchange="this.form.submit()">
+            <option value="">@L["Екі семестр"]</option>
+            <option value="1" selected="@(ViewBag.Semester as int? == 1)">1-семестр</option>
+            <option value="2" selected="@(ViewBag.Semester as int? == 2)">2-семестр</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="groupId" asp-items="ViewBag.Groups" class="form-select" onchange="this.form.submit()"><option value="">@L["Барлық топ"]</option></select>
+    </div>
+    <div class="col-md-3">
+        <select name="teacherId" asp-items="ViewBag.Teachers" class="form-select" onchange="this.form.submit()"><option value="">@L["Барлық оқытушы"]</option></select>
+    </div>
+</form>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Бұл оқу жылына пән тағайындалмаған.</div>
+}
+else
+{
+<table class="table table-hover align-middle bg-white">
+    <thead class="table-light"><tr><th>Топ</th><th>Пән</th><th>Кредит</th><th>Оқытушы</th><th>Семестр</th><th class="text-end">Әрекет</th></tr></thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td><b>@a.Group?.Name</b></td>
+            <td>@a.Subject?.Name</td>
+            <td>@a.Subject?.Credits</td>
+            <td>@a.Teacher?.FullName</td>
+            <td>@a.Semester</td>
+            <td class="text-end text-nowrap">
+                <a asp-controller="Gradebook" asp-action="Edit" asp-route-id="@a.Id" class="btn btn-outline-secondary btn-sm">@L["Журнал"]</a>
+                <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-outline-primary btn-sm">@L["Өзгерту"]</a>
+                <form asp-action="Delete" asp-route-id="@a.Id" method="post" class="d-inline" onsubmit="return confirm('Өшірілсін бе?')">
+                    <button class="btn btn-outline-danger btn-sm">@L["Жою"]</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}

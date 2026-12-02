@@ -1,0 +1,83 @@
+@model AttendanceTakeViewModel
+@{
+    var a = Model.Assignment;
+    ViewData["Title"] = $"Қатысу: {a.Subject?.Name} ({a.Group?.Name})";
+    var statuses = Enum.GetValues<AttendanceStatus>();
+    string Label(AttendanceStatus s) => s switch
+    {
+        AttendanceStatus.Present => "Келді", AttendanceStatus.Absent => "Келмеді",
+        AttendanceStatus.Late => "Кешікті", _ => "Себепті"
+    };
+    string Css(AttendanceStatus s) => s switch
+    {
+        AttendanceStatus.Present => "success", AttendanceStatus.Absent => "danger",
+        AttendanceStatus.Late => "warning", _ => "info"
+    };
+    var iso = Model.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var today = DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+    <div>
+        <h2 class="mb-0">Қатысу: @a.Subject?.Name</h2>
+        <div class="text-muted">@a.Group?.Name · @a.Teacher?.FullName</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Report" asp-route-id="@a.Id" class="btn btn-outline-secondary">Қатысу есебі</a>
+        <a asp-controller="Gradebook" asp-action="Edit" asp-route-id="@a.Id" class="btn btn-outline-primary">Бағалар</a>
+    </div>
+</div>
+<partial name="_Alerts" />
+<form method="get" class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label class="form-label">Күні</label>
+        <input type="date" name="date" value="@iso" max="@today" class="form-control" onchange="this.form.submit()" />
+    </div>
+    @if (Model.RecentDates.Count > 0)
+    {
+        <div class="col">
+            <div class="small text-muted mb-1">Соңғы белгіленген күндер:</div>
+            @foreach (var d in Model.RecentDates)
+            {
+                <a asp-action="Take" asp-route-id="@a.Id" asp-route-date="@d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                   class="btn btn-sm @(d == Model.Date ? "btn-primary" : "btn-outline-secondary") mb-1">@d.ToString("dd.MM")</a>
+            }
+        </div>
+    }
+</form>
+@if (Model.Rows.Count == 0)
+{
+    <div class="alert alert-info">Бұл топта белсенді студент жоқ.</div>
+}
+else
+{
+<form asp-action="Take" asp-route-id="@a.Id" method="post">
+    <input type="hidden" name="date" value="@iso" />
+    <div class="mb-2">
+        <button type="button" class="btn btn-sm btn-outline-success" onclick="document.querySelectorAll('input[value=Present]').forEach(r=>r.checked=true)">Барлығы келді</button>
+    </div>
+    <table class="table table-sm align-middle bg-white">
+        <thead class="table-light"><tr><th>№</th><th>Студент</th><th>Мәртебе</th></tr></thead>
+        <tbody>
+        @for (var i = 0; i < Model.Rows.Count; i++)
+        {
+            var r = Model.Rows[i];
+            <tr>
+                <td>@(i + 1)</td>
+                <td><input type="hidden" name="rows[@i].StudentId" value="@r.StudentId" />@r.StudentName</td>
+                <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                    @foreach (var s in statuses)
+                    {
+                        var idAttr = $"r{i}_{s}";
+                        <input type="radio" class="btn-check" name="rows[@i].Status" id="@idAttr" value="@s" checked="@(r.Status == s)" autocomplete="off" />
+                        <label class="btn btn-outline-@Css(s)" for="@idAttr">@Label(s)</label>
+                    }
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">@L["Сақтау"]</button>
+</form>
+}

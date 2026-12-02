@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using StudentApp.Models;
 
 namespace StudentApp.ViewModels;
@@ -16,17 +18,13 @@ public class StudentFormViewModel
     [Display(Name = "Тегі")]
     public string LastName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Мамандығы міндетті"), StringLength(100)]
-    [Display(Name = "Мамандығы")]
-    public string Specialty { get; set; } = string.Empty;
+    [EmailAddress(ErrorMessage = "Email форматы қате"), StringLength(256)]
+    [Display(Name = "Email (аккаунтпен байланыстыру үшін)")]
+    public string? Email { get; set; }
 
-    [Required(ErrorMessage = "Тобы міндетті"), StringLength(20)]
-    [Display(Name = "Тобы")]
-    public string Group { get; set; } = string.Empty;
-
-    [Range(1, 4, ErrorMessage = "Курс 1-ден 4-ке дейін")]
-    [Display(Name = "Курс")]
-    public int Course { get; set; } = 1;
+    [Range(1, int.MaxValue, ErrorMessage = "Топты таңдаңыз")]
+    [Display(Name = "Топ")]
+    public int GroupId { get; set; }
 
     [Display(Name = "Аватар (JPG/PNG, ≤ 2 МБ)")]
     public IFormFile? Avatar { get; set; }
@@ -34,18 +32,20 @@ public class StudentFormViewModel
     // Тек көрсету үшін (Edit бетінде қазіргі сурет)
     public string? ExistingImagePath { get; set; }
 
+    [ValidateNever]
+    public SelectList? Groups { get; set; }
+
     public static StudentFormViewModel From(Student s) => new()
     {
-        Id = s.Id, FirstName = s.FirstName, LastName = s.LastName, Specialty = s.Specialty,
-        Group = s.Group, Course = s.Course, ExistingImagePath = s.ProfileImagePath
+        Id = s.Id, FirstName = s.FirstName, LastName = s.LastName, Email = s.Email,
+        GroupId = s.GroupId, ExistingImagePath = s.ProfileImagePath
     };
 
     public void ApplyTo(Student s)
     {
         s.FirstName = FirstName.Trim();
         s.LastName = LastName.Trim();
-        s.Specialty = Specialty.Trim();
-        s.Group = Group.Trim();
-        s.Course = Course;
+        s.Email = string.IsNullOrWhiteSpace(Email) ? null : Email.Trim();
+        s.GroupId = GroupId;
     }
 }

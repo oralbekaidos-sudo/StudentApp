@@ -1,0 +1,27 @@
+@model List<Faculty>
+@{ ViewData["Title"] = L["Факультеттер"].Value; var counts = ViewBag.Counts as Dictionary<int, int> ?? new(); }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">@L["Факультеттер"]</h2>
+    <a asp-action="Create" class="btn btn-success">+ @L["Қосу"]</a>
+</div>
+<partial name="_Alerts" />
+<table class="table table-hover align-middle bg-white">
+    <thead class="table-light"><tr><th>Атауы</th><th>Қысқаша</th><th>Мамандықтар</th><th>Студенттер</th><th class="text-end">Әрекет</th></tr></thead>
+    <tbody>
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td>@f.Name</td>
+            <td>@f.ShortName</td>
+            <td><a asp-controller="Specialties" asp-action="Index" asp-route-facultyId="@f.Id">@f.Specialties.Count</a></td>
+            <td><a asp-controller="Students" asp-action="Index" asp-route-facultyId="@f.Id">@(counts.GetValueOrDefault(f.Id))</a></td>
+            <td class="text-end text-nowrap">
+                <a asp-action="Edit" asp-route-id="@f.Id" class="btn btn-outline-primary btn-sm">@L["Өзгерту"]</a>
+                <form asp-action="Delete" asp-route-id="@f.Id" method="post" class="d-inline" onsubmit="return confirm('Өшірілсін бе?')">
+                    <button class="btn btn-outline-danger btn-sm">@L["Жою"]</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

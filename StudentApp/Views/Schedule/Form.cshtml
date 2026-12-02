@@ -1,0 +1,47 @@
+@model ScheduleEntry
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "Сабақ қосу" : "Сабақты өзгерту";
+    var types = new SelectList(new[]
+    {
+        new { V = nameof(LessonType.Lecture), T = "Дәріс" }, new { V = nameof(LessonType.Practice), T = "Практика" }, new { V = nameof(LessonType.Lab), T = "Зертхана" }
+    }, "V", "T", Model.LessonType.ToString());
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)" method="post" class="col-lg-7">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="TeachingAssignmentId" class="form-label"></label>
+        <select asp-for="TeachingAssignmentId" asp-items="ViewBag.Assignments" class="form-select"><option value="0">— таңдаңыз —</option></select>
+        <span asp-validation-for="TeachingAssignmentId" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="DayOfWeek" class="form-label"></label>
+            <select asp-for="DayOfWeek" asp-items="Lookups.Days(Model.DayOfWeek)" class="form-select"></select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="StartTime" class="form-label"></label>
+            <input asp-for="StartTime" type="time" class="form-control" value="@Model.StartTime.ToString("HH:mm")" />
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="EndTime" class="form-label"></label>
+            <input asp-for="EndTime" type="time" class="form-control" value="@Model.EndTime.ToString("HH:mm")" />
+            <span asp-validation-for="EndTime" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Room" class="form-label"></label>
+            <input asp-for="Room" class="form-control" placeholder="301" />
+            <span asp-validation-for="Room" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="LessonType" class="form-label"></label>
+            <select asp-for="LessonType" asp-items="types" class="form-select"></select>
+        </div>
+    </div>
+    <p class="small text-muted">Сақтағанда аудитория, оқытушы және топ бойынша уақыт қақтығысы тексеріледі.</p>
+    <button type="submit" class="btn btn-primary">@L["Сақтау"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@L["Бас тарту"]</a>
+</form>

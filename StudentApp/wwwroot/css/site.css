@@ -5,3 +5,34 @@ body { background: #f7f9fc; }
     background: #dbe4f3; color: #2e5597; font-weight: 600; text-transform: uppercase;
 }
 .object-fit-cover { object-fit: cover; }
+
+/* Dashboard */
+.stat-card { border: 0; box-shadow: 0 1px 3px rgba(16, 24, 40, .08); height: 100%; }
+.stat-card:hover { box-shadow: 0 2px 8px rgba(16, 24, 40, .12); }
+
+.bars { display: flex; flex-direction: column; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: minmax(80px, 40%) 1fr 48px; align-items: center; gap: 8px; font-size: .875rem; }
+.bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { background: #eef2f8; border-radius: 4px; height: 14px; overflow: hidden; }
+.bar-fill { background: #3d6fd6; height: 100%; border-radius: 4px; }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Журнал */
+.gradebook input[type=number] { max-width: 80px; }
+.gradebook input[type=number]::-webkit-inner-spin-button { opacity: .4; }
+
+/* Сабақ кестесі */
+.schedule-grid td { min-width: 140px; vertical-align: top; }
+.lesson { border-left: 4px solid #3d6fd6; background: #f2f6fd; padding: 4px 6px; border-radius: 4px; margin-bottom: 4px; }
+.lesson-lecture { border-left-color: #3d6fd6; background: #f2f6fd; }
+.lesson-practice { border-left-color: #2e9e6a; background: #effaf4; }
+.lesson-lab { border-left-color: #c9822b; background: #fdf6ec; }
+
+.announcement-body { white-space: pre-line; }
+.audit-changes { white-space: pre-wrap; word-break: break-word; font-size: .75rem; color: #444; }
+
+@media print {
+    .no-print, nav.navbar, .btn { display: none !important; }
+    body { background: #fff; }
+    main.container { max-width: 100%; }
+}

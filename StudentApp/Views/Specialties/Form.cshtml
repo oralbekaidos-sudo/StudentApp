@@ -1,0 +1,22 @@
+@model Specialty
+@{ var isNew = Model.Id == 0; ViewData["Title"] = isNew ? "Жаңа мамандық" : "Мамандықты өзгерту"; }
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)" method="post" class="col-lg-6">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="FacultyId" class="form-label"></label>
+        <select asp-for="FacultyId" asp-items="ViewBag.Faculties" class="form-select"><option value="0">— таңдаңыз —</option></select>
+        <span asp-validation-for="FacultyId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">@L["Сақтау"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@L["Бас тарту"]</a>
+</form>

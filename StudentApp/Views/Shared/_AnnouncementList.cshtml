@@ -1,0 +1,18 @@
+@model List<Announcement>
+@if (Model.Count == 0)
+{
+    <p class="text-muted small mb-0">Хабарландыру жоқ.</p>
+}
+else
+{
+    <ul class="list-unstyled mb-0">
+    @foreach (var a in Model)
+    {
+        <li class="mb-3">
+            <div class="fw-semibold">@a.Title</div>
+            <div class="small text-muted">@a.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm") · @(a.Author is null ? "Жүйе" : $"{a.Author.LastName} {a.Author.FirstName}")</div>
+            <div class="small announcement-body">@a.Body</div>
+        </li>
+    }
+    </ul>
+}

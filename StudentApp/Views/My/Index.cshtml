@@ -1,0 +1,64 @@
+@model MyPageViewModel
+@{
+    ViewData["Title"] = L["Менің бетім"].Value;
+    var s = Model.Student;
+}
+<div class="d-flex gap-3 align-items-center mb-4">
+    <partial name="_Avatar" model="s" view-data='new ViewDataDictionary(ViewData) { ["Size"] = 72 }' />
+    <div>
+        <h2 class="mb-0">@s.FullName</h2>
+        <div class="text-muted">@s.Group?.Name · @s.Group?.Course курс · @s.Group?.Specialty?.Name · @s.Group?.Specialty?.Faculty?.ShortName</div>
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">GPA</div><div class="fs-3 fw-semibold">@(Model.Gpa?.ToString("0.00") ?? "—")</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">@L["Қатысу"]</div><div class="fs-3 fw-semibold">@(Model.AttendancePercent is null ? "—" : Model.AttendancePercent.Value.ToString("0.#") + "%")</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">@L["Пәндер"]</div><div class="fs-3 fw-semibold">@Model.Grades.Count</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-muted small">@L["Қарыз"]</div><div class="fs-3 fw-semibold @(Model.Grades.Any(g => g.Result.Letter == "F") ? "text-danger" : "")">@Model.Grades.Count(g => g.Result.Letter == "F")</div></div></div></div>
+</div>
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card"><div class="card-body">
+            <h6 class="card-title">@L["Бағалар"]</h6>
+            @if (Model.Grades.Count == 0) { <p class="text-muted small mb-0">Әзірге баға жоқ.</p> }
+            else
+            {
+            <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>Пән</th><th>Семестр</th><th>РК1</th><th>РК2</th><th>Емтихан</th><th>Қорытынды</th><th>Әріп</th><th>Жіберу %</th></tr></thead>
+                <tbody>
+                @foreach (var (g, r) in Model.Grades)
+                {
+                    var a = g.TeachingAssignment!;
+                    var absent = Model.AbsentBySubject.GetValueOrDefault(a.Id);
+                    <tr>
+                        <td>@a.Subject?.Name <div class="small text-muted">@a.Teacher?.FullName · @a.Subject?.Credits кр.</div></td>
+                        <td class="small">@a.AcademicYear/@a.Semester</td>
+                        <td>@g.Rk1</td><td>@g.Rk2</td><td>@g.Exam</td>
+                        <td>@r.Final?.ToString("0.#")</td>
+                        <td><span class="badge @(r.Letter == "F" ? "bg-danger" : r.IsComplete ? "bg-success" : "bg-secondary")" title="@r.StatusText">@r.Letter</span></td>
+                        <td class="@(absent >= 20 ? "text-danger fw-semibold" : "")">@absent.ToString("0.#")%</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            </div>
+            }
+        </div></div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-3"><div class="card-body">
+            <h6 class="card-title">@L["Бүгінгі сабақтар"]</h6>
+            @if (Model.Today.Count == 0) { <p class="text-muted small mb-0">Бүгін сабақ жоқ.</p> }
+            @foreach (var e in Model.Today)
+            {
+                <div class="border-bottom py-1 small"><b>@e.StartTime.ToString("HH:mm")</b> @e.TeachingAssignment?.Subject?.Name · <span class="text-muted">@e.Room</span></div>
+            }
+            <a asp-controller="Schedule" asp-action="Group" asp-route-id="@s.GroupId" class="small d-inline-block mt-2">Апталық кесте →</a>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <h6 class="card-title">@L["Хабарландырулар"]</h6>
+            <partial name="_AnnouncementList" model="Model.Announcements" />
+        </div></div>
+    </div>
+</div>

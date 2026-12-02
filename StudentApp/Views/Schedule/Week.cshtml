@@ -1,0 +1,57 @@
+@model WeekScheduleViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var slots = Model.Entries.Select(e => (e.StartTime, e.EndTime)).Distinct().OrderBy(x => x.StartTime).ToList();
+    string Type(LessonType t) => t switch { LessonType.Lecture => "Дәріс", LessonType.Practice => "Практика", _ => "Зертхана" };
+    string Css(LessonType t) => t switch { LessonType.Lecture => "lesson-lecture", LessonType.Practice => "lesson-practice", _ => "lesson-lab" };
+    var todayDow = (int)DateTime.Today.DayOfWeek;
+}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@Model.Title</h2>
+        <div class="text-muted">@Model.AcademicYear оқу жылы, @Model.Semester-семестр</div>
+    </div>
+    <button class="btn btn-outline-secondary no-print" onclick="window.print()">🖶 Басып шығару</button>
+</div>
+@if (Model.Entries.Count == 0)
+{
+    <div class="alert alert-info">Кесте әлі құрылмаған.</div>
+}
+else
+{
+<div class="table-responsive">
+<table class="table table-bordered bg-white schedule-grid">
+    <thead class="table-light">
+        <tr>
+            <th style="width:110px">Уақыт</th>
+            @for (var d = 1; d <= 6; d++) { <th class="@(d == todayDow ? "table-primary" : "")">@Lookups.DayNames[d]</th> }
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var (start, end) in slots)
+    {
+        <tr>
+            <td class="small text-nowrap"><b>@start.ToString("HH:mm")</b>–@end.ToString("HH:mm")</td>
+            @for (var d = 1; d <= 6; d++)
+            {
+                var cell = Model.Entries.Where(e => e.DayOfWeek == d && e.StartTime == start && e.EndTime == end).ToList();
+                <td class="@(d == todayDow ? "bg-primary-subtle" : "")">
+                @foreach (var e in cell)
+                {
+                    var t = e.TeachingAssignment!;
+                    <div class="lesson @Css(e.LessonType)">
+                        <div class="fw-semibold">@t.Subject?.Name</div>
+                        <div class="small">@Type(e.LessonType) ·
+                            <a asp-action="Room" asp-route-id="@e.Room">@e.Room</a></div>
+                        @if (Model.Mode != "group") { <div class="small"><a asp-action="Group" asp-route-id="@t.GroupId">@t.Group?.Name</a></div> }
+                        @if (Model.Mode != "teacher") { <div class="small text-muted"><a class="text-reset" asp-action="Teacher" asp-route-id="@t.TeacherId">@t.Teacher?.FullName</a></div> }
+                    </div>
+                }
+                </td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+}

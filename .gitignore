@@ -21,3 +21,7 @@ secrets.json
 # Пайдаланушы жүктеген файлдар
 StudentApp/wwwroot/uploads/**
 !StudentApp/wwwroot/uploads/avatars/.gitkeep
+
+# Dev хаттары (FileEmailSender) және дерекқор резервтік көшірмелері
+StudentApp/App_Data/
+StudentApp/backup/
