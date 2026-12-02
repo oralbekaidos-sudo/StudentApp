@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Excel импорт/экспорт, ведомость, үш тіл" xml:space="preserve"><value>Импорт/экспорт Excel, ведомости, три языка</value></data>
+  <data name="Іздеу" xml:space="preserve"><value>Поиск</value></data>
+  <data name="Алдыңғы" xml:space="preserve"><value>Назад</value></data>
+  <data name="Артқа" xml:space="preserve"><value>Назад</value></data>
+  <data name="Аты, тегі, мамандығы немесе тобы..." xml:space="preserve"><value>Имя, фамилия, специальность или группа...</value></data>
+  <data name="Барлық курс" xml:space="preserve"><value>Все курсы</value></data>
+  <data name="Барлық мамандық" xml:space="preserve"><value>Все специальности</value></data>
+  <data name="Барлық оқытушы" xml:space="preserve"><value>Все преподаватели</value></data>
+  <data name="Барлық топ" xml:space="preserve"><value>Все группы</value></data>
+  <data name="Барлық факультет" xml:space="preserve"><value>Все факультеты</value></data>
+  <data name="Бас тарту" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Басты бет" xml:space="preserve"><value>Главная</value></data>
+  <data name="Басқару" xml:space="preserve"><value>Управление</value></data>
+  <data name="Басқару панелі" xml:space="preserve"><value>Панель управления</value></data>
+  <data name="Бағалар" xml:space="preserve"><value>Оценки</value></data>
+  <data name="Белсенді" xml:space="preserve"><value>Активные</value></data>
+  <data name="Бүгінгі сабақтар" xml:space="preserve"><value>Занятия сегодня</value></data>
+  <data name="Екі семестр" xml:space="preserve"><value>Оба семестра</value></data>
+  <data name="Екі факторлы аутентификация (2FA)" xml:space="preserve"><value>Двухфакторная аутентификация (2FA)</value></data>
+  <data name="Жариялау" xml:space="preserve"><value>Опубликовать</value></data>
+  <data name="Жаңа оқу жылы: курс +1" xml:space="preserve"><value>Новый учебный год: курс +1</value></data>
+  <data name="Жаңа хабарландыру" xml:space="preserve"><value>Новое объявление</value></data>
+  <data name="Жою" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Журнал" xml:space="preserve"><value>Журнал</value></data>
+  <data name="Импорт" xml:space="preserve"><value>Импорт</value></data>
+  <data name="Келесі" xml:space="preserve"><value>Далее</value></data>
+  <data name="Кесте" xml:space="preserve"><value>Расписание</value></data>
+  <data name="Курс" xml:space="preserve"><value>Курс</value></data>
+  <data name="Курстар бойынша" xml:space="preserve"><value>По курсам</value></data>
+  <data name="Кіру" xml:space="preserve"><value>Войти</value></data>
+  <data name="Мамандығы" xml:space="preserve"><value>Специальность</value></data>
+  <data name="Мамандықтар" xml:space="preserve"><value>Специальности</value></data>
+  <data name="Менің бетім" xml:space="preserve"><value>Моя страница</value></data>
+  <data name="Менің пәндерім" xml:space="preserve"><value>Мои дисциплины</value></data>
+  <data name="Мұрағат" xml:space="preserve"><value>Архив</value></data>
+  <data name="Мұрағат бос." xml:space="preserve"><value>Архив пуст.</value></data>
+  <data name="Мұрағатқа" xml:space="preserve"><value>В архив</value></data>
+  <data name="Орташа GPA" xml:space="preserve"><value>Средний GPA</value></data>
+  <data name="Оқытушылар" xml:space="preserve"><value>Преподаватели</value></data>
+  <data name="Профиль" xml:space="preserve"><value>Профиль</value></data>
+  <data name="Профиль және қауіпсіздік" xml:space="preserve"><value>Профиль и безопасность</value></data>
+  <data name="Пән тағайындау" xml:space="preserve"><value>Назначение дисциплин</value></data>
+  <data name="Пәндер" xml:space="preserve"><value>Дисциплины</value></data>
+  <data name="Сабақ кестесі" xml:space="preserve"><value>Расписание занятий</value></data>
+  <data name="Сабақ қосу" xml:space="preserve"><value>Добавить занятие</value></data>
+  <data name="Сабаққа қатысу, сабақ кестесі және хабарландырулар" xml:space="preserve"><value>Посещаемость, расписание и объявления</value></data>
+  <data name="Сақтау" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Себебі" xml:space="preserve"><value>Причина</value></data>
+  <data name="Соңғы хабарландырулар" xml:space="preserve"><value>Последние объявления</value></data>
+  <data name="Студент қосу" xml:space="preserve"><value>Добавить студента</value></data>
+  <data name="Студенттер" xml:space="preserve"><value>Студенты</value></data>
+  <data name="Студенттер тізімі" xml:space="preserve"><value>Список студентов</value></data>
+  <data name="Студенттерді импорттау" xml:space="preserve"><value>Импорт студентов</value></data>
+  <data name="Тазалау" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="Таңдалған сүзгі бойынша ештеңе табылмады." xml:space="preserve"><value>По выбранному фильтру ничего не найдено.</value></data>
+  <data name="Тегі, аты" xml:space="preserve"><value>Фамилия, имя</value></data>
+  <data name="Тобы" xml:space="preserve"><value>Группа</value></data>
+  <data name="Топтар" xml:space="preserve"><value>Группы</value></data>
+  <data name="Топтар бойынша GPA" xml:space="preserve"><value>GPA по группам</value></data>
+  <data name="Тіркелу" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Университетке арналған оқу процесін басқару жүйесі" xml:space="preserve"><value>Система управления учебным процессом для университета</value></data>
+  <data name="Факультет, мамандық, топ құрылымы және студенттер базасы" xml:space="preserve"><value>Структура факультетов, специальностей, групп и база студентов</value></data>
+  <data name="Факультеттер" xml:space="preserve"><value>Факультеты</value></data>
+  <data name="Факультеттер бойынша студенттер" xml:space="preserve"><value>Студенты по факультетам</value></data>
+  <data name="Хабарландырулар" xml:space="preserve"><value>Объявления</value></data>
+  <data name="Шығу" xml:space="preserve"><value>Выйти</value></data>
+  <data name="Электрондық журнал: РК1, РК2, емтихан, әріптік баға және GPA" xml:space="preserve"><value>Электронный журнал: РК1, РК2, экзамен, буквенная оценка и GPA</value></data>
+  <data name="Қайтару" xml:space="preserve"><value>Восстановить</value></data>
+  <data name="Қарыз" xml:space="preserve"><value>Долги</value></data>
+  <data name="Қарызы бар" xml:space="preserve"><value>Есть долги</value></data>
+  <data name="Қатысу" xml:space="preserve"><value>Посещаемость</value></data>
+  <data name="Қатысу есебі" xml:space="preserve"><value>Отчёт посещаемости</value></data>
+  <data name="Қатысуы төмен студенттер" xml:space="preserve"><value>Студенты с низкой посещаемостью</value></data>
+  <data name="Қосу" xml:space="preserve"><value>Добавить</value></data>
+  <data name="Құпиясөзді өзгерту" xml:space="preserve"><value>Изменить пароль</value></data>
+  <data name="Әзірге бірде-бір студент жоқ." xml:space="preserve"><value>Пока нет ни одного студента.</value></data>
+  <data name="Әрекет" xml:space="preserve"><value>Действия</value></data>
+  <data name="Өзгерту" xml:space="preserve"><value>Изменить</value></data>
+  <data name="Өзгерістер журналы" xml:space="preserve"><value>Журнал изменений</value></data>
+</root>

@@ -1,0 +1,53 @@
+# Іске қосу:
+#   1) cp .env.example .env   және мәндерді өзгертіңіз (құпиясөздер!)
+#   2) docker compose up -d --build
+#   3) http://localhost:8080
+# Бірінші іске қосуда миграция қолданылады (APPLY_MIGRATIONS=true). Кейін .env-те false қойыңыз.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: studentapp
+      POSTGRES_USER: studentapp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env файлында берілуі керек}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studentapp -d studentapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      Database__Provider: PostgreSql
+      ConnectionStrings__Postgres: "Host=db;Database=studentapp;Username=studentapp;Password=${POSTGRES_PASSWORD}"
+      Database__ApplyMigrationsOnStartup: ${APPLY_MIGRATIONS:-true}
+      SeedAdmin__Email: ${SEED_ADMIN_EMAIL:?SEED_ADMIN_EMAIL .env файлында берілуі керек}
+      SeedAdmin__Password: ${SEED_ADMIN_PASSWORD:?SEED_ADMIN_PASSWORD .env файлында берілуі керек}
+      # Контейнер HTTP-мен жұмыс істейді; HTTPS-ті алдындағы reverse proxy (nginx, Caddy, IIS) береді
+      Https__Redirect: "false"
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      Email__Smtp__Host: ${SMTP_HOST:-}
+      Email__Smtp__Port: ${SMTP_PORT:-587}
+      Email__Smtp__User: ${SMTP_USER:-}
+      Email__Smtp__Password: ${SMTP_PASSWORD:-}
+      Email__Smtp__From: ${SMTP_FROM:-}
+    volumes:
+      - uploads:/app/wwwroot/uploads
+      - dpkeys:/keys
+      - mail:/app/App_Data
+
+volumes:
+  pgdata:
+  uploads:
+  dpkeys:
+  mail:
