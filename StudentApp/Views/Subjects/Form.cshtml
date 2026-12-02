@@ -1,5 +1,5 @@
 @model Subject
-@{ var isNew = Model.Id == 0; ViewData["Title"] = isNew ? "Жаңа пән" : "Пәнді өзгерту"; }
+@{ var isNew = Model.Id == 0; ViewData["Title"] = isNew ? L["Жаңа пән"].Value : L["Пәнді өзгерту"].Value; }
 <h2>@ViewData["Title"]</h2>
 <form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)" method="post" class="col-lg-6">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>

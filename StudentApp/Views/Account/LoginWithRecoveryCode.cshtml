@@ -1,8 +1,8 @@
 @model LoginWithRecoveryCodeViewModel
-@{ ViewData["Title"] = "Қалпына келтіру коды"; }
+@{ ViewData["Title"] = L["Қалпына келтіру коды"].Value; }
 <div class="row justify-content-center"><div class="col-md-5">
-    <h2>Қалпына келтіру кодымен кіру</h2>
-    <p class="text-muted">2FA қосқанда сақтаған кодтардың бірін енгізіңіз. Әр код бір рет қана жарамды.</p>
+    <h2>@L["Қалпына келтіру кодымен кіру"]</h2>
+    <p class="text-muted">@L["2FA қосқанда сақтаған кодтардың бірін енгізіңіз. Әр код бір рет қана жарамды."]</p>
     <form asp-action="LoginWithRecoveryCode" method="post">
         <input type="hidden" asp-for="ReturnUrl" />
         <div class="mb-3">
@@ -10,6 +10,6 @@
             <input asp-for="RecoveryCode" class="form-control" autocomplete="off" />
             <span asp-validation-for="RecoveryCode" class="text-danger"></span>
         </div>
-        <button type="submit" class="btn btn-primary w-100">Кіру</button>
+        <button type="submit" class="btn btn-primary w-100">@L["Кіру"]</button>
     </form>
 </div></div>

@@ -8,7 +8,7 @@ using StudentApp.Services;
 namespace StudentApp.Controllers;
 
 [Authorize(Roles = IdentitySeeder.AdminRole)]
-public class TeachersController : Controller
+public class TeachersController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly Lookups _lookups;
@@ -46,7 +46,7 @@ public class TeachersController : Controller
         Apply(model, t);
         _db.Teachers.Add(t);
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{t.FullName}» қосылды.";
+        TempData["Message"] = T["«{0}» қосылды.", t.FullName].Value;
         if (sendInvite) return await Invite(t.Id);
         return RedirectToAction(nameof(Index));
     }
@@ -73,13 +73,13 @@ public class TeachersController : Controller
         }
         if (t.UserId is not null && !string.Equals(t.Email, model.Email.Trim(), StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError(nameof(model.Email), "Аккаунт байланысқан — email-ді оқытушы өз профилінде өзгертуі керек.");
+            ModelState.AddModelError(nameof(model.Email), T["Аккаунт байланысқан — email-ді оқытушы өз профилінде өзгертуі керек."].Value);
             ViewBag.Faculties = await _lookups.FacultiesAsync(model.FacultyId);
             return View("Form", model);
         }
         Apply(model, t);
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Сақталды.";
+        TempData["Message"] = T["Сақталды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -92,7 +92,7 @@ public class TeachersController : Controller
         var (user, error) = await _inviter.InviteAsync(t.Email, t.FirstName, t.LastName, IdentitySeeder.TeacherRole, Url, Request.Scheme);
         if (user is null)
         {
-            TempData["Error"] = $"Шақыру жіберілмеді: {error}";
+            TempData["Error"] = T["Шақыру жіберілмеді: {0}", error ?? ""].Value;
             return RedirectToAction(nameof(Index));
         }
         // Admin енгізген email — сенімді, сондықтан аккаунт бірден байланыстырылады
@@ -101,7 +101,7 @@ public class TeachersController : Controller
             t.UserId = user.Id;
             await _db.SaveChangesAsync();
         }
-        TempData["Message"] = $"{t.Email} адресіне шақыру жіберілді.";
+        TempData["Message"] = T["{0} адресіне шақыру жіберілді.", t.Email].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -112,12 +112,12 @@ public class TeachersController : Controller
         if (t is null) return NotFound();
         if (await _db.TeachingAssignments.AnyAsync(a => a.TeacherId == id))
         {
-            TempData["Error"] = $"«{t.FullName}» пәндерге тағайындалған — алдымен пәндерді басқа оқытушыға беріңіз.";
+            TempData["Error"] = T["«{0}» пәндерге тағайындалған — алдымен пәндерді басқа оқытушыға беріңіз.", t.FullName].Value;
             return RedirectToAction(nameof(Index));
         }
         _db.Teachers.Remove(t);
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{t.FullName}» өшірілді. (Аккаунты болса, ол сақталады.)";
+        TempData["Message"] = T["«{0}» өшірілді. (Аккаунты болса, ол сақталады.)", t.FullName].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -134,12 +134,12 @@ public class TeachersController : Controller
     {
         var email = m.Email?.Trim().ToUpper() ?? "";
         if (await _db.Teachers.AnyAsync(t => t.Id != m.Id && t.Email.ToUpper() == email))
-            ModelState.AddModelError(nameof(m.Email), "Бұл email басқа оқытушыға тіркелген");
+            ModelState.AddModelError(nameof(m.Email), T["Бұл email басқа оқытушыға тіркелген"].Value);
     }
 }
 
 [Authorize(Roles = IdentitySeeder.AdminRole)]
-public class AssignmentsController : Controller
+public class AssignmentsController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly Lookups _lookups;
@@ -188,7 +188,7 @@ public class AssignmentsController : Controller
             AcademicYear = model.AcademicYear, Semester = model.Semester
         });
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Пән тағайындалды.";
+        TempData["Message"] = T["Пән тағайындалды."].Value;
         return RedirectToAction(nameof(Index), new { year = model.AcademicYear });
     }
 
@@ -212,7 +212,7 @@ public class AssignmentsController : Controller
         // Топ ауысса, бағалар мен қатысу басқа топтың студенттеріне қатысты болып қалады — рұқсат етілмейді
         if (a.GroupId != model.GroupId && await _db.Grades.AnyAsync(g => g.TeachingAssignmentId == id))
         {
-            ModelState.AddModelError(nameof(model.GroupId), "Бағалар қойылған — топты өзгертуге болмайды. Жаңа тағайындау жасаңыз.");
+            ModelState.AddModelError(nameof(model.GroupId), T["Бағалар қойылған — топты өзгертуге болмайды. Жаңа тағайындау жасаңыз."].Value);
             await FillListsAsync();
             return View("Form", model);
         }
@@ -222,7 +222,7 @@ public class AssignmentsController : Controller
         a.AcademicYear = model.AcademicYear;
         a.Semester = model.Semester;
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Сақталды.";
+        TempData["Message"] = T["Сақталды."].Value;
         return RedirectToAction(nameof(Index), new { year = a.AcademicYear });
     }
 
@@ -233,12 +233,12 @@ public class AssignmentsController : Controller
         if (a is null) return NotFound();
         if (await _db.Grades.AnyAsync(g => g.TeachingAssignmentId == id) || await _db.Attendance.AnyAsync(x => x.TeachingAssignmentId == id))
         {
-            TempData["Error"] = "Бұл пән бойынша бағалар/қатысу бар — өшіру деректерді жоғалтады, сондықтан рұқсат етілмейді.";
+            TempData["Error"] = T["Бұл пән бойынша бағалар/қатысу бар — өшіру деректерді жоғалтады, сондықтан рұқсат етілмейді."].Value;
             return RedirectToAction(nameof(Index), new { year = a.AcademicYear });
         }
         _db.TeachingAssignments.Remove(a); // сабақ кестесі каскадпен өшеді
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Тағайындау өшірілді.";
+        TempData["Message"] = T["Тағайындау өшірілді."].Value;
         return RedirectToAction(nameof(Index), new { year = a.AcademicYear });
     }
 
@@ -251,13 +251,13 @@ public class AssignmentsController : Controller
 
     private async Task ValidateAsync(TeachingAssignment m)
     {
-        if (!await _db.Subjects.AnyAsync(s => s.Id == m.SubjectId)) ModelState.AddModelError(nameof(m.SubjectId), "Пәнді таңдаңыз");
-        if (!await _db.Groups.AnyAsync(g => g.Id == m.GroupId)) ModelState.AddModelError(nameof(m.GroupId), "Топты таңдаңыз");
-        if (!await _db.Teachers.AnyAsync(t => t.Id == m.TeacherId)) ModelState.AddModelError(nameof(m.TeacherId), "Оқытушыны таңдаңыз");
+        if (!await _db.Subjects.AnyAsync(s => s.Id == m.SubjectId)) ModelState.AddModelError(nameof(m.SubjectId), T["Пәнді таңдаңыз"].Value);
+        if (!await _db.Groups.AnyAsync(g => g.Id == m.GroupId)) ModelState.AddModelError(nameof(m.GroupId), T["Топты таңдаңыз"].Value);
+        if (!await _db.Teachers.AnyAsync(t => t.Id == m.TeacherId)) ModelState.AddModelError(nameof(m.TeacherId), T["Оқытушыны таңдаңыз"].Value);
         if (m.AcademicYear is { Length: 9 } y && int.TryParse(y[..4], out var a) && int.TryParse(y[5..], out var b) && b != a + 1)
-            ModelState.AddModelError(nameof(m.AcademicYear), "Оқу жылы қатар жылдар болуы керек (мысалы, 2026-2027)");
+            ModelState.AddModelError(nameof(m.AcademicYear), T["Оқу жылы қатар жылдар болуы керек (мысалы, 2026-2027)"].Value);
         if (await _db.TeachingAssignments.AnyAsync(x => x.Id != m.Id && x.SubjectId == m.SubjectId && x.GroupId == m.GroupId
                                                        && x.AcademicYear == m.AcademicYear && x.Semester == m.Semester))
-            ModelState.AddModelError(string.Empty, "Бұл пән осы топқа осы семестрде бұрыннан тағайындалған.");
+            ModelState.AddModelError(string.Empty, T["Бұл пән осы топқа осы семестрде бұрыннан тағайындалған."].Value);
     }
 }

@@ -2,20 +2,20 @@
 @{
     ViewData["Title"] = Model.Title;
     var slots = Model.Entries.Select(e => (e.StartTime, e.EndTime)).Distinct().OrderBy(x => x.StartTime).ToList();
-    string Type(LessonType t) => t switch { LessonType.Lecture => "Дәріс", LessonType.Practice => "Практика", _ => "Зертхана" };
+    string Type(LessonType t) => t switch { LessonType.Lecture => L["Дәріс"].Value, LessonType.Practice => L["Практика"].Value, _ => L["Зертхана"].Value };
     string Css(LessonType t) => t switch { LessonType.Lecture => "lesson-lecture", LessonType.Practice => "lesson-practice", _ => "lesson-lab" };
     var todayDow = (int)DateTime.Today.DayOfWeek;
 }
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
     <div>
         <h2 class="mb-0">@Model.Title</h2>
-        <div class="text-muted">@Model.AcademicYear оқу жылы, @Model.Semester-семестр</div>
+        <div class="text-muted">@L["{0} оқу жылы", Model.AcademicYear], @L["{0}-семестр", Model.Semester]</div>
     </div>
-    <button class="btn btn-outline-secondary no-print" onclick="window.print()">🖶 Басып шығару</button>
+    <button class="btn btn-outline-secondary no-print" onclick="window.print()">@L["🖶 Басып шығару"]</button>
 </div>
 @if (Model.Entries.Count == 0)
 {
-    <div class="alert alert-info">Кесте әлі құрылмаған.</div>
+    <div class="alert alert-info">@L["Кесте әлі құрылмаған."]</div>
 }
 else
 {
@@ -23,8 +23,8 @@ else
 <table class="table table-bordered bg-white schedule-grid">
     <thead class="table-light">
         <tr>
-            <th style="width:110px">Уақыт</th>
-            @for (var d = 1; d <= 6; d++) { <th class="@(d == todayDow ? "table-primary" : "")">@Lookups.DayNames[d]</th> }
+            <th style="width:110px">@L["Уақыт"]</th>
+            @for (var d = 1; d <= 6; d++) { <th class="@(d == todayDow ? "table-primary" : "")">@L[Lookups.DayNames[d]]</th> }
         </tr>
     </thead>
     <tbody>

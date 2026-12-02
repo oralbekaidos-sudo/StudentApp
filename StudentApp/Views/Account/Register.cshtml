@@ -1,8 +1,8 @@
 @model RegisterViewModel
-@{ ViewData["Title"] = "Тіркелу"; }
+@{ ViewData["Title"] = L["Тіркелу"].Value; }
 <div class="row justify-content-center">
 <div class="col-md-6">
-    <h2>Тіркелу</h2>
+    <h2>@L["Тіркелу"]</h2>
     <form asp-action="Register" method="post" novalidate>
         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
         <div class="mb-3">
@@ -26,14 +26,14 @@
             <label asp-for="Password" class="form-label"></label>
             <input asp-for="Password" class="form-control" autocomplete="new-password" />
             <span asp-validation-for="Password" class="text-danger"></span>
-            <div class="form-text">Кемінде 8 таңба, бір сан және бір бас әріп.</div>
+            <div class="form-text">@L["Кемінде 8 таңба, бір сан және бір бас әріп."]</div>
         </div>
         <div class="mb-3">
             <label asp-for="ConfirmPassword" class="form-label"></label>
             <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
         </div>
-        <button type="submit" class="btn btn-primary w-100">Тіркелу</button>
+        <button type="submit" class="btn btn-primary w-100">@L["Тіркелу"]</button>
     </form>
 </div>
 </div>

@@ -11,14 +11,14 @@
         <div class="card h-100"><div class="card-body">
             <h5 class="card-title">@Model.LastName @Model.FirstName</h5>
             <p class="mb-1"><b>Email:</b> @Model.Email
-                @if (Model.EmailConfirmed) { <span class="badge bg-success">расталған</span> }
-                else { <span class="badge bg-warning text-dark">расталмаған</span> }
+                @if (Model.EmailConfirmed) { <span class="badge bg-success">@L["расталған"]</span> }
+                else { <span class="badge bg-warning text-dark">@L["расталмаған"]</span> }
             </p>
-            <p class="mb-3"><b>Рөл:</b> @string.Join(", ", roles)</p>
+            <p class="mb-3"><b>@L["Рөл:"]</b> @string.Join(", ", roles)</p>
             @if (!Model.EmailConfirmed)
             {
                 <form asp-controller="Account" asp-action="ResendConfirmation" method="post" class="mb-2">
-                    <button class="btn btn-outline-primary btn-sm">Растау хатын қайта жіберу</button>
+                    <button class="btn btn-outline-primary btn-sm">@L["Растау хатын қайта жіберу"]</button>
                 </form>
             }
             <a asp-action="ChangePassword" class="btn btn-outline-secondary btn-sm">@L["Құпиясөзді өзгерту"]</a>
@@ -29,20 +29,20 @@
             <h5 class="card-title">@L["Екі факторлы аутентификация (2FA)"]</h5>
             @if (twoFactor)
             {
-                <p><span class="badge bg-success">Қосулы</span> Қалған қалпына келтіру кодтары: <b>@codesLeft</b></p>
+                <p><span class="badge bg-success">@L["Қосулы"]</span> @L["Қалған қалпына келтіру кодтары:"] <b>@codesLeft</b></p>
                 @if (codesLeft <= 3)
                 {
-                    <div class="alert alert-warning py-2 small">Кодтар аз қалды — жаңаларын жасаңыз.</div>
+                    <div class="alert alert-warning py-2 small">@L["Кодтар аз қалды — жаңаларын жасаңыз."]</div>
                 }
                 <div class="d-flex gap-2 flex-wrap">
-                    <form asp-action="GenerateRecoveryCodes" method="post"><button class="btn btn-outline-primary btn-sm">Жаңа кодтар</button></form>
-                    <form asp-action="Disable2fa" method="post" onsubmit="return confirm('2FA өшірілсін бе?')"><button class="btn btn-outline-danger btn-sm">Өшіру</button></form>
+                    <form asp-action="GenerateRecoveryCodes" method="post"><button class="btn btn-outline-primary btn-sm">@L["Жаңа кодтар"]</button></form>
+                    <form asp-action="Disable2fa" method="post" onsubmit="return confirm('@L["2FA өшірілсін бе?"]')"><button class="btn btn-outline-danger btn-sm">@L["Өшіру"]</button></form>
                 </div>
             }
             else
             {
-                <p class="text-muted">Кіргенде құпиясөзден бөлек телефондағы код сұралады. Admin мен оқытушыларға ұсынылады.</p>
-                <a asp-action="EnableAuthenticator" class="btn btn-primary btn-sm">2FA қосу</a>
+                <p class="text-muted">@L["Кіргенде құпиясөзден бөлек телефондағы код сұралады. Admin мен оқытушыларға ұсынылады."]</p>
+                <a asp-action="EnableAuthenticator" class="btn btn-primary btn-sm">@L["2FA қосу"]</a>
             }
         </div></div>
     </div>

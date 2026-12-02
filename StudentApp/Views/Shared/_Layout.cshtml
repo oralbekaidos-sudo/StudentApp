@@ -22,7 +22,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 no-print">
     <div class="container">
         <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">🎓 StudentApp</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Мәзір">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="@L["Мәзір"]">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
@@ -61,7 +61,7 @@
             </ul>
             <ul class="navbar-nav align-items-lg-center gap-lg-2">
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Тіл / Язык / Language">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="@L["Тіл / Язык / Language"]">
                         🌐 @(langs.FirstOrDefault(l => l.Item1 == culture).Item3 ?? "ҚАЗ")
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">

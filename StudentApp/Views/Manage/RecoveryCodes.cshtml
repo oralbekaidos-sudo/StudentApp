@@ -1,9 +1,8 @@
 @model string[]
-@{ ViewData["Title"] = "Қалпына келтіру кодтары"; }
-<h2>Қалпына келтіру кодтары</h2>
+@{ ViewData["Title"] = L["Қалпына келтіру кодтары"].Value; }
+<h2>@L["Қалпына келтіру кодтары"]</h2>
 <div class="alert alert-warning">
-    Бұл кодтарды <b>қазір</b> сенімді жерге сақтаңыз — олар қайта көрсетілмейді.
-    Телефон жоғалса, әр код бір рет кіруге жарайды.
+    @L["Бұл кодтарды <b>қазір</b> сенімді жерге сақтаңыз — олар қайта көрсетілмейді. Телефон жоғалса, әр код бір рет кіруге жарайды."]
 </div>
 <div class="row row-cols-2 row-cols-md-5 g-2 mb-3 col-lg-8">
     @foreach (var code in Model)
@@ -11,4 +10,4 @@
         <div class="col"><code class="d-block p-2 bg-white border rounded text-center">@code</code></div>
     }
 </div>
-<a asp-action="Index" class="btn btn-primary">Дайын, сақтадым</a>
+<a asp-action="Index" class="btn btn-primary">@L["Дайын, сақтадым"]</a>

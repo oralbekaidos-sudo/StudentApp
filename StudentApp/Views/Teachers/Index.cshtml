@@ -6,7 +6,7 @@
 </div>
 <partial name="_Alerts" />
 <table class="table table-hover align-middle bg-white">
-    <thead class="table-light"><tr><th>Аты-жөні</th><th>Лауазымы</th><th>Факультет</th><th>Пәндері</th><th>Аккаунт</th><th class="text-end">Әрекет</th></tr></thead>
+    <thead class="table-light"><tr><th>@L["Аты-жөні"]</th><th>@L["Лауазымы"]</th><th>@L["Факультет"]</th><th>@L["Пәндері"]</th><th>@L["Аккаунт"]</th><th class="text-end">@L["Әрекет"]</th></tr></thead>
     <tbody>
     @foreach (var t in Model)
     {
@@ -16,18 +16,18 @@
             <td>@t.Faculty?.ShortName</td>
             <td class="small">@string.Join(", ", t.Assignments.Select(a => $"{a.Subject?.Name} ({a.Group?.Name})").Distinct())</td>
             <td>
-                @if (t.UserId is not null) { <span class="badge bg-success">бар</span> }
+                @if (t.UserId is not null) { <span class="badge bg-success">@L["бар"]</span> }
                 else
                 {
                     <form asp-action="Invite" asp-route-id="@t.Id" method="post">
-                        <button class="btn btn-outline-success btn-sm">Шақыру</button>
+                        <button class="btn btn-outline-success btn-sm">@L["Шақыру"]</button>
                     </form>
                 }
             </td>
             <td class="text-end text-nowrap">
                 <a asp-controller="Schedule" asp-action="Teacher" asp-route-id="@t.Id" class="btn btn-outline-secondary btn-sm">@L["Кесте"]</a>
                 <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-outline-primary btn-sm">@L["Өзгерту"]</a>
-                <form asp-action="Delete" asp-route-id="@t.Id" method="post" class="d-inline" onsubmit="return confirm('Өшірілсін бе?')">
+                <form asp-action="Delete" asp-route-id="@t.Id" method="post" class="d-inline" onsubmit="return confirm('@L["Өшірілсін бе?"]')">
                     <button class="btn btn-outline-danger btn-sm">@L["Жою"]</button>
                 </form>
             </td>

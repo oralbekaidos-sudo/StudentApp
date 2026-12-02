@@ -56,7 +56,7 @@ public static class StudentFileParser
 
         if (table.Count - 1 > MaxRows)
         {
-            issues.Add(new ImportIssue(0, $"Бір файлда ең көбі {MaxRows} жол болуы мүмкін."));
+            issues.Add(new ImportIssue(0, "Бір файлда ең көбі 5000 жол болуы мүмкін."));
             return result;
         }
 
@@ -152,12 +152,19 @@ public class StudentImportService
 {
     private readonly AppDbContext _db;
     private readonly ILogger<StudentImportService> _logger;
+    private readonly Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? _t;
 
-    public StudentImportService(AppDbContext db, ILogger<StudentImportService> logger)
+    public StudentImportService(AppDbContext db, ILogger<StudentImportService> logger, Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? t = null)
     {
         _db = db;
         _logger = logger;
+        _t = t;
     }
+
+    // Аударма: localizer болмаса (unit-тест), қазақша мәтін форматталып қайтарылады
+    private string Tr(string key, params object[] args)
+        => _t is null ? string.Format(key, args) : _t[key, args].Value;
+
 
     /// <param name="skipInvalid">true — дұрыс жолдар қосылады, қателері өткізіледі; false — бір қате болса ештеңе қосылмайды.</param>
     public async Task<ImportResult> ImportAsync(Stream stream, string fileName, bool skipInvalid, CancellationToken ct = default)
@@ -172,12 +179,12 @@ public class StudentImportService
                                      or DocumentFormat.OpenXml.Packaging.OpenXmlPackageException)
         {
             var failed = new ImportResult { Aborted = true };
-            failed.Issues.Add(new ImportIssue(0, ex is InvalidDataException ? ex.Message : "Файлды оқу мүмкін болмады (бүлінген немесе қате формат)."));
+            failed.Issues.Add(new ImportIssue(0, ex is InvalidDataException ? Tr(ex.Message) : Tr("Файлды оқу мүмкін болмады (бүлінген немесе қате формат).")));
             return failed;
         }
 
         var result = new ImportResult { TotalRows = rows.Count };
-        result.Issues.AddRange(issues);
+        result.Issues.AddRange(issues.Select(i => i with { Message = Tr(i.Message) })); // парсер хабарламалары — аударма кілттері
         if (issues.Count > 0 && rows.Count == 0) { result.Aborted = true; return result; }
 
         var groups = await _db.Groups.AsNoTracking().ToDictionaryAsync(g => g.Name.ToUpperInvariant(), g => g.Id, ct);
@@ -191,12 +198,12 @@ public class StudentImportService
         {
             var error = row switch
             {
-                _ when row.LastName.Length is < 2 or > 50 => "Тегі 2–50 таңба болуы керек",
-                _ when row.FirstName.Length is < 2 or > 50 => "Аты 2–50 таңба болуы керек",
-                _ when !groups.ContainsKey(row.GroupName.ToUpperInvariant()) => $"«{row.GroupName}» тобы жүйеде жоқ",
-                _ when row.Email is not null && (row.Email.Length > 256 || !emailCheck.IsValid(row.Email)) => $"Email форматы қате: {row.Email}",
-                _ when row.Email is not null && existingEmails.Contains(row.Email.ToUpperInvariant()) => $"Бұл email бұрыннан бар: {row.Email}",
-                _ when row.Email is not null && !seenInFile.Add(row.Email.ToUpperInvariant()) => $"Email файлда қайталанады: {row.Email}",
+                _ when row.LastName.Length is < 2 or > 50 => Tr("Тегі 2–50 таңба болуы керек"),
+                _ when row.FirstName.Length is < 2 or > 50 => Tr("Аты 2–50 таңба болуы керек"),
+                _ when !groups.ContainsKey(row.GroupName.ToUpperInvariant()) => Tr("«{0}» тобы жүйеде жоқ", row.GroupName),
+                _ when row.Email is not null && (row.Email.Length > 256 || !emailCheck.IsValid(row.Email)) => Tr("Email форматы қате: {0}", row.Email),
+                _ when row.Email is not null && existingEmails.Contains(row.Email.ToUpperInvariant()) => Tr("Бұл email бұрыннан бар: {0}", row.Email),
+                _ when row.Email is not null && !seenInFile.Add(row.Email.ToUpperInvariant()) => Tr("Email файлда қайталанады: {0}", row.Email),
                 _ => null
             };
             if (error is not null)

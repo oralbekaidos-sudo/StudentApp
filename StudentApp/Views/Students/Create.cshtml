@@ -1,9 +1,9 @@
 @model StudentFormViewModel
-@{ ViewData["Title"] = "Студент қосу"; }
-<h2>Жаңа студент</h2>
+@{ ViewData["Title"] = L["Студент қосу"].Value; }
+<h2>@L["Жаңа студент"]</h2>
 <form asp-action="Create" method="post" enctype="multipart/form-data" class="col-lg-8">
     <partial name="_StudentForm" model="Model" />
-    <button type="submit" class="btn btn-success">Сақтау</button>
-    <a asp-action="Index" class="btn btn-secondary">Бас тарту</a>
+    <button type="submit" class="btn btn-success">@L["Сақтау"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@L["Бас тарту"]</a>
 </form>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,10 +1,10 @@
 @model AttendanceReportViewModel
 @{
     var a = Model.Assignment;
-    ViewData["Title"] = $"Қатысу есебі: {a.Subject?.Name}";
+    ViewData["Title"] = L["Қатысу есебі: {0}", a.Subject?.Name ?? ""].Value;
     string Mark(AttendanceStatus s) => s switch
     {
-        AttendanceStatus.Present => "✓", AttendanceStatus.Absent => "н", AttendanceStatus.Late => "к", _ => "с"
+        AttendanceStatus.Present => "✓", AttendanceStatus.Absent => L["н"].Value, AttendanceStatus.Late => L["к"].Value, _ => L["с"].Value
     };
     string Css(AttendanceStatus s) => s switch
     {
@@ -14,16 +14,16 @@
 }
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
     <div>
-        <h2 class="mb-0">Қатысу есебі: @a.Subject?.Name</h2>
-        <div class="text-muted">@a.Group?.Name · @Model.Dates.Count сабақ белгіленген</div>
+        <h2 class="mb-0">@L["Қатысу есебі: {0}", a.Subject?.Name ?? ""]</h2>
+        <div class="text-muted">@a.Group?.Name · @L["{0} сабақ белгіленген", Model.Dates.Count]</div>
     </div>
-    <a asp-action="Take" asp-route-id="@a.Id" class="btn btn-primary">Қатысуды белгілеу</a>
+    <a asp-action="Take" asp-route-id="@a.Id" class="btn btn-primary">@L["Қатысуды белгілеу"]</a>
 </div>
-<p class="small text-muted">✓ — келді, к — кешікті, с — себепті, н — себепсіз келмеді.
-   Себепсіз жіберілген сабақ @AttendanceReportViewModel.WarningPercent%-дан асса, жол қызылмен белгіленеді.</p>
+<p class="small text-muted">@L["✓ — келді, к — кешікті, с — себепті, н — себепсіз келмеді."]
+   @L["Себепсіз жіберілген сабақ {0}%-дан асса, жол қызылмен белгіленеді.", AttendanceReportViewModel.WarningPercent]</p>
 @if (Model.Dates.Count == 0)
 {
-    <div class="alert alert-info">Әзірге қатысу белгіленбеген.</div>
+    <div class="alert alert-info">@L["Әзірге қатысу белгіленбеген."]</div>
 }
 else
 {
@@ -31,9 +31,9 @@ else
 <table class="table table-sm table-bordered align-middle bg-white small">
     <thead class="table-light">
         <tr>
-            <th>Студент</th>
+            <th>@L["Студент"]</th>
             @foreach (var d in Model.Dates) { <th class="text-center">@d.ToString("dd.MM")</th> }
-            <th>Келді</th><th>Кешікті</th><th>Себепті</th><th>Келмеді</th><th>% жіберу</th>
+            <th>@L["Келді"]</th><th>@L["Кешікті"]</th><th>@L["Себепті"]</th><th>@L["Келмеді"]</th><th>@L["% жіберу"]</th>
         </tr>
     </thead>
     <tbody>

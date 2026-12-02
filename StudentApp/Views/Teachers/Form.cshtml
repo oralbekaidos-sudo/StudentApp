@@ -1,5 +1,5 @@
 @model Teacher
-@{ var isNew = Model.Id == 0; ViewData["Title"] = isNew ? "Жаңа оқытушы" : "Оқытушыны өзгерту"; }
+@{ var isNew = Model.Id == 0; ViewData["Title"] = isNew ? L["Жаңа оқытушы"].Value : L["Оқытушыны өзгерту"].Value; }
 <h2>@ViewData["Title"]</h2>
 <form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@(isNew ? null : Model.Id)" method="post" class="col-lg-7">
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
@@ -23,7 +23,7 @@
         </div>
         <div class="col-md-6 mb-3">
             <label asp-for="Position" class="form-label"></label>
-            <input asp-for="Position" class="form-control" placeholder="Аға оқытушы" />
+            <input asp-for="Position" class="form-control" placeholder="@L["Аға оқытушы"]" />
         </div>
     </div>
     <div class="mb-3">
@@ -34,7 +34,7 @@
     {
         <div class="form-check mb-3">
             <input type="checkbox" name="sendInvite" value="true" class="form-check-input" id="sendInvite" />
-            <label for="sendInvite" class="form-check-label">Аккаунт ашып, email-ге шақыру жіберу</label>
+            <label for="sendInvite" class="form-check-label">@L["Аккаунт ашып, email-ге шақыру жіберу"]</label>
         </div>
     }
     <button type="submit" class="btn btn-primary">@L["Сақтау"]</button>

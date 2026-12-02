@@ -6,7 +6,7 @@
 </div>
 <partial name="_Alerts" />
 <table class="table table-hover align-middle bg-white">
-    <thead class="table-light"><tr><th>Атауы</th><th>Қысқаша</th><th>Мамандықтар</th><th>Студенттер</th><th class="text-end">Әрекет</th></tr></thead>
+    <thead class="table-light"><tr><th>@L["Атауы"]</th><th>@L["Қысқаша"]</th><th>@L["Мамандықтар"]</th><th>@L["Студенттер"]</th><th class="text-end">@L["Әрекет"]</th></tr></thead>
     <tbody>
     @foreach (var f in Model)
     {
@@ -17,7 +17,7 @@
             <td><a asp-controller="Students" asp-action="Index" asp-route-facultyId="@f.Id">@(counts.GetValueOrDefault(f.Id))</a></td>
             <td class="text-end text-nowrap">
                 <a asp-action="Edit" asp-route-id="@f.Id" class="btn btn-outline-primary btn-sm">@L["Өзгерту"]</a>
-                <form asp-action="Delete" asp-route-id="@f.Id" method="post" class="d-inline" onsubmit="return confirm('Өшірілсін бе?')">
+                <form asp-action="Delete" asp-route-id="@f.Id" method="post" class="d-inline" onsubmit="return confirm('@L["Өшірілсін бе?"]')">
                     <button class="btn btn-outline-danger btn-sm">@L["Жою"]</button>
                 </form>
             </td>

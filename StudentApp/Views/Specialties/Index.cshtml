@@ -13,7 +13,7 @@
     </div>
 </form>
 <table class="table table-hover align-middle bg-white">
-    <thead class="table-light"><tr><th>Коды</th><th>Мамандық</th><th>Факультет</th><th>Топтар</th><th class="text-end">Әрекет</th></tr></thead>
+    <thead class="table-light"><tr><th>@L["Коды"]</th><th>@L["Мамандық"]</th><th>@L["Факультет"]</th><th>@L["Топтар"]</th><th class="text-end">@L["Әрекет"]</th></tr></thead>
     <tbody>
     @foreach (var s in Model)
     {
@@ -24,7 +24,7 @@
             <td><a asp-controller="Groups" asp-action="Index" asp-route-specialtyId="@s.Id">@s.Groups.Count</a></td>
             <td class="text-end text-nowrap">
                 <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-outline-primary btn-sm">@L["Өзгерту"]</a>
-                <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('Өшірілсін бе?')">
+                <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('@L["Өшірілсін бе?"]')">
                     <button class="btn btn-outline-danger btn-sm">@L["Жою"]</button>
                 </form>
             </td>

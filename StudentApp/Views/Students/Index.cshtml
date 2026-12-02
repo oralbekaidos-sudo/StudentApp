@@ -57,7 +57,7 @@
         </select>
     </div>
     <div class="col-md-1">
-        <select name="course" asp-items="Lookups.Courses(f.Course)" class="form-select">
+        <select name="course" asp-items='Lookups.Courses(f.Course, L["{0} курс"].Value)' class="form-select">
             <option value="">@L["Курс"]</option>
         </select>
     </div>
@@ -77,7 +77,7 @@
         }
         else if (!string.IsNullOrEmpty(Model.SearchString))
         {
-            <text>«@Model.SearchString» сұрауы бойынша ештеңе табылмады.</text>
+            <text>@L["«{0}» сұрауы бойынша ештеңе табылмады.", Model.SearchString]</text>
         }
         else
         {
@@ -88,8 +88,8 @@
 else
 {
     <p class="text-muted small">
-        Барлығы: @Model.TotalCount · Көрсетілуде: @Model.FirstItemNumber–@Model.LastItemNumber
-        @if (!string.IsNullOrEmpty(Model.SearchString)) { <span>· Іздеу: «@Model.SearchString»</span> }
+        @L["Барлығы: {0} · Көрсетілуде: {1}–{2}", Model.TotalCount, Model.FirstItemNumber, Model.LastItemNumber]
+        @if (!string.IsNullOrEmpty(Model.SearchString)) { <span>@L["· Іздеу: «{0}»", Model.SearchString]</span> }
     </p>
     <div class="table-responsive">
     <table class="table table-hover align-middle">
@@ -113,7 +113,7 @@ else
                 <td>@s.Group?.Specialty?.Name</td>
                 <td>@s.Group?.Name</td>
                 <td>@s.Group?.Course</td>
-                @if (f.Archived) { <td>@s.ArchiveReason <span class="text-muted small">@s.ArchivedAtUtc?.ToLocalTime().ToString("dd.MM.yyyy")</span></td> }
+                @if (f.Archived) { <td>@L[s.ArchiveReason ?? ""] <span class="text-muted small">@s.ArchivedAtUtc?.ToLocalTime().ToString("dd.MM.yyyy")</span></td> }
                 <td class="text-end text-nowrap">
                     @if (isAdmin && !s.IsArchived)
                     {
@@ -134,7 +134,7 @@ else
     </table>
     </div>
 
-    <nav aria-label="Беттер">
+    <nav aria-label="@L["Беттер"]">
         <ul class="pagination">
             <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
                 <a class="page-link" asp-action="Index" asp-all-route-data="f.ToRoute(Model.PageNumber - 1)">‹ @L["Алдыңғы"]</a>
@@ -149,7 +149,7 @@ else
                 <a class="page-link" asp-action="Index" asp-all-route-data="f.ToRoute(Model.PageNumber + 1)">@L["Келесі"] ›</a>
             </li>
         </ul>
-        <p class="small text-muted">Бет @Model.PageNumber / @Model.TotalPages</p>
+        <p class="small text-muted">@L["Бет {0} / {1}", Model.PageNumber, Model.TotalPages]</p>
     </nav>
 }
 @* Батырмаларды жасыру — тек UI. Нақты қорғаныс серверде: [Authorize(Roles = "Admin")] *@

@@ -10,7 +10,7 @@ namespace StudentApp.Controllers;
 
 /// <summary>Жеке баптаулар: құпиясөзді өзгерту, email растау, екі факторлы аутентификация (TOTP).</summary>
 [Authorize]
-public class ManageController : Controller
+public class ManageController : LocalizedController
 {
     private const string AuthenticatorUriFormat = "otpauth://totp/{0}:{1}?secret={2}&issuer={0}&digits=6";
 
@@ -50,12 +50,12 @@ public class ManageController : Controller
         if (!result.Succeeded)
         {
             foreach (var e in result.Errors)
-                ModelState.AddModelError(string.Empty, e.Code == "PasswordMismatch" ? "Қазіргі құпиясөз қате." : e.Description);
+                ModelState.AddModelError(string.Empty, e.Code == "PasswordMismatch" ? T["Қазіргі құпиясөз қате."].Value : e.Description);
             return View(model);
         }
         await _signIn.RefreshSignInAsync(user);
         _logger.LogInformation("Құпиясөз өзгертілді: {Email}", user.Email);
-        TempData["Message"] = "Құпиясөз өзгертілді.";
+        TempData["Message"] = T["Құпиясөз өзгертілді."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -81,7 +81,7 @@ public class ManageController : Controller
         var valid = await _users.VerifyTwoFactorTokenAsync(user, _users.Options.Tokens.AuthenticatorTokenProvider, code);
         if (!valid)
         {
-            ModelState.AddModelError(nameof(model.Code), "Код қате. Телефондағы уақыттың дұрыстығын тексеріңіз.");
+            ModelState.AddModelError(nameof(model.Code), T["Код қате. Телефондағы уақыттың дұрыстығын тексеріңіз."].Value);
             return View(await BuildAuthenticatorModelAsync(user));
         }
 
@@ -120,7 +120,7 @@ public class ManageController : Controller
         await _users.ResetAuthenticatorKeyAsync(user); // ескі QR қайта жарамсын
         await _signIn.RefreshSignInAsync(user);
         _logger.LogWarning("2FA өшірілді: {Email}", user.Email);
-        TempData["Message"] = "Екі факторлы аутентификация өшірілді.";
+        TempData["Message"] = T["Екі факторлы аутентификация өшірілді."].Value;
         return RedirectToAction(nameof(Index));
     }
 

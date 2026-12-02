@@ -10,7 +10,7 @@ using StudentApp.ViewModels;
 namespace StudentApp.Controllers;
 
 [Authorize] // бүкіл контроллер: тек жүйеге кірген пайдаланушылар
-public class StudentsController : Controller
+public class StudentsController : LocalizedController
 {
     public const int PageSize = 5;
     private const long FormLimit = 5 * 1024 * 1024; // сұраныс шегі; 2 МБ ережесін AvatarStorage тексереді
@@ -144,7 +144,7 @@ public class StudentsController : Controller
         await SaveOrDiscardImageAsync(student.ProfileImagePath);
         _logger.LogInformation("Студент қосылды: {Id} {Name}", student.Id, student.FullName);
 
-        TempData["Message"] = $"«{student.FullName}» қосылды.";
+        TempData["Message"] = T["«{0}» қосылды.", student.FullName].Value;
         return RedirectToAction(nameof(Details), new { id = student.Id });
     }
 
@@ -188,7 +188,7 @@ public class StudentsController : Controller
         await SaveOrDiscardImageAsync(newImage);
         _avatars.Delete(oldImage); // ескі сурет тек сәтті сақтаудан кейін өшіріледі
 
-        TempData["Message"] = $"«{student.FullName}» өзгертілді.";
+        TempData["Message"] = T["«{0}» өзгертілді.", student.FullName].Value;
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -212,7 +212,7 @@ public class StudentsController : Controller
         var student = await _db.Students.FindAsync(model.Id);
         if (student is null) return NotFound();
         if (!ArchiveViewModel.Reasons.Contains(model.Reason))
-            ModelState.AddModelError(nameof(model.Reason), "Себебін тізімнен таңдаңыз");
+            ModelState.AddModelError(nameof(model.Reason), T["Себебін тізімнен таңдаңыз"].Value);
         if (!ModelState.IsValid)
         {
             model.FullName = student.FullName;
@@ -225,7 +225,7 @@ public class StudentsController : Controller
         await _db.SaveChangesAsync();
         _logger.LogInformation("Студент мұрағатқа жіберілді: {Id} ({Reason})", student.Id, model.Reason);
 
-        TempData["Message"] = $"«{student.FullName}» мұрағатқа жіберілді ({model.Reason}).";
+        TempData["Message"] = T["«{0}» мұрағатқа жіберілді ({1}).", student.FullName, model.Reason].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -238,7 +238,7 @@ public class StudentsController : Controller
         student.ArchivedAtUtc = null;
         student.ArchiveReason = null;
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{student.FullName}» мұрағаттан қайтарылды.";
+        TempData["Message"] = T["«{0}» мұрағаттан қайтарылды.", student.FullName].Value;
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -265,7 +265,7 @@ public class StudentsController : Controller
         await _db.SaveChangesAsync();
         _avatars.Delete(student.ProfileImagePath);
 
-        TempData["Message"] = $"«{student.FullName}» біржола жойылды.";
+        TempData["Message"] = T["«{0}» біржола жойылды.", student.FullName].Value;
         return RedirectToAction(nameof(Index), new { archived = true });
     }
 
@@ -277,14 +277,14 @@ public class StudentsController : Controller
         if (student is null) return NotFound();
         if (string.IsNullOrWhiteSpace(student.Email))
         {
-            TempData["Error"] = "Алдымен студенттің email-ін енгізіңіз.";
+            TempData["Error"] = T["Алдымен студенттің email-ін енгізіңіз."].Value;
             return RedirectToAction(nameof(Details), new { id });
         }
         var (user, error) = await inviter.InviteAsync(student.Email, student.FirstName, student.LastName,
             IdentitySeeder.StudentRole, Url, Request.Scheme);
         if (user is null)
         {
-            TempData["Error"] = $"Шақыру жіберілмеді: {error}";
+            TempData["Error"] = T["Шақыру жіберілмеді: {0}", error ?? ""].Value;
             return RedirectToAction(nameof(Details), new { id });
         }
         if (student.UserId is null && !await _db.Students.AnyAsync(s => s.UserId == user.Id))
@@ -292,7 +292,7 @@ public class StudentsController : Controller
             student.UserId = user.Id; // Admin енгізген email — сенімді
             await _db.SaveChangesAsync();
         }
-        TempData["Message"] = $"{student.Email} адресіне шақыру жіберілді.";
+        TempData["Message"] = T["{0} адресіне шақыру жіберілді.", student.Email].Value;
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -306,26 +306,26 @@ public class StudentsController : Controller
     {
         if (model.File is not { Length: > 0 })
         {
-            ModelState.AddModelError(nameof(model.File), "Файлды таңдаңыз");
+            ModelState.AddModelError(nameof(model.File), T["Файлды таңдаңыз"].Value);
             return View(model);
         }
         var ext = Path.GetExtension(model.File.FileName).ToLowerInvariant();
         if (ext is not (".xlsx" or ".csv"))
         {
-            ModelState.AddModelError(nameof(model.File), "Тек .xlsx немесе .csv файлдары");
+            ModelState.AddModelError(nameof(model.File), T["Тек .xlsx немесе .csv файлдары"].Value);
             return View(model);
         }
 
         await using var stream = model.File.OpenReadStream();
         model.Result = await importer.ImportAsync(stream, model.File.FileName, model.SkipInvalid, HttpContext.RequestAborted);
         if (model.Result.Imported > 0)
-            TempData["Message"] = $"{model.Result.Imported} студент қосылды.";
+            TempData["Message"] = T["{0} студент қосылды.", model.Result.Imported].Value;
         return View(model);
     }
 
     [HttpGet, Authorize(Roles = IdentitySeeder.AdminRole)]
     public IActionResult ImportTemplate()
-        => File(ExcelService.ImportTemplate(), ExcelService.ContentType, "students-template.xlsx");
+        => File(ExcelService.ImportTemplate(s => T[s].Value), ExcelService.ContentType, "students-template.xlsx");
 
     // Ағымдағы сүзгі бойынша тізімді Excel-ге шығару (Admin, Teacher)
     [HttpGet, Authorize(Roles = IdentitySeeder.AdminRole + "," + IdentitySeeder.TeacherRole)]
@@ -336,7 +336,7 @@ public class StudentsController : Controller
         var students = await ApplySort(ApplyFilter(_db.Students.AsNoTracking(), filter), filter.Sort)
             .Include(s => s.Group).ThenInclude(g => g!.Specialty).ThenInclude(sp => sp!.Faculty)
             .ToListAsync();
-        return File(ExcelService.StudentsWorkbook(students), ExcelService.ContentType, $"students-{DateTime.Now:yyyyMMdd}.xlsx");
+        return File(ExcelService.StudentsWorkbook(students, s => T[s].Value), ExcelService.ContentType, $"students-{DateTime.Now:yyyyMMdd}.xlsx");
     }
 
     // Дерекқорға сақтау сәтсіз болса, жаңа ғана жазылған сурет файлы дискіде "жетім" болып қалмауы үшін өшіріледі
@@ -356,13 +356,13 @@ public class StudentsController : Controller
     private async Task ValidateAsync(StudentFormViewModel model)
     {
         if (model.GroupId > 0 && !await _db.Groups.AnyAsync(g => g.Id == model.GroupId))
-            ModelState.AddModelError(nameof(model.GroupId), "Мұндай топ жоқ");
+            ModelState.AddModelError(nameof(model.GroupId), T["Мұндай топ жоқ"].Value);
 
         if (!string.IsNullOrWhiteSpace(model.Email))
         {
             var email = model.Email.Trim().ToUpper();
             if (await _db.Students.AnyAsync(s => s.Id != model.Id && s.Email != null && s.Email.ToUpper() == email))
-                ModelState.AddModelError(nameof(model.Email), "Бұл email басқа студентке тіркелген");
+                ModelState.AddModelError(nameof(model.Email), T["Бұл email басқа студентке тіркелген"].Value);
         }
 
         if (model.Avatar is null) return;

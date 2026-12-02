@@ -1,12 +1,11 @@
 @model Student
-@{ ViewData["Title"] = "Біржола жою"; }
-<h2>Студентті біржола жою</h2>
+@{ ViewData["Title"] = L["Біржола жою"].Value; }
+<h2>@L["Студентті біржола жою"]</h2>
 <div class="alert alert-danger">
-    «@Model.FullName» (@Model.Group?.Name) жазбасы, оның <b>бағалары мен қатысу тарихы</b> толық өшіріледі.
-    Бұл әрекетті қайтару мүмкін емес.
+    @L["«{0}» ({1}) жазбасы, оның <b>бағалары мен қатысу тарихы</b> толық өшіріледі. Бұл әрекетті қайтару мүмкін емес.", Model.FullName, Model.Group?.Name ?? ""]
 </div>
 <form asp-action="DeletePermanently" method="post">
     <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Иә, біржола жою</button>
-    <a asp-action="Index" asp-route-archived="true" class="btn btn-secondary">Бас тарту</a>
+    <button type="submit" class="btn btn-danger">@L["Иә, біржола жою"]</button>
+    <a asp-action="Index" asp-route-archived="true" class="btn btn-secondary">@L["Бас тарту"]</a>
 </form>

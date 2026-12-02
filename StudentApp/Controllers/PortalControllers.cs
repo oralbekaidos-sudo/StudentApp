@@ -10,7 +10,7 @@ namespace StudentApp.Controllers;
 
 /// <summary>Хабарландырулар: Admin кез келген аудиторияға, оқытушы — тек өз топтарына жібереді.</summary>
 [Authorize]
-public class AnnouncementsController : Controller
+public class AnnouncementsController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly CurrentPerson _current;
@@ -58,7 +58,7 @@ public class AnnouncementsController : Controller
     }
 
     [HttpPost, Authorize(Roles = IdentitySeeder.AdminRole + "," + IdentitySeeder.TeacherRole), ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Announcement model)
+    public async Task<IActionResult> Create(Announcement model, bool sendEmail, [FromServices] IAppEmailSender email)
     {
         var isAdmin = User.IsInRole(IdentitySeeder.AdminRole);
         // Мақсатты аудиторияға сәйкес емес өрістерді тазалау
@@ -66,10 +66,10 @@ public class AnnouncementsController : Controller
         model.Course = model.Audience == AnnouncementAudience.Course ? model.Course : null;
         model.GroupId = model.Audience == AnnouncementAudience.Group ? model.GroupId : null;
 
-        if (!Enum.IsDefined(model.Audience)) ModelState.AddModelError(nameof(model.Audience), "Аудиторияны таңдаңыз");
-        if (model.Audience == AnnouncementAudience.Faculty && model.FacultyId is null) ModelState.AddModelError(nameof(model.FacultyId), "Факультетті таңдаңыз");
-        if (model.Audience == AnnouncementAudience.Course && model.Course is not (>= 1 and <= 6)) ModelState.AddModelError(nameof(model.Course), "Курсты таңдаңыз");
-        if (model.Audience == AnnouncementAudience.Group && model.GroupId is null) ModelState.AddModelError(nameof(model.GroupId), "Топты таңдаңыз");
+        if (!Enum.IsDefined(model.Audience)) ModelState.AddModelError(nameof(model.Audience), T["Аудиторияны таңдаңыз"].Value);
+        if (model.Audience == AnnouncementAudience.Faculty && model.FacultyId is null) ModelState.AddModelError(nameof(model.FacultyId), T["Факультетті таңдаңыз"].Value);
+        if (model.Audience == AnnouncementAudience.Course && model.Course is not (>= 1 and <= 6)) ModelState.AddModelError(nameof(model.Course), T["Курсты таңдаңыз"].Value);
+        if (model.Audience == AnnouncementAudience.Group && model.GroupId is null) ModelState.AddModelError(nameof(model.GroupId), T["Топты таңдаңыз"].Value);
 
         if (!isAdmin)
         {
@@ -78,19 +78,39 @@ public class AnnouncementsController : Controller
             var myGroups = teacher is null ? new List<int>()
                 : await _db.TeachingAssignments.Where(a => a.TeacherId == teacher.Id).Select(a => a.GroupId).Distinct().ToListAsync();
             if (model.Audience != AnnouncementAudience.Group || model.GroupId is null || !myGroups.Contains(model.GroupId.Value))
-                ModelState.AddModelError(nameof(model.GroupId), "Оқытушы тек өзі сабақ беретін топқа хабарландыру жібере алады.");
+                ModelState.AddModelError(nameof(model.GroupId), T["Оқытушы тек өзі сабақ беретін топқа хабарландыру жібере алады."].Value);
         }
 
         if (!ModelState.IsValid) { await FillAsync(); return View(model); }
 
-        _db.Announcements.Add(new Announcement
+        var announcement = new Announcement
         {
             Title = model.Title.Trim(), Body = model.Body.Trim(), Audience = model.Audience,
             FacultyId = model.FacultyId, Course = model.Course, GroupId = model.GroupId,
             AuthorId = _users.GetUserId(User), CreatedAtUtc = DateTime.UtcNow
-        });
+        };
+        _db.Announcements.Add(announcement);
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Хабарландыру жарияланды.";
+        TempData["Message"] = T["Хабарландыру жарияланды."].Value;
+
+        if (sendEmail)
+        {
+            var recipients = await RecipientsAsync(announcement);
+            try
+            {
+                var body = $"<h3>{System.Net.WebUtility.HtmlEncode(announcement.Title)}</h3>" +
+                           $"<p style=\"white-space:pre-line\">{System.Net.WebUtility.HtmlEncode(announcement.Body)}</p>";
+                await email.SendBulkAsync(recipients, $"StudentApp: {announcement.Title}", body, HttpContext.RequestAborted);
+                TempData["Message"] = T["Хабарландыру жарияланды және {0} адамға email арқылы жіберілді.", recipients.Count].Value;
+            }
+            catch (Exception ex) when (ex is System.Net.Mail.SmtpException or InvalidOperationException or IOException)
+            {
+                // Хабарландыру сайтта жарияланды; хат жіберілмесе, бұл туралы ескертеміз
+                HttpContext.RequestServices.GetRequiredService<ILogger<AnnouncementsController>>()
+                    .LogError(ex, "Хабарландыру хаттары жіберілмеді");
+                TempData["Error"] = T["Хабарландыру жарияланды, бірақ email жіберілмеді (SMTP қатесі)."].Value;
+            }
+        }
         return RedirectToAction(nameof(Index));
     }
 
@@ -102,9 +122,27 @@ public class AnnouncementsController : Controller
         if (!User.IsInRole(IdentitySeeder.AdminRole) && a.AuthorId != _users.GetUserId(User)) return Forbid();
         _db.Announcements.Remove(a);
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Хабарландыру өшірілді.";
+        TempData["Message"] = T["Хабарландыру өшірілді."].Value;
         return RedirectToAction(nameof(Index));
     }
+
+    /// <summary>Хабарландыру аудиториясына сәйкес, email-і расталған пайдаланушылар.</summary>
+    private async Task<List<string>> RecipientsAsync(Announcement a)
+    {
+        var confirmed = _db.Users.Where(u => u.EmailConfirmed && u.Email != null);
+        IQueryable<string?> emails = a.Audience switch
+        {
+            AnnouncementAudience.All => confirmed.Select(u => u.Email),
+            AnnouncementAudience.Teachers => _db.Teachers.Where(t => t.User != null && t.User.EmailConfirmed).Select(t => t.User!.Email),
+            AnnouncementAudience.Faculty => ActiveLinkedStudents().Where(s => s.Group!.Specialty!.FacultyId == a.FacultyId).Select(s => s.User!.Email),
+            AnnouncementAudience.Course => ActiveLinkedStudents().Where(s => s.Group!.Course == a.Course).Select(s => s.User!.Email),
+            _ => ActiveLinkedStudents().Where(s => s.GroupId == a.GroupId).Select(s => s.User!.Email),
+        };
+        return (await emails.Where(e => e != null).Distinct().ToListAsync()).Select(e => e!).ToList();
+    }
+
+    private IQueryable<Student> ActiveLinkedStudents()
+        => _db.Students.Where(s => !s.IsArchived && s.User != null && s.User.EmailConfirmed);
 
     private async Task FillAsync()
     {
@@ -125,7 +163,7 @@ public class AnnouncementsController : Controller
 
 /// <summary>Басты бет: рөлге қарай Admin статистикасы, оқытушының бүгінгі сабақтары немесе студент бетіне бағыттау.</summary>
 [Authorize]
-public class DashboardController : Controller
+public class DashboardController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly CurrentPerson _current;
@@ -158,23 +196,27 @@ public class DashboardController : Controller
             AcademicYear = year
         };
 
+        // Әр жолақ басылатын: сәйкес сүзгімен студенттер тізіміне апарады
         m.StudentsByFaculty = (await _db.Students.Where(s => !s.IsArchived)
-            .GroupBy(s => s.Group!.Specialty!.Faculty!.Name)
-            .Select(g => new { g.Key, Count = g.Count() }).ToListAsync())
-            .OrderByDescending(x => x.Count).Select(x => new ChartBar(x.Key, x.Count)).ToList();
+            .GroupBy(s => new { s.Group!.Specialty!.Faculty!.Id, s.Group.Specialty.Faculty.Name })
+            .Select(g => new { g.Key.Id, g.Key.Name, Count = g.Count() }).ToListAsync())
+            .OrderByDescending(x => x.Count)
+            .Select(x => new ChartBar(x.Name, x.Count, Url.Action("Index", "Students", new { facultyId = x.Id }))).ToList();
         m.StudentsByCourse = (await _db.Students.Where(s => !s.IsArchived)
             .GroupBy(s => s.Group!.Course).Select(g => new { g.Key, Count = g.Count() }).ToListAsync())
-            .OrderBy(x => x.Key).Select(x => new ChartBar($"{x.Key} курс", x.Count)).ToList();
+            .OrderBy(x => x.Key)
+            .Select(x => new ChartBar(T["{0} курс", x.Key].Value, x.Count, Url.Action("Index", "Students", new { course = x.Key }))).ToList();
 
         // Бағалар (ағымдағы оқу жылы) — GPA топтар бойынша
         var grades = await _db.Grades.AsNoTracking()
             .Where(g => g.TeachingAssignment!.AcademicYear == year && !g.Student!.IsArchived)
-            .Select(g => new { g.StudentId, GroupName = g.Student!.Group!.Name, g.Rk1, g.Rk2, g.Exam, g.TeachingAssignment!.Subject!.Credits })
+            .Select(g => new { g.StudentId, g.Student!.GroupId, GroupName = g.Student.Group!.Name, g.Rk1, g.Rk2, g.Exam, g.TeachingAssignment!.Subject!.Credits })
             .ToListAsync();
-        var results = grades.Select(g => new { g.StudentId, g.GroupName, Result = GradeCalculator.Calculate(g.Rk1, g.Rk2, g.Exam), g.Credits }).ToList();
+        var results = grades.Select(g => new { g.StudentId, g.GroupId, g.GroupName, Result = GradeCalculator.Calculate(g.Rk1, g.Rk2, g.Exam), g.Credits }).ToList();
         m.AverageGpa = GradeCalculator.Gpa(results.Select(r => (r.Result, r.Credits)));
-        m.GpaByGroup = results.GroupBy(r => r.GroupName)
-            .Select(g => new ChartBar(g.Key, GradeCalculator.Gpa(g.Select(r => (r.Result, r.Credits))) ?? 0))
+        m.GpaByGroup = results.GroupBy(r => new { r.GroupId, r.GroupName })
+            .Select(g => new ChartBar(g.Key.GroupName, GradeCalculator.Gpa(g.Select(r => (r.Result, r.Credits))) ?? 0,
+                Url.Action("Index", "Students", new { groupId = g.Key.GroupId })))
             .Where(b => b.Value > 0).OrderByDescending(b => b.Value).ToList();
         m.FailingCount = results.Where(r => r.Result.Status is GradeStatus.NotAdmitted or GradeStatus.ExamFailed)
             .Select(r => r.StudentId).Distinct().Count();
@@ -212,7 +254,7 @@ public class DashboardController : Controller
     }
 }
 
-public record ChartBar(string Label, double Value);
+public record ChartBar(string Label, double Value, string? Url = null);
 public record LowAttendanceRow(int StudentId, string Name, string Group, double AbsentPercent);
 
 public class DashboardViewModel
@@ -235,7 +277,7 @@ public class DashboardViewModel
 
 /// <summary>Студенттің жеке беті: бағалар, GPA, қатысу, кесте, хабарландырулар.</summary>
 [Authorize]
-public class MyController : Controller
+public class MyController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly CurrentPerson _current;
@@ -298,7 +340,7 @@ public class MyPageViewModel
 
 /// <summary>Өзгерістер журналы (кім, қашан, не өзгертті). Тек Admin.</summary>
 [Authorize(Roles = IdentitySeeder.AdminRole)]
-public class AuditController : Controller
+public class AuditController : LocalizedController
 {
     private const int PageSize = 50;
     private readonly AppDbContext _db;

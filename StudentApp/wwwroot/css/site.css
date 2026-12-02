@@ -16,6 +16,11 @@ body { background: #f7f9fc; }
 .bar-track { background: #eef2f8; border-radius: 4px; height: 14px; overflow: hidden; }
 .bar-fill { background: #3d6fd6; height: 100%; border-radius: 4px; }
 .bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-link { color: inherit; text-decoration: none; border-radius: 4px; padding: 2px 4px; margin: 0 -4px; }
+.bar-link:hover, .bar-link:focus-visible { background: #eef2f8; }
+.bar-link:hover .bar-fill { background: #2a56b3; }
+.bar-track span.bar-fill { display: block; }
+.bar-link .bar-track { display: block; }
 
 /* Журнал */
 .gradebook input[type=number] { max-width: 80px; }

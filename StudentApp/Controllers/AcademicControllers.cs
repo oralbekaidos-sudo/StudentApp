@@ -10,7 +10,7 @@ namespace StudentApp.Controllers;
 
 /// <summary>Электрондық журнал: РК1, РК2, емтихан. Оқытушы тек өз пәндерін, Admin — барлығын.</summary>
 [Authorize(Roles = IdentitySeeder.AdminRole + "," + IdentitySeeder.TeacherRole)]
-public class GradebookController : Controller
+public class GradebookController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly CurrentPerson _current;
@@ -84,8 +84,8 @@ public class GradebookController : Controller
         var saved = await _db.SaveChangesAsync();
         _logger.LogInformation("Журнал сақталды: assignment {Id}, {Count} өзгеріс, {User}", id, saved, User.Identity?.Name);
         if (errors > 0)
-            TempData["Error"] = $"{errors} жолда баға 0–100 аралығынан тыс — олар сақталмады.";
-        TempData["Message"] = "Бағалар сақталды.";
+            TempData["Error"] = T["{0} жолда баға 0–100 аралығынан тыс — олар сақталмады.", errors].Value;
+        TempData["Message"] = T["Бағалар сақталды."].Value;
         return RedirectToAction(nameof(Edit), new { id });
     }
 
@@ -96,7 +96,18 @@ public class GradebookController : Controller
         if (model is null) return NotFound();
         var rows = model.Rows.Select(r => new GradeSheetRow(r.StudentName!, r.Rk1, r.Rk2, r.Exam, r.Result!));
         var name = $"vedomost-{model.Assignment.Group?.Name}-{model.Assignment.Subject?.Code ?? model.Assignment.SubjectId.ToString()}.xlsx";
-        return File(ExcelService.GradeSheet(model.Assignment, rows), ExcelService.ContentType, name);
+        return File(ExcelService.GradeSheet(model.Assignment, rows, s => T[s].Value), ExcelService.ContentType, name);
+    }
+
+    // Нағыз PDF файл (QuestPDF) — қол қоюға және мұрағатқа арналған ведомость
+    public async Task<IActionResult> Pdf(int id)
+    {
+        if (!await _current.CanManageAssignmentAsync(User, id)) return Forbid();
+        var model = await BuildAsync(id);
+        if (model is null) return NotFound();
+        var rows = model.Rows.Select(r => new GradeSheetRow(r.StudentName!, r.Rk1, r.Rk2, r.Exam, r.Result!)).ToList();
+        var name = $"vedomost-{model.Assignment.Group?.Name}-{model.Assignment.Subject?.Code ?? model.Assignment.SubjectId.ToString()}.pdf";
+        return File(PdfService.GradeSheet(model.Assignment, rows, s => T[s].Value), PdfService.ContentType, name);
     }
 
     // Басып шығаруға (немесе браузерде PDF ретінде сақтауға) арналған ведомость
@@ -137,7 +148,7 @@ public class GradebookController : Controller
 
 /// <summary>Сабаққа қатысу: оқытушы күн сайын белгілейді, есепте жіберілген сабақ пайызы көрсетіледі.</summary>
 [Authorize(Roles = IdentitySeeder.AdminRole + "," + IdentitySeeder.TeacherRole)]
-public class AttendanceController : Controller
+public class AttendanceController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly CurrentPerson _current;
@@ -182,7 +193,7 @@ public class AttendanceController : Controller
         if (a is null) return NotFound();
         if (date > DateOnly.FromDateTime(DateTime.Today))
         {
-            TempData["Error"] = "Болашақ күнге қатысу белгілеуге болмайды.";
+            TempData["Error"] = T["Болашақ күнге қатысу белгілеуге болмайды."].Value;
             return RedirectToAction(nameof(Take), new { id });
         }
 
@@ -198,7 +209,7 @@ public class AttendanceController : Controller
                 _db.Attendance.Add(new AttendanceRecord { TeachingAssignmentId = id, StudentId = row.StudentId, Date = date, Status = row.Status });
         }
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"{date:dd.MM.yyyy} күнгі қатысу сақталды.";
+        TempData["Message"] = T["{0:dd.MM.yyyy} күнгі қатысу сақталды.", date].Value;
         return RedirectToAction(nameof(Take), new { id, date = date.ToString("yyyy-MM-dd") });
     }
 
@@ -242,7 +253,7 @@ public class AttendanceController : Controller
 
 /// <summary>Сабақ кестесі: Admin басқарады (қақтығыс тексерісімен), барлығы көре алады.</summary>
 [Authorize]
-public class ScheduleController : Controller
+public class ScheduleController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly ScheduleService _schedule;
@@ -288,7 +299,7 @@ public class ScheduleController : Controller
         var (y, s) = (year ?? Lookups.CurrentAcademicYear(), semester ?? Lookups.CurrentSemester());
         return View("Week", new WeekScheduleViewModel
         {
-            Title = $"{g.Name} тобының кестесі", AcademicYear = y, Semester = s, Mode = "group",
+            Title = T["{0} тобының кестесі", g.Name].Value, AcademicYear = y, Semester = s, Mode = "group",
             Entries = await _schedule.ForGroupAsync(id, y, s)
         });
     }
@@ -300,7 +311,7 @@ public class ScheduleController : Controller
         var (y, s) = (year ?? Lookups.CurrentAcademicYear(), semester ?? Lookups.CurrentSemester());
         return View("Week", new WeekScheduleViewModel
         {
-            Title = $"{t.FullName} — сабақ кестесі", AcademicYear = y, Semester = s, Mode = "teacher",
+            Title = T["{0} — сабақ кестесі", t.FullName].Value, AcademicYear = y, Semester = s, Mode = "teacher",
             Entries = await _schedule.ForTeacherAsync(id, y, s)
         });
     }
@@ -310,7 +321,7 @@ public class ScheduleController : Controller
         var (y, s) = (year ?? Lookups.CurrentAcademicYear(), semester ?? Lookups.CurrentSemester());
         return View("Week", new WeekScheduleViewModel
         {
-            Title = $"{id} аудиториясының кестесі", AcademicYear = y, Semester = s, Mode = "room",
+            Title = T["{0} аудиториясының кестесі", id].Value, AcademicYear = y, Semester = s, Mode = "room",
             Entries = await _schedule.ForRoomAsync(id, y, s)
         });
     }
@@ -333,7 +344,7 @@ public class ScheduleController : Controller
         }
         _db.ScheduleEntries.Add(Copy(model, new ScheduleEntry()));
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Сабақ кестеге қосылды.";
+        TempData["Message"] = T["Сабақ кестеге қосылды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -360,7 +371,7 @@ public class ScheduleController : Controller
         }
         Copy(model, e);
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Сақталды.";
+        TempData["Message"] = T["Сақталды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -371,7 +382,7 @@ public class ScheduleController : Controller
         if (e is null) return NotFound();
         _db.ScheduleEntries.Remove(e);
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Сабақ кестеден алынды.";
+        TempData["Message"] = T["Сабақ кестеден алынды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -389,7 +400,7 @@ public class ScheduleController : Controller
     private async Task ValidateAsync(ScheduleEntry m)
     {
         if (m.EndTime <= m.StartTime)
-            ModelState.AddModelError(nameof(m.EndTime), "Аяқталу уақыты басталудан кейін болуы керек");
+            ModelState.AddModelError(nameof(m.EndTime), T["Аяқталу уақыты басталудан кейін болуы керек"].Value);
         if (!ModelState.IsValid) return;
         foreach (var c in await _schedule.FindConflictsAsync(m))
             ModelState.AddModelError(string.Empty, c);

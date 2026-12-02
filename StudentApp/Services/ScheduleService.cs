@@ -7,7 +7,18 @@ namespace StudentApp.Services;
 public class ScheduleService
 {
     private readonly AppDbContext _db;
-    public ScheduleService(AppDbContext db) => _db = db;
+    private readonly Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? _t;
+
+    public ScheduleService(AppDbContext db, Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? t = null)
+    {
+        _db = db;
+        _t = t;
+    }
+
+    // Аударма: localizer болмаса (unit-тест), қазақша мәтін форматталып қайтарылады
+    private string Tr(string key, params object[] args)
+        => _t is null ? string.Format(key, args) : _t[key, args].Value;
+
 
     /// <summary>Екі уақыт аралығы қиылыса ма? Шекаралас (бірі аяқталған сәтте екіншісі басталса) — қиылыспайды.</summary>
     public static bool Overlaps(TimeOnly start1, TimeOnly end1, TimeOnly start2, TimeOnly end2)
@@ -21,7 +32,7 @@ public class ScheduleService
     {
         var a = await _db.TeachingAssignments.AsNoTracking()
             .FirstOrDefaultAsync(x => x.Id == entry.TeachingAssignmentId, ct);
-        if (a is null) return new() { "Пән/топ табылмады." };
+        if (a is null) return new() { Tr("Пән/топ табылмады.") };
 
         var sameDay = await _db.ScheduleEntries.AsNoTracking()
             .Include(s => s.TeachingAssignment).ThenInclude(t => t!.Subject)
@@ -38,11 +49,11 @@ public class ScheduleService
             var t = other.TeachingAssignment!;
             var when = $"{other.StartTime:HH\\:mm}–{other.EndTime:HH\\:mm}";
             if (string.Equals(other.Room.Trim(), entry.Room.Trim(), StringComparison.OrdinalIgnoreCase))
-                conflicts.Add($"{entry.Room} аудиториясы бос емес: {when} — {t.Subject?.Name} ({t.Group?.Name}).");
+                conflicts.Add(Tr("{0} аудиториясы бос емес: {1} — {2} ({3}).", entry.Room, when, t.Subject?.Name ?? "", t.Group?.Name ?? ""));
             if (t.TeacherId == a.TeacherId)
-                conflicts.Add($"Оқытушы {t.Teacher?.FullName} бос емес: {when} — {t.Subject?.Name} ({t.Group?.Name}).");
+                conflicts.Add(Tr("Оқытушы {0} бос емес: {1} — {2} ({3}).", t.Teacher?.FullName ?? "", when, t.Subject?.Name ?? "", t.Group?.Name ?? ""));
             if (t.GroupId == a.GroupId)
-                conflicts.Add($"{t.Group?.Name} тобының сабағы бар: {when} — {t.Subject?.Name}.");
+                conflicts.Add(Tr("{0} тобының сабағы бар: {1} — {2}.", t.Group?.Name ?? "", when, t.Subject?.Name ?? ""));
         }
         return conflicts;
     }

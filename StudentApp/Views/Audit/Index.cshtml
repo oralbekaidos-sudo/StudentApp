@@ -4,24 +4,24 @@
     var entities = ViewBag.Entities as List<string> ?? new();
     var page = (int)ViewBag.Page;
     var totalPages = (int)ViewBag.TotalPages;
-    string Action(string a) => a switch { "Added" => "қосылды", "Modified" => "өзгертілді", "Deleted" => "өшірілді", _ => a };
+    string Action(string a) => a switch { "Added" => L["қосылды"].Value, "Modified" => L["өзгертілді"].Value, "Deleted" => L["өшірілді"].Value, _ => a };
     string Css(string a) => a switch { "Added" => "bg-success", "Modified" => "bg-primary", "Deleted" => "bg-danger", _ => "bg-secondary" };
 }
 <h2>@L["Өзгерістер журналы"]</h2>
-<p class="text-muted small">Кім, қашан, қандай жазбаны өзгерткені (бағалар, студенттер, қатысу, кесте т.б.). Жазбаларды өзгертуге немесе өшіруге болмайды.</p>
+<p class="text-muted small">@L["Кім, қашан, қандай жазбаны өзгерткені (бағалар, студенттер, қатысу, кесте т.б.). Жазбаларды өзгертуге немесе өшіруге болмайды."]</p>
 <form method="get" class="row g-2 mb-3">
     <div class="col-md-3">
         <select name="entity" class="form-select">
-            <option value="">Барлық кесте</option>
+            <option value="">@L["Барлық кесте"]</option>
             @foreach (var e in entities) { <option value="@e" selected="@(e == (string?)ViewBag.Entity)">@e</option> }
         </select>
     </div>
-    <div class="col-md-3"><input name="user" value="@ViewBag.User" class="form-control" placeholder="Пайдаланушы (email)" /></div>
+    <div class="col-md-3"><input name="user" value="@ViewBag.User" class="form-control" placeholder="@L["Пайдаланушы (email)"]" /></div>
     <div class="col-auto"><button class="btn btn-primary">@L["Іздеу"]</button></div>
 </form>
 <div class="table-responsive">
 <table class="table table-sm align-middle bg-white small">
-    <thead class="table-light"><tr><th>Уақыты</th><th>Пайдаланушы</th><th>Әрекет</th><th>Кесте</th><th>Id</th><th>Өзгерістер</th></tr></thead>
+    <thead class="table-light"><tr><th>@L["Уақыты"]</th><th>@L["Пайдаланушы"]</th><th>@L["Әрекет"]</th><th>@L["Кесте"]</th><th>Id</th><th>@L["Өзгерістер"]</th></tr></thead>
     <tbody>
     @foreach (var a in Model)
     {

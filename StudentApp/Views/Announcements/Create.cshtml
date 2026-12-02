@@ -22,12 +22,12 @@
             <select asp-for="Audience" class="form-select" id="audience">
                 @if (isAdmin)
                 {
-                    <option value="All">Барлығына</option>
-                    <option value="Teachers">Оқытушыларға</option>
-                    <option value="Faculty">Факультетке</option>
-                    <option value="Course">Курсқа</option>
+                    <option value="All">@L["Барлығына"]</option>
+                    <option value="Teachers">@L["Оқытушыларға"]</option>
+                    <option value="Faculty">@L["Факультетке"]</option>
+                    <option value="Course">@L["Курсқа"]</option>
                 }
-                <option value="Group">Топқа</option>
+                <option value="Group">@L["Топқа"]</option>
             </select>
         </div>
         @if (isAdmin)
@@ -39,7 +39,7 @@
             </div>
             <div class="col-md-4 mb-3 aud aud-Course">
                 <label asp-for="Course" class="form-label"></label>
-                <select asp-for="Course" asp-items="Lookups.Courses(Model.Course)" class="form-select"><option value="">—</option></select>
+                <select asp-for="Course" asp-items='Lookups.Courses(Model.Course, L["{0} курс"].Value)' class="form-select"><option value="">—</option></select>
                 <span asp-validation-for="Course" class="text-danger"></span>
             </div>
         }
@@ -48,6 +48,10 @@
             <select asp-for="GroupId" asp-items="ViewBag.Groups" class="form-select"><option value="">—</option></select>
             <span asp-validation-for="GroupId" class="text-danger"></span>
         </div>
+    </div>
+    <div class="form-check mb-3">
+        <input type="checkbox" name="sendEmail" value="true" class="form-check-input" id="sendEmail" />
+        <label for="sendEmail" class="form-check-label">@L["Email арқылы да жіберу (email-і расталған алушыларға)"]</label>
     </div>
     <button type="submit" class="btn btn-primary">@L["Жариялау"]</button>
     <a asp-action="Index" class="btn btn-secondary">@L["Бас тарту"]</a>

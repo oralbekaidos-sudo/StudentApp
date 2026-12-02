@@ -12,7 +12,7 @@ using StudentApp.ViewModels;
 
 namespace StudentApp.Controllers;
 
-public class AccountController : Controller
+public class AccountController : LocalizedController
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
@@ -61,7 +61,7 @@ public class AccountController : Controller
             {
                 _logger.LogWarning("Тіркелу қатесі {Code}: {Description}", error.Code, error.Description);
                 var message = error.Code is "DuplicateEmail" or "DuplicateUserName"
-                    ? "Бұл email бұрын тіркелген."
+                    ? T["Бұл email бұрын тіркелген."].Value
                     : error.Description;
                 if (shown.Add(message))
                     ModelState.AddModelError(string.Empty, message);
@@ -87,7 +87,7 @@ public class AccountController : Controller
             _logger.LogError("Student рөлі берілмеді: {Errors}",
                 string.Join("; ", roleResult.Errors.Select(e => e.Description)));
             await _userManager.DeleteAsync(user);
-            ModelState.AddModelError(string.Empty, "Тіркелу кезінде сервер қатесі. Кейінірек қайталап көріңіз.");
+            ModelState.AddModelError(string.Empty, T["Тіркелу кезінде сервер қатесі. Кейінірек қайталап көріңіз."].Value);
             return View(model);
         }
         _logger.LogInformation("Жаңа пайдаланушы тіркелді: {Email} (Student)", user.Email);
@@ -96,12 +96,12 @@ public class AccountController : Controller
 
         if (_userManager.Options.SignIn.RequireConfirmedEmail)
         {
-            TempData["Message"] = "Тіркелу сәтті өтті! Email-ге жіберілген сілтеме арқылы поштаңызды растаңыз.";
+            TempData["Message"] = T["Тіркелу сәтті өтті! Email-ге жіберілген сілтеме арқылы поштаңызды растаңыз."].Value;
             return RedirectToAction(nameof(Login));
         }
 
         await _signInManager.SignInAsync(user, isPersistent: false);
-        TempData["Message"] = "Тіркелу сәтті өтті! Сіздің рөліңіз: Student. Email-ді растасаңыз, аккаунтыңыз студент жазбасына байланысады.";
+        TempData["Message"] = T["Тіркелу сәтті өтті! Сіздің рөліңіз: Student. Email-ді растасаңыз, аккаунтыңыз студент жазбасына байланысады."].Value;
         return RedirectToAction("Index", "Students");
     }
 
@@ -134,7 +134,7 @@ public class AccountController : Controller
         var user = await _userManager.GetUserAsync(User);
         if (user is null) return Challenge();
         if (!user.EmailConfirmed) await SendConfirmationEmailAsync(user);
-        TempData["Message"] = "Растау хаты қайта жіберілді.";
+        TempData["Message"] = T["Растау хаты қайта жіберілді."].Value;
         return RedirectToAction("Index", "Manage");
     }
 
@@ -162,11 +162,11 @@ public class AccountController : Controller
             return RedirectToAction(nameof(LoginWith2fa), new { returnUrl = model.ReturnUrl, rememberMe = model.RememberMe });
 
         if (result.IsLockedOut)
-            ModelState.AddModelError(string.Empty, "Аккаунт уақытша бұғатталды. Кейінірек көріңіз.");
+            ModelState.AddModelError(string.Empty, T["Аккаунт уақытша бұғатталды. Кейінірек көріңіз."].Value);
         else if (result.IsNotAllowed)
-            ModelState.AddModelError(string.Empty, "Кіру үшін алдымен email-ді растаңыз.");
+            ModelState.AddModelError(string.Empty, T["Кіру үшін алдымен email-ді растаңыз."].Value);
         else
-            ModelState.AddModelError(string.Empty, "Email немесе құпиясөз қате.");
+            ModelState.AddModelError(string.Empty, T["Email немесе құпиясөз қате."].Value);
 
         return View(model);
     }
@@ -192,9 +192,9 @@ public class AccountController : Controller
         var result = await _signInManager.TwoFactorAuthenticatorSignInAsync(code, model.RememberMe, model.RememberMachine);
         if (result.Succeeded) return RedirectToLocal(model.ReturnUrl);
         if (result.IsLockedOut)
-            ModelState.AddModelError(string.Empty, "Аккаунт уақытша бұғатталды.");
+            ModelState.AddModelError(string.Empty, T["Аккаунт уақытша бұғатталды."].Value);
         else
-            ModelState.AddModelError(nameof(model.Code), "Код қате.");
+            ModelState.AddModelError(nameof(model.Code), T["Код қате."].Value);
         return View(model);
     }
 
@@ -215,7 +215,7 @@ public class AccountController : Controller
 
         var result = await _signInManager.TwoFactorRecoveryCodeSignInAsync(model.RecoveryCode.Replace(" ", string.Empty));
         if (result.Succeeded) return RedirectToLocal(model.ReturnUrl);
-        ModelState.AddModelError(nameof(model.RecoveryCode), result.IsLockedOut ? "Аккаунт уақытша бұғатталды." : "Қалпына келтіру коды қате.");
+        ModelState.AddModelError(nameof(model.RecoveryCode), result.IsLockedOut ? T["Аккаунт уақытша бұғатталды."].Value : T["Қалпына келтіру коды қате."].Value);
         return View(model);
     }
 
@@ -254,13 +254,13 @@ public class AccountController : Controller
 
         string token;
         try { token = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(model.Code)); }
-        catch (FormatException) { ModelState.AddModelError(string.Empty, "Сілтеме жарамсыз."); return View(model); }
+        catch (FormatException) { ModelState.AddModelError(string.Empty, T["Сілтеме жарамсыз."].Value); return View(model); }
 
         var result = await _userManager.ResetPasswordAsync(user, token, model.Password);
         if (!result.Succeeded)
         {
             foreach (var e in result.Errors)
-                ModelState.AddModelError(string.Empty, e.Code == "InvalidToken" ? "Сілтеме жарамсыз немесе мерзімі өтіп кеткен." : e.Description);
+                ModelState.AddModelError(string.Empty, e.Code == "InvalidToken" ? T["Сілтеме жарамсыз немесе мерзімі өтіп кеткен."].Value : e.Description);
             return View(model);
         }
 
@@ -302,18 +302,19 @@ public class AccountController : Controller
         var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
         var code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
         var link = Url.Action(nameof(ConfirmEmail), "Account", new { userId = user.Id, code }, Request.Scheme)!;
-        await _email.SendAsync(user.Email!, "StudentApp: email-ді растаңыз",
-            $"<p>Сәлеметсіз бе, {HtmlEncoder.Default.Encode(user.FirstName)}!</p>" +
-            $"<p>Email-ді растау үшін сілтемені басыңыз: <a href=\"{HtmlEncoder.Default.Encode(link)}\">растау</a></p>" +
-            "<p>Егер сіз тіркелмеген болсаңыз, бұл хатты елемеңіз.</p>");
+        // Хат ағымдағы тілде жіберіледі; аргументтер HTML-кодталады, ал аударма мәтіндегі тегтер — бізге тиесілі
+        var t = T;
+        await _email.SendAsync(user.Email!, t["StudentApp: email-ді растаңыз"].Value,
+            t["<p>Сәлеметсіз бе, {0}!</p><p>Email-ді растау үшін сілтемені басыңыз: <a href=\"{1}\">растау</a></p><p>Егер сіз тіркелмеген болсаңыз, бұл хатты елемеңіз.</p>",
+              HtmlEncoder.Default.Encode(user.FirstName), HtmlEncoder.Default.Encode(link)].Value);
     }
 
     /// <summary>Құпиясөзді қалпына келтіру немесе Admin шақыруы (жаңа аккаунтқа құпиясөз орнату).</summary>
     internal async Task SendPasswordResetEmailAsync(ApplicationUser user, bool invitation)
-        => await SendPasswordResetEmailAsync(_userManager, _email, Url, Request.Scheme, user, invitation);
+        => await SendPasswordResetEmailAsync(_userManager, _email, T, Url, Request.Scheme, user, invitation);
 
     internal static async Task SendPasswordResetEmailAsync(UserManager<ApplicationUser> users, IAppEmailSender email,
-        IUrlHelper url, string scheme, ApplicationUser user, bool invitation)
+        Microsoft.Extensions.Localization.IStringLocalizer t, IUrlHelper url, string scheme, ApplicationUser user, bool invitation)
     {
         var token = await users.GeneratePasswordResetTokenAsync(user);
         var code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
@@ -321,12 +322,12 @@ public class AccountController : Controller
         var safeLink = HtmlEncoder.Default.Encode(link);
         var name = HtmlEncoder.Default.Encode(user.FirstName);
         if (invitation)
-            await email.SendAsync(user.Email!, "StudentApp: жүйеге шақыру",
-                $"<p>Сәлеметсіз бе, {name}!</p><p>Сізге StudentApp жүйесінде аккаунт ашылды. " +
-                $"Құпиясөз орнату үшін: <a href=\"{safeLink}\">құпиясөз орнату</a></p>");
+            await email.SendAsync(user.Email!, t["StudentApp: жүйеге шақыру"].Value,
+                t["<p>Сәлеметсіз бе, {0}!</p><p>Сізге StudentApp жүйесінде аккаунт ашылды. Құпиясөз орнату үшін: <a href=\"{1}\">құпиясөз орнату</a></p>",
+                  name, safeLink].Value);
         else
-            await email.SendAsync(user.Email!, "StudentApp: құпиясөзді қалпына келтіру",
-                $"<p>Құпиясөзді жаңарту үшін: <a href=\"{safeLink}\">жаңа құпиясөз орнату</a></p>" +
-                "<p>Егер сіз сұрамаған болсаңыз, бұл хатты елемеңіз.</p>");
+            await email.SendAsync(user.Email!, t["StudentApp: құпиясөзді қалпына келтіру"].Value,
+                t["<p>Құпиясөзді жаңарту үшін: <a href=\"{0}\">жаңа құпиясөз орнату</a></p><p>Егер сіз сұрамаған болсаңыз, бұл хатты елемеңіз.</p>",
+                  safeLink].Value);
     }
 }

@@ -106,7 +106,10 @@ builder.Services.AddRateLimiter(o =>
         _ => new FixedWindowRateLimiterOptions { PermitLimit = authPermitLimit, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
 
-builder.Services.AddControllersWithViews().AddViewLocalization();
+// Модельдердегі [Display]/[Required] мәтіндері де SharedResource арқылы аударылады (кілт — қазақша мәтін)
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(o => o.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(StudentApp.SharedResource)));
 builder.Services.AddOpenApi();
 
 var app = builder.Build();

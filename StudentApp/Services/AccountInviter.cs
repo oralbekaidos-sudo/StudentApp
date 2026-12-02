@@ -15,12 +15,15 @@ public class AccountInviter
     private readonly UserManager<ApplicationUser> _users;
     private readonly IAppEmailSender _email;
     private readonly ILogger<AccountInviter> _logger;
+    private readonly Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> _t;
 
-    public AccountInviter(UserManager<ApplicationUser> users, IAppEmailSender email, ILogger<AccountInviter> logger)
+    public AccountInviter(UserManager<ApplicationUser> users, IAppEmailSender email, ILogger<AccountInviter> logger,
+        Microsoft.Extensions.Localization.IStringLocalizer<SharedResource> t)
     {
         _users = users;
         _email = email;
         _logger = logger;
+        _t = t;
     }
 
     /// <returns>(пайдаланушы, қате хабарлама). Қате болса пайдаланушы null.</returns>
@@ -41,7 +44,7 @@ public class AccountInviter
         if (role == IdentitySeeder.TeacherRole && await _users.IsInRoleAsync(user, IdentitySeeder.StudentRole))
             await _users.RemoveFromRoleAsync(user, IdentitySeeder.StudentRole);
 
-        await AccountController.SendPasswordResetEmailAsync(_users, _email, url, scheme, user, invitation: true);
+        await AccountController.SendPasswordResetEmailAsync(_users, _email, _t, url, scheme, user, invitation: true);
         _logger.LogInformation("Шақыру жіберілді: {Email} ({Role})", email, role);
         return (user, null);
     }

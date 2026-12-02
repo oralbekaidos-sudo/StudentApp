@@ -1,26 +1,25 @@
 @model ImportViewModel
-@{ ViewData["Title"] = "Студенттерді импорттау"; }
-<h2>Студенттерді файлдан импорттау</h2>
+@{ ViewData["Title"] = L["Студенттерді импорттау"].Value; }
+<h2>@L["Студенттерді файлдан импорттау"]</h2>
 <div class="row">
 <div class="col-lg-6">
-    <p>Excel (.xlsx) немесе CSV файлының бірінші жолында бағандар: <b>Тегі</b>, <b>Аты</b>, <b>Топ</b>, <b>Email</b> (міндетті емес).
-       Орысша (Фамилия, Имя, Группа) және ағылшынша атаулар да танылады.</p>
-    <p><a asp-action="ImportTemplate" class="btn btn-outline-success btn-sm">⭳ Үлгі файлды жүктеу (.xlsx)</a></p>
+    <p>@L["Excel (.xlsx) немесе CSV файлының бірінші жолында бағандар:"] <b>@L["Тегі"]</b>, <b>@L["Аты"]</b>, <b>@L["Топ"]</b>, <b>Email</b> @L["(міндетті емес). Орысша (Фамилия, Имя, Группа) және ағылшынша атаулар да танылады."]</p>
+    <p><a asp-action="ImportTemplate" class="btn btn-outline-success btn-sm">@L["⭳ Үлгі файлды жүктеу (.xlsx)"]</a></p>
     <form asp-action="Import" method="post" enctype="multipart/form-data">
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
         <div class="mb-3">
             <label asp-for="File" class="form-label"></label>
             <input asp-for="File" type="file" class="form-control" accept=".xlsx,.csv" />
             <span asp-validation-for="File" class="text-danger"></span>
-            <div class="form-text">Ең көбі 5 МБ, 5000 жол. CSV: UTF-8 немесе Windows-1251, бөлгіш «;» немесе «,».</div>
+            <div class="form-text">@L["Ең көбі 5 МБ, 5000 жол. CSV: UTF-8 немесе Windows-1251, бөлгіш «;» немесе «,»."]</div>
         </div>
         <div class="form-check mb-3">
             <input asp-for="SkipInvalid" class="form-check-input" />
             <label asp-for="SkipInvalid" class="form-check-label"></label>
-            <div class="form-text">Белгіленбесе: бір жолда қате болса, ешбір жол қосылмайды.</div>
+            <div class="form-text">@L["Белгіленбесе: бір жолда қате болса, ешбір жол қосылмайды."]</div>
         </div>
-        <button type="submit" class="btn btn-primary">Импорттау</button>
-        <a asp-action="Index" class="btn btn-secondary">Тізімге оралу</a>
+        <button type="submit" class="btn btn-primary">@L["Импорттау"]</button>
+        <a asp-action="Index" class="btn btn-secondary">@L["Тізімге оралу"]</a>
     </form>
 </div>
 <div class="col-lg-6">
@@ -28,16 +27,16 @@
 {
     <div class="card mt-3 mt-lg-0">
         <div class="card-body">
-            <h5>Нәтиже</h5>
-            <p class="mb-1">Файлдағы жол: <b>@r.TotalRows</b> · Қосылды: <b class="text-success">@r.Imported</b> · Қате: <b class="text-danger">@r.Issues.Count</b></p>
+            <h5>@L["Нәтиже"]</h5>
+            <p class="mb-1">@L["Файлдағы жол:"] <b>@r.TotalRows</b> @L["· Қосылды:"] <b class="text-success">@r.Imported</b> @L["· Қате:"] <b class="text-danger">@r.Issues.Count</b></p>
             @if (r.Aborted)
             {
-                <div class="alert alert-warning py-2 small">Қателер болғандықтан ештеңе қосылмады. Файлды түзетіңіз немесе «Қате жолдарды өткізу» белгісін қойыңыз.</div>
+                <div class="alert alert-warning py-2 small">@L["Қателер болғандықтан ештеңе қосылмады. Файлды түзетіңіз немесе «Қате жолдарды өткізу» белгісін қойыңыз."]</div>
             }
             @if (r.Issues.Count > 0)
             {
                 <table class="table table-sm mb-0">
-                    <thead><tr><th>Жол</th><th>Қате</th></tr></thead>
+                    <thead><tr><th>@L["Жол"]</th><th>@L["Қате"]</th></tr></thead>
                     <tbody>
                     @foreach (var i in r.Issues.Take(200))
                     {
@@ -45,7 +44,7 @@
                     }
                     </tbody>
                 </table>
-                @if (r.Issues.Count > 200) { <p class="small text-muted">... тағы @(r.Issues.Count - 200) қате</p> }
+                @if (r.Issues.Count > 200) { <p class="small text-muted">@L["... тағы {0} қате", r.Issues.Count - 200]</p> }
             }
         </div>
     </div>

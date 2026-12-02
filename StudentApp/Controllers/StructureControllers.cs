@@ -10,7 +10,7 @@ namespace StudentApp.Controllers;
 // Университет құрылымы: Факультет → Мамандық → Топ, және Пәндер. Барлығы тек Admin.
 
 [Authorize(Roles = IdentitySeeder.AdminRole)]
-public class FacultiesController : Controller
+public class FacultiesController : LocalizedController
 {
     private readonly AppDbContext _db;
     public FacultiesController(AppDbContext db) => _db = db;
@@ -32,7 +32,7 @@ public class FacultiesController : Controller
         if (!ModelState.IsValid) return View("Form", model);
         _db.Faculties.Add(new Faculty { Name = model.Name.Trim(), ShortName = model.ShortName?.Trim() });
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{model.Name}» қосылды.";
+        TempData["Message"] = T["«{0}» қосылды.", model.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -53,7 +53,7 @@ public class FacultiesController : Controller
         f.Name = model.Name.Trim();
         f.ShortName = model.ShortName?.Trim();
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Сақталды.";
+        TempData["Message"] = T["Сақталды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -64,12 +64,12 @@ public class FacultiesController : Controller
         if (f is null) return NotFound();
         if (await _db.Specialties.AnyAsync(s => s.FacultyId == id))
         {
-            TempData["Error"] = $"«{f.Name}» факультетінде мамандықтар бар — алдымен оларды өшіріңіз немесе басқа факультетке ауыстырыңыз.";
+            TempData["Error"] = T["«{0}» факультетінде мамандықтар бар — алдымен оларды өшіріңіз немесе басқа факультетке ауыстырыңыз.", f.Name].Value;
             return RedirectToAction(nameof(Index));
         }
         _db.Faculties.Remove(f);
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{f.Name}» өшірілді.";
+        TempData["Message"] = T["«{0}» өшірілді.", f.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -77,12 +77,12 @@ public class FacultiesController : Controller
     {
         var name = m.Name?.Trim() ?? "";
         if (await _db.Faculties.AnyAsync(f => f.Id != m.Id && f.Name == name))
-            ModelState.AddModelError(nameof(m.Name), "Мұндай факультет бар");
+            ModelState.AddModelError(nameof(m.Name), T["Мұндай факультет бар"].Value);
     }
 }
 
 [Authorize(Roles = IdentitySeeder.AdminRole)]
-public class SpecialtiesController : Controller
+public class SpecialtiesController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly Lookups _lookups;
@@ -119,7 +119,7 @@ public class SpecialtiesController : Controller
         }
         _db.Specialties.Add(new Specialty { Name = model.Name.Trim(), Code = model.Code?.Trim(), FacultyId = model.FacultyId });
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{model.Name}» қосылды.";
+        TempData["Message"] = T["«{0}» қосылды.", model.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -150,7 +150,7 @@ public class SpecialtiesController : Controller
         await _db.SaveChangesAsync();
         if (renamed) // студенттерді жаңа мамандық атауымен іздеуге болатындай
             await _db.RebuildSearchIndexAsync(await _db.Groups.Where(g => g.SpecialtyId == id).Select(g => g.Id).ToListAsync());
-        TempData["Message"] = "Сақталды.";
+        TempData["Message"] = T["Сақталды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -161,12 +161,12 @@ public class SpecialtiesController : Controller
         if (s is null) return NotFound();
         if (await _db.Groups.AnyAsync(g => g.SpecialtyId == id))
         {
-            TempData["Error"] = $"«{s.Name}» мамандығында топтар бар — алдымен оларды өшіріңіз.";
+            TempData["Error"] = T["«{0}» мамандығында топтар бар — алдымен оларды өшіріңіз.", s.Name].Value;
             return RedirectToAction(nameof(Index));
         }
         _db.Specialties.Remove(s);
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{s.Name}» өшірілді.";
+        TempData["Message"] = T["«{0}» өшірілді.", s.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -174,14 +174,14 @@ public class SpecialtiesController : Controller
     {
         var name = m.Name?.Trim() ?? "";
         if (await _db.Specialties.AnyAsync(s => s.Id != m.Id && s.Name == name))
-            ModelState.AddModelError(nameof(m.Name), "Мұндай мамандық бар");
+            ModelState.AddModelError(nameof(m.Name), T["Мұндай мамандық бар"].Value);
         if (!await _db.Faculties.AnyAsync(f => f.Id == m.FacultyId))
-            ModelState.AddModelError(nameof(m.FacultyId), "Факультетті таңдаңыз");
+            ModelState.AddModelError(nameof(m.FacultyId), T["Факультетті таңдаңыз"].Value);
     }
 }
 
 [Authorize(Roles = IdentitySeeder.AdminRole)]
-public class GroupsController : Controller
+public class GroupsController : LocalizedController
 {
     private readonly AppDbContext _db;
     private readonly Lookups _lookups;
@@ -222,7 +222,7 @@ public class GroupsController : Controller
         }
         _db.Groups.Add(new StudyGroup { Name = model.Name.Trim().ToUpperInvariant(), Course = model.Course, SpecialtyId = model.SpecialtyId });
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{model.Name}» тобы қосылды.";
+        TempData["Message"] = T["«{0}» тобы қосылды.", model.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -251,7 +251,7 @@ public class GroupsController : Controller
         g.SpecialtyId = model.SpecialtyId;
         await _db.SaveChangesAsync();
         await _db.RebuildSearchIndexAsync(new[] { id });
-        TempData["Message"] = "Сақталды.";
+        TempData["Message"] = T["Сақталды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -262,7 +262,7 @@ public class GroupsController : Controller
         var groups = await _db.Groups.Where(g => g.Course < maxCourse).ToListAsync();
         foreach (var g in groups) g.Course++;
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"{groups.Count} топ келесі курсқа көшірілді. {maxCourse}-курс топтарын бітірушілер ретінде мұрағатқа жіберуді ұмытпаңыз.";
+        TempData["Message"] = T["{0} топ келесі курсқа көшірілді. {1}-курс топтарын бітірушілер ретінде мұрағатқа жіберуді ұмытпаңыз.", groups.Count, maxCourse].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -273,12 +273,12 @@ public class GroupsController : Controller
         if (g is null) return NotFound();
         if (await _db.Students.AnyAsync(s => s.GroupId == id) || await _db.TeachingAssignments.AnyAsync(a => a.GroupId == id))
         {
-            TempData["Error"] = $"«{g.Name}» тобында студенттер немесе пәндер бар — өшіруге болмайды.";
+            TempData["Error"] = T["«{0}» тобында студенттер немесе пәндер бар — өшіруге болмайды.", g.Name].Value;
             return RedirectToAction(nameof(Index));
         }
         _db.Groups.Remove(g);
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{g.Name}» өшірілді.";
+        TempData["Message"] = T["«{0}» өшірілді.", g.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -286,14 +286,14 @@ public class GroupsController : Controller
     {
         var name = m.Name?.Trim().ToUpperInvariant() ?? "";
         if (await _db.Groups.AnyAsync(g => g.Id != m.Id && g.Name == name))
-            ModelState.AddModelError(nameof(m.Name), "Мұндай топ бар");
+            ModelState.AddModelError(nameof(m.Name), T["Мұндай топ бар"].Value);
         if (!await _db.Specialties.AnyAsync(s => s.Id == m.SpecialtyId))
-            ModelState.AddModelError(nameof(m.SpecialtyId), "Мамандықты таңдаңыз");
+            ModelState.AddModelError(nameof(m.SpecialtyId), T["Мамандықты таңдаңыз"].Value);
     }
 }
 
 [Authorize(Roles = IdentitySeeder.AdminRole)]
-public class SubjectsController : Controller
+public class SubjectsController : LocalizedController
 {
     private readonly AppDbContext _db;
     public SubjectsController(AppDbContext db) => _db = db;
@@ -309,7 +309,7 @@ public class SubjectsController : Controller
         if (!ModelState.IsValid) return View("Form", model);
         _db.Subjects.Add(new Subject { Name = model.Name.Trim(), Code = model.Code?.Trim(), Credits = model.Credits });
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{model.Name}» пәні қосылды.";
+        TempData["Message"] = T["«{0}» пәні қосылды.", model.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -330,7 +330,7 @@ public class SubjectsController : Controller
         s.Code = model.Code?.Trim();
         s.Credits = model.Credits;
         await _db.SaveChangesAsync();
-        TempData["Message"] = "Сақталды.";
+        TempData["Message"] = T["Сақталды."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -341,12 +341,12 @@ public class SubjectsController : Controller
         if (s is null) return NotFound();
         if (await _db.TeachingAssignments.AnyAsync(a => a.SubjectId == id))
         {
-            TempData["Error"] = $"«{s.Name}» пәні топтарға тағайындалған — өшіруге болмайды.";
+            TempData["Error"] = T["«{0}» пәні топтарға тағайындалған — өшіруге болмайды.", s.Name].Value;
             return RedirectToAction(nameof(Index));
         }
         _db.Subjects.Remove(s);
         await _db.SaveChangesAsync();
-        TempData["Message"] = $"«{s.Name}» өшірілді.";
+        TempData["Message"] = T["«{0}» өшірілді.", s.Name].Value;
         return RedirectToAction(nameof(Index));
     }
 }

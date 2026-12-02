@@ -7,6 +7,9 @@ namespace StudentApp.Services;
 public interface IAppEmailSender
 {
     Task SendAsync(string to, string subject, string htmlBody, CancellationToken ct = default);
+
+    /// <summary>Көп алушыға бір хат (алушылар бір-бірінің адресін көрмейді — BCC).</summary>
+    Task SendBulkAsync(IReadOnlyCollection<string> recipients, string subject, string htmlBody, CancellationToken ct = default);
 }
 
 /// <summary>
@@ -24,14 +27,22 @@ public class FileEmailSender : IAppEmailSender
         _logger = logger;
     }
 
-    public async Task SendAsync(string to, string subject, string htmlBody, CancellationToken ct = default)
+    public Task SendAsync(string to, string subject, string htmlBody, CancellationToken ct = default)
+        => WriteAsync(to, to, subject, htmlBody, ct);
+
+    public Task SendBulkAsync(IReadOnlyCollection<string> recipients, string subject, string htmlBody, CancellationToken ct = default)
+        => recipients.Count == 0 ? Task.CompletedTask
+            : WriteAsync($"bulk-{recipients.Count}", string.Join(", ", recipients), subject, htmlBody, ct);
+
+    private async Task WriteAsync(string fileTag, string to, string subject, string htmlBody, CancellationToken ct)
     {
         Directory.CreateDirectory(_folder);
-        var safeTo = Regex.Replace(to, @"[^a-zA-Z0-9@._-]", "_");
-        var path = Path.Combine(_folder, $"{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}_{safeTo}.html");
+        var safe = Regex.Replace(fileTag, @"[^a-zA-Z0-9@._-]", "_");
+        var path = Path.Combine(_folder, $"{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}_{safe}.html");
+        // Әзірлеушіге арналған файл (пайдаланушыға жіберілмейді)
         var html = $"""
             <!doctype html><meta charset="utf-8"><title>{WebUtility.HtmlEncode(subject)}</title>
-            <p><b>Кімге:</b> {WebUtility.HtmlEncode(to)}<br><b>Тақырып:</b> {WebUtility.HtmlEncode(subject)}</p><hr>
+            <p><b>To:</b> {WebUtility.HtmlEncode(to)}<br><b>Subject:</b> {WebUtility.HtmlEncode(subject)}</p><hr>
             {htmlBody}
             """;
         await File.WriteAllTextAsync(path, html, ct);
@@ -41,6 +52,8 @@ public class FileEmailSender : IAppEmailSender
 
 public class SmtpEmailSender : IAppEmailSender
 {
+    private const int BatchSize = 50; // көп SMTP сервер бір хаттағы алушылар санын шектейді
+
     private readonly IConfiguration _config;
     private readonly ILogger<SmtpEmailSender> _logger;
 
@@ -52,17 +65,40 @@ public class SmtpEmailSender : IAppEmailSender
 
     public async Task SendAsync(string to, string subject, string htmlBody, CancellationToken ct = default)
     {
+        using var client = CreateClient();
+        using var message = new MailMessage(From(), to, subject, htmlBody) { IsBodyHtml = true };
+        await client.SendMailAsync(message, ct);
+        _logger.LogInformation("Хат жіберілді: {To} «{Subject}»", to, subject);
+    }
+
+    public async Task SendBulkAsync(IReadOnlyCollection<string> recipients, string subject, string htmlBody, CancellationToken ct = default)
+    {
+        if (recipients.Count == 0) return;
+        using var client = CreateClient();
+        foreach (var batch in recipients.Chunk(BatchSize))
+        {
+            using var message = new MailMessage { From = new MailAddress(From()), Subject = subject, Body = htmlBody, IsBodyHtml = true };
+            message.To.Add(From()); // "Кімге" — жіберушінің өзі, нақты алушылар — жасырын көшірмеде
+            foreach (var r in batch) message.Bcc.Add(r);
+            await client.SendMailAsync(message, ct);
+        }
+        _logger.LogInformation("Жаппай хат жіберілді: {Count} алушы «{Subject}»", recipients.Count, subject);
+    }
+
+    private SmtpClient CreateClient()
+    {
         var s = _config.GetSection("Email:Smtp");
-        using var client = new SmtpClient(s["Host"], s.GetValue("Port", 587))
+        return new SmtpClient(s["Host"], s.GetValue("Port", 587))
         {
             EnableSsl = s.GetValue("EnableSsl", true),
             Credentials = string.IsNullOrEmpty(s["User"]) ? null : new NetworkCredential(s["User"], s["Password"])
         };
-        using var message = new MailMessage(s["From"] ?? s["User"] ?? "noreply@studentapp.local", to, subject, htmlBody)
-        {
-            IsBodyHtml = true
-        };
-        await client.SendMailAsync(message, ct);
-        _logger.LogInformation("Хат жіберілді: {To} «{Subject}»", to, subject);
+    }
+
+    private string From()
+    {
+        var s = _config.GetSection("Email:Smtp");
+        return !string.IsNullOrWhiteSpace(s["From"]) ? s["From"]!
+             : !string.IsNullOrWhiteSpace(s["User"]) ? s["User"]! : "noreply@studentapp.local";
     }
 }

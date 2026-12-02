@@ -4,83 +4,500 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="% жіберу" xml:space="preserve"><value>% absent</value></data>
+  <data name="(барлық пәндер)" xml:space="preserve"><value>(all courses)</value></data>
+  <data name="(менің пәндерім)" xml:space="preserve"><value>(my courses)</value></data>
+  <data name="(міндетті емес). Орысша (Фамилия, Имя, Группа) және ағылшынша атаулар да танылады." xml:space="preserve"><value>(optional). Russian (Фамилия, Имя, Группа) and English column names are recognised too.</value></data>
+  <data name="(пән + топ + оқытушы)" xml:space="preserve"><value>(course + group + teacher)</value></data>
+  <data name="(≥15% себепсіз)" xml:space="preserve"><value>(≥15% unexcused)</value></data>
+  <data name="+ жаңа" xml:space="preserve"><value>+ new</value></data>
+  <data name="+ топқа жазу" xml:space="preserve"><value>+ post to a group</value></data>
+  <data name="... тағы {0} қате" xml:space="preserve"><value>... {0} more errors</value></data>
+  <data name="1-семестр" xml:space="preserve"><value>Semester 1</value></data>
+  <data name="2-семестр" xml:space="preserve"><value>Semester 2</value></data>
+  <data name="2FA QR коды" xml:space="preserve"><value>2FA QR code</value></data>
+  <data name="2FA қосу" xml:space="preserve"><value>Enable 2FA</value></data>
+  <data name="2FA қосқанда сақтаған кодтардың бірін енгізіңіз. Әр код бір рет қана жарамды." xml:space="preserve"><value>Enter one of the codes you saved when enabling 2FA. Each code works only once.</value></data>
+  <data name="2FA өшірілсін бе?" xml:space="preserve"><value>Disable 2FA?</value></data>
+  <data name="4.0 шкаласы" xml:space="preserve"><value>4.0 scale</value></data>
+  <data name="403 — Қолжетімділікке тыйым салынған" xml:space="preserve"><value>403 — Access denied</value></data>
+  <data name="&lt;a href=&quot;{0}&quot;&gt;Профиль&lt;/a&gt; бетінде email-ді растаңыз — аккаунт өздігінен байланысады." xml:space="preserve"><value>Confirm your email on the &lt;a href="{0}"&gt;profile&lt;/a&gt; page — the account will be linked automatically.</value></data>
+  <data name="&lt;p&gt;Сәлеметсіз бе, {0}!&lt;/p&gt;&lt;p&gt;Email-ді растау үшін сілтемені басыңыз: &lt;a href=&quot;{1}&quot;&gt;растау&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Егер сіз тіркелмеген болсаңыз, бұл хатты елемеңіз.&lt;/p&gt;" xml:space="preserve"><value>&lt;p&gt;Hello, {0}!&lt;/p&gt;&lt;p&gt;To confirm your email, follow this link: &lt;a href="{1}"&gt;confirm&lt;/a&gt;&lt;/p&gt;&lt;p&gt;If you did not register, please ignore this email.&lt;/p&gt;</value></data>
+  <data name="&lt;p&gt;Сәлеметсіз бе, {0}!&lt;/p&gt;&lt;p&gt;Сізге StudentApp жүйесінде аккаунт ашылды. Құпиясөз орнату үшін: &lt;a href=&quot;{1}&quot;&gt;құпиясөз орнату&lt;/a&gt;&lt;/p&gt;" xml:space="preserve"><value>&lt;p&gt;Hello, {0}!&lt;/p&gt;&lt;p&gt;An account has been created for you in StudentApp. To set your password: &lt;a href="{1}"&gt;set password&lt;/a&gt;&lt;/p&gt;</value></data>
+  <data name="&lt;p&gt;Құпиясөзді жаңарту үшін: &lt;a href=&quot;{0}&quot;&gt;жаңа құпиясөз орнату&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Егер сіз сұрамаған болсаңыз, бұл хатты елемеңіз.&lt;/p&gt;" xml:space="preserve"><value>&lt;p&gt;To reset your password: &lt;a href="{0}"&gt;set a new password&lt;/a&gt;&lt;/p&gt;&lt;p&gt;If you did not request this, please ignore this email.&lt;/p&gt;</value></data>
+  <data name="Email (аккаунтпен байланыстыру үшін)" xml:space="preserve"><value>Email (to link an account)</value></data>
+  <data name="Email арқылы да жіберу (email-і расталған алушыларға)" xml:space="preserve"><value>Also send by email (to recipients with a confirmed email)</value></data>
+  <data name="Email міндетті" xml:space="preserve"><value>Email is required</value></data>
+  <data name="Email міндетті емес. Топ атауы жүйеде бар топпен дәл сәйкес болуы керек." xml:space="preserve"><value>Email is optional. The group name must exactly match a group in the system.</value></data>
+  <data name="Email немесе құпиясөз қате." xml:space="preserve"><value>Invalid email or password.</value></data>
+  <data name="Email расталды ✓" xml:space="preserve"><value>Email confirmed ✓</value></data>
+  <data name="Email расталмаған." xml:space="preserve"><value>Email is not confirmed.</value></data>
+  <data name="Email растау" xml:space="preserve"><value>Email confirmation</value></data>
+  <data name="Email файлда қайталанады: {0}" xml:space="preserve"><value>Email is duplicated in the file: {0}</value></data>
+  <data name="Email форматы қате" xml:space="preserve"><value>Invalid email format</value></data>
+  <data name="Email форматы қате: {0}" xml:space="preserve"><value>Invalid email format: {0}</value></data>
+  <data name="Email-ді енгізіңіз — құпиясөзді жаңарту сілтемесі жіберіледі." xml:space="preserve"><value>Enter your email and we will send a password reset link.</value></data>
+  <data name="Excel (.xlsx) немесе CSV файлының бірінші жолында бағандар:" xml:space="preserve"><value>The first row of the Excel (.xlsx) or CSV file must contain the columns:</value></data>
   <data name="Excel импорт/экспорт, ведомость, үш тіл" xml:space="preserve"><value>Excel import/export, grade sheets, three languages</value></data>
+  <data name="F / жіберілмеді" xml:space="preserve"><value>F / not admitted</value></data>
+  <data name="GPA балы" xml:space="preserve"><value>GPA points</value></data>
+  <data name="QR кодты сканерлеңіз немесе кілтті қолмен енгізіңіз:" xml:space="preserve"><value>Scan the QR code or enter the key manually:</value></data>
+  <data name="Refresh токен жарамсыз." xml:space="preserve"><value>Invalid refresh token.</value></data>
+  <data name="StudentApp: email-ді растаңыз" xml:space="preserve"><value>StudentApp: confirm your email</value></data>
+  <data name="StudentApp: жүйеге шақыру" xml:space="preserve"><value>StudentApp: invitation</value></data>
+  <data name="StudentApp: құпиясөзді қалпына келтіру" xml:space="preserve"><value>StudentApp: password reset</value></data>
+  <data name="{0:dd.MM.yyyy} күнгі қатысу сақталды." xml:space="preserve"><value>Attendance for {0:dd.MM.yyyy} saved.</value></data>
+  <data name="{0} адресіне шақыру жіберілді." xml:space="preserve"><value>Invitation sent to {0}.</value></data>
+  <data name="{0} аудиториясы бос емес: {1} — {2} ({3})." xml:space="preserve"><value>Room {0} is busy: {1} — {2} ({3}).</value></data>
+  <data name="{0} аудиториясының кестесі" xml:space="preserve"><value>Schedule for room {0}</value></data>
+  <data name="{0} жолда баға 0–100 аралығынан тыс — олар сақталмады." xml:space="preserve"><value>{0} rows have grades outside 0–100 — they were not saved.</value></data>
+  <data name="{0} кр." xml:space="preserve"><value>{0} cr.</value></data>
+  <data name="{0} кредит" xml:space="preserve"><value>{0} credits</value></data>
+  <data name="{0} курс" xml:space="preserve"><value>Year {0}</value></data>
+  <data name="{0} курсқа" xml:space="preserve"><value>Year {0}</value></data>
+  <data name="{0} оқу жылы" xml:space="preserve"><value>Academic year {0}</value></data>
+  <data name="{0} сабақ белгіленген" xml:space="preserve"><value>{0} classes recorded</value></data>
+  <data name="{0} студент қосылды." xml:space="preserve"><value>{0} students added.</value></data>
+  <data name="{0} тобының кестесі" xml:space="preserve"><value>Schedule for group {0}</value></data>
+  <data name="{0} тобының сабағы бар: {1} — {2}." xml:space="preserve"><value>Group {0} already has a class: {1} — {2}.</value></data>
+  <data name="{0} топ келесі курсқа көшірілді. {1}-курс топтарын бітірушілер ретінде мұрағатқа жіберуді ұмытпаңыз." xml:space="preserve"><value>{0} groups moved to the next year. Remember to archive the year-{1} graduates.</value></data>
+  <data name="{0} — сабақ кестесі" xml:space="preserve"><value>{0} — schedule</value></data>
+  <data name="{0}-сем." xml:space="preserve"><value>Sem. {0}</value></data>
+  <data name="{0}-семестр" xml:space="preserve"><value>Semester {0}</value></data>
+  <data name="«&lt;b&gt;{0}&lt;/b&gt;» ({1}) белсенді тізімнен алынады. Бағалары мен қатысуы сақталады, кейін қайтаруға болады." xml:space="preserve"><value>“&lt;b&gt;{0}&lt;/b&gt;” ({1}) will be removed from the active list. Grades and attendance are kept and the student can be restored later.</value></data>
+  <data name="«{0}» ({1}) жазбасы, оның &lt;b&gt;бағалары мен қатысу тарихы&lt;/b&gt; толық өшіріледі. Бұл әрекетті қайтару мүмкін емес." xml:space="preserve"><value>The record “{0}” ({1}) with its &lt;b&gt;grades and attendance history&lt;/b&gt; will be deleted permanently. This cannot be undone.</value></data>
+  <data name="«{0}» біржола жойылды." xml:space="preserve"><value>“{0}” was permanently deleted.</value></data>
+  <data name="«{0}» мамандығында топтар бар — алдымен оларды өшіріңіз." xml:space="preserve"><value>Programme “{0}” has groups — delete them first.</value></data>
+  <data name="«{0}» мұрағаттан қайтарылды." xml:space="preserve"><value>“{0}” was restored from the archive.</value></data>
+  <data name="«{0}» мұрағатқа жіберілді ({1})." xml:space="preserve"><value>“{0}” was archived ({1}).</value></data>
+  <data name="«{0}» пәндерге тағайындалған — алдымен пәндерді басқа оқытушыға беріңіз." xml:space="preserve"><value>“{0}” is assigned to courses — reassign them to another teacher first.</value></data>
+  <data name="«{0}» пәні топтарға тағайындалған — өшіруге болмайды." xml:space="preserve"><value>Course “{0}” is assigned to groups and cannot be deleted.</value></data>
+  <data name="«{0}» пәні қосылды." xml:space="preserve"><value>Course “{0}” added.</value></data>
+  <data name="«{0}» сұрауы бойынша ештеңе табылмады." xml:space="preserve"><value>Nothing found for “{0}”.</value></data>
+  <data name="«{0}» тобы жүйеде жоқ" xml:space="preserve"><value>Group “{0}” does not exist</value></data>
+  <data name="«{0}» тобы қосылды." xml:space="preserve"><value>Group “{0}” added.</value></data>
+  <data name="«{0}» тобында студенттер немесе пәндер бар — өшіруге болмайды." xml:space="preserve"><value>Group “{0}” has students or courses and cannot be deleted.</value></data>
+  <data name="«{0}» факультетінде мамандықтар бар — алдымен оларды өшіріңіз немесе басқа факультетке ауыстырыңыз." xml:space="preserve"><value>Faculty “{0}” has programmes — delete them or move them to another faculty first.</value></data>
+  <data name="«{0}» қосылды." xml:space="preserve"><value>“{0}” added.</value></data>
+  <data name="«{0}» өзгертілді." xml:space="preserve"><value>“{0}” updated.</value></data>
+  <data name="«{0}» өшірілді." xml:space="preserve"><value>“{0}” deleted.</value></data>
+  <data name="«{0}» өшірілді. (Аккаунты болса, ол сақталады.)" xml:space="preserve"><value>“{0}” deleted. (Their account, if any, is kept.)</value></data>
+  <data name="· Іздеу: «{0}»" xml:space="preserve"><value>· Search: “{0}”</value></data>
+  <data name="· Қате:" xml:space="preserve"><value>· Errors:</value></data>
+  <data name="· Қосылды:" xml:space="preserve"><value>· Added:</value></data>
   <data name="Іздеу" xml:space="preserve"><value>Search</value></data>
+  <data name="Аватар (JPG/PNG, ≤ 2 МБ)" xml:space="preserve"><value>Avatar (JPG/PNG, ≤ 2 MB)</value></data>
+  <data name="Аватар жүктелмеген" xml:space="preserve"><value>No avatar uploaded</value></data>
+  <data name="Аватар: {0}" xml:space="preserve"><value>Avatar: {0}</value></data>
+  <data name="Академиялық демалыс" xml:space="preserve"><value>Academic leave</value></data>
+  <data name="Аккаунт" xml:space="preserve"><value>Account</value></data>
+  <data name="Аккаунт ашып, email-ге шақыру жіберу" xml:space="preserve"><value>Create an account and send an email invitation</value></data>
+  <data name="Аккаунт ашып, шақыру жіберу" xml:space="preserve"><value>Create account and invite</value></data>
+  <data name="Аккаунт байланысқан — email-ді оқытушы өз профилінде өзгертуі керек." xml:space="preserve"><value>An account is linked — the teacher must change the email in their own profile.</value></data>
+  <data name="Аккаунт жоқ па?" xml:space="preserve"><value>No account?</value></data>
+  <data name="Аккаунт студент жазбасына байланыспаған." xml:space="preserve"><value>The account is not linked to a student record.</value></data>
+  <data name="Аккаунт студент немесе оқытушы жазбасына байланыспаған." xml:space="preserve"><value>The account is not linked to a student or teacher record.</value></data>
+  <data name="Аккаунт уақытша бұғатталды." xml:space="preserve"><value>The account is temporarily locked.</value></data>
+  <data name="Аккаунт уақытша бұғатталды. Кейінірек көріңіз." xml:space="preserve"><value>The account is temporarily locked. Try again later.</value></data>
+  <data name="Аккаунт:" xml:space="preserve"><value>Account:</value></data>
+  <data name="Аккаунтыңыз студент немесе оқытушы жазбасына әлі байланыспаған, сондықтан жеке кестені көрсету мүмкін емес. &lt;a href=&quot;{0}&quot;&gt;Профильде&lt;/a&gt; email-ді растаңыз." xml:space="preserve"><value>Your account is not linked to a student or teacher record yet, so a personal schedule cannot be shown. Confirm your email in your &lt;a href="{0}"&gt;profile&lt;/a&gt;.</value></data>
+  <data name="Аккаунтыңыз әлі студент жазбасына байланыспаған. Бағаларыңыз бен кестеңізді көру үшін:" xml:space="preserve"><value>Your account is not linked to a student record yet. To see your grades and schedule:</value></data>
+  <data name="Алдымен студенттің email-ін енгізіңіз." xml:space="preserve"><value>Enter the student's email first.</value></data>
   <data name="Алдыңғы" xml:space="preserve"><value>Previous</value></data>
+  <data name="Апталық кесте →" xml:space="preserve"><value>Weekly schedule →</value></data>
   <data name="Артқа" xml:space="preserve"><value>Back</value></data>
+  <data name="Атауы" xml:space="preserve"><value>Name</value></data>
+  <data name="Атауы міндетті" xml:space="preserve"><value>Name is required</value></data>
+  <data name="Аты" xml:space="preserve"><value>First name</value></data>
+  <data name="Аты 2–50 таңба" xml:space="preserve"><value>First name: 2–50 characters</value></data>
+  <data name="Аты 2–50 таңба болуы керек" xml:space="preserve"><value>First name must be 2–50 characters</value></data>
+  <data name="Аты міндетті" xml:space="preserve"><value>First name is required</value></data>
   <data name="Аты, тегі, мамандығы немесе тобы..." xml:space="preserve"><value>Name, surname, programme or group...</value></data>
+  <data name="Аты-жөні" xml:space="preserve"><value>Full name</value></data>
+  <data name="Аудитория" xml:space="preserve"><value>Room</value></data>
+  <data name="Аудитория міндетті" xml:space="preserve"><value>Room is required</value></data>
+  <data name="Аудиторияны таңдаңыз" xml:space="preserve"><value>Choose an audience</value></data>
+  <data name="Аутентификатор коды" xml:space="preserve"><value>Authenticator code</value></data>
+  <data name="Аутентификатор қолданбасындағы (Google Authenticator, Microsoft Authenticator т.б.) 6 таңбалы кодты енгізіңіз." xml:space="preserve"><value>Enter the 6-digit code from your authenticator app (Google Authenticator, Microsoft Authenticator, etc.).</value></data>
+  <data name="Аяқталу уақыты басталудан кейін болуы керек" xml:space="preserve"><value>End time must be after start time</value></data>
+  <data name="Аяқталуы" xml:space="preserve"><value>Ends</value></data>
+  <data name="Аға оқытушы" xml:space="preserve"><value>Senior lecturer</value></data>
+  <data name="Барлығы" xml:space="preserve"><value>Total</value></data>
+  <data name="Барлығы келді" xml:space="preserve"><value>All present</value></data>
+  <data name="Барлығы: {0} · Көрсетілуде: {1}–{2}" xml:space="preserve"><value>Total: {0} · Showing: {1}–{2}</value></data>
+  <data name="Барлығына" xml:space="preserve"><value>Everyone</value></data>
+  <data name="Барлық кесте" xml:space="preserve"><value>All tables</value></data>
   <data name="Барлық курс" xml:space="preserve"><value>All years</value></data>
   <data name="Барлық мамандық" xml:space="preserve"><value>All programmes</value></data>
   <data name="Барлық оқытушы" xml:space="preserve"><value>All teachers</value></data>
   <data name="Барлық топ" xml:space="preserve"><value>All groups</value></data>
+  <data name="Барлық топ келесі курсқа көшірілсін бе? (жаңа оқу жылы)" xml:space="preserve"><value>Move all groups to the next year? (new academic year)</value></data>
   <data name="Барлық факультет" xml:space="preserve"><value>All faculties</value></data>
   <data name="Бас тарту" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Басталуы" xml:space="preserve"><value>Starts</value></data>
   <data name="Басты бет" xml:space="preserve"><value>Home</value></data>
+  <data name="Басты бетке" xml:space="preserve"><value>Go to home page</value></data>
+  <data name="Басқа оқу орнына ауысты" xml:space="preserve"><value>Transferred to another institution</value></data>
   <data name="Басқару" xml:space="preserve"><value>Administration</value></data>
   <data name="Басқару панелі" xml:space="preserve"><value>Dashboard</value></data>
   <data name="Бағалар" xml:space="preserve"><value>Grades</value></data>
+  <data name="Бағалар сақталды." xml:space="preserve"><value>Grades saved.</value></data>
+  <data name="Бағалар қойылған — топты өзгертуге болмайды. Жаңа тағайындау жасаңыз." xml:space="preserve"><value>Grades already exist, so the group cannot be changed. Create a new assignment.</value></data>
+  <data name="Бағалау ведомосі" xml:space="preserve"><value>Grade sheet</value></data>
+  <data name="Бейсенбі" xml:space="preserve"><value>Thursday</value></data>
+  <data name="Белгіленбесе: бір жолда қате болса, ешбір жол қосылмайды." xml:space="preserve"><value>If unchecked, nothing is imported when any row has an error.</value></data>
   <data name="Белсенді" xml:space="preserve"><value>Active</value></data>
+  <data name="Бет {0} / {1}" xml:space="preserve"><value>Page {0} / {1}</value></data>
+  <data name="Беттер" xml:space="preserve"><value>Pages</value></data>
+  <data name="Болашақ күнге қатысу белгілеуге болмайды." xml:space="preserve"><value>Attendance cannot be recorded for a future date.</value></data>
+  <data name="Бір файлда ең көбі 5000 жол болуы мүмкін." xml:space="preserve"><value>A file may contain at most 5000 rows.</value></data>
+  <data name="Біржола жою" xml:space="preserve"><value>Delete permanently</value></data>
+  <data name="Бітірді" xml:space="preserve"><value>Graduated</value></data>
+  <data name="Бүгін сабақ жоқ." xml:space="preserve"><value>No classes today.</value></data>
   <data name="Бүгінгі сабақтар" xml:space="preserve"><value>Today's classes</value></data>
+  <data name="Бұл email басқа оқытушыға тіркелген" xml:space="preserve"><value>This email belongs to another teacher</value></data>
+  <data name="Бұл email басқа студентке тіркелген" xml:space="preserve"><value>This email belongs to another student</value></data>
+  <data name="Бұл email бұрын тіркелген." xml:space="preserve"><value>This email is already registered.</value></data>
+  <data name="Бұл email бұрыннан бар: {0}" xml:space="preserve"><value>This email already exists: {0}</value></data>
+  <data name="Бұл кодтарды &lt;b&gt;қазір&lt;/b&gt; сенімді жерге сақтаңыз — олар қайта көрсетілмейді. Телефон жоғалса, әр код бір рет кіруге жарайды." xml:space="preserve"><value>Save these codes &lt;b&gt;now&lt;/b&gt; somewhere safe — they will not be shown again. If you lose your phone, each code works for one sign-in.</value></data>
+  <data name="Бұл оқу жылына пән тағайындалмаған." xml:space="preserve"><value>No courses are assigned for this academic year.</value></data>
+  <data name="Бұл пән бойынша бағалар/қатысу бар — өшіру деректерді жоғалтады, сондықтан рұқсат етілмейді." xml:space="preserve"><value>This course has grades/attendance — deleting it would lose data, so it is not allowed.</value></data>
+  <data name="Бұл пән осы топқа осы семестрде бұрыннан тағайындалған." xml:space="preserve"><value>This course is already assigned to this group for this semester.</value></data>
+  <data name="Бұл топта белсенді студент жоқ." xml:space="preserve"><value>This group has no active students.</value></data>
+  <data name="Бұл құрылғыны есте сақта" xml:space="preserve"><value>Remember this device</value></data>
+  <data name="Бұл әрекетті орындау үшін сізде жеткілікті құқық жоқ (тек &lt;b&gt;Admin&lt;/b&gt; рөліне рұқсат)." xml:space="preserve"><value>You do not have permission for this action (only the &lt;b&gt;Admin&lt;/b&gt; role is allowed).</value></data>
+  <data name="Ведомость" xml:space="preserve"><value>Grade sheet</value></data>
+  <data name="Дайын" xml:space="preserve"><value>Done</value></data>
+  <data name="Дайын, сақтадым" xml:space="preserve"><value>Done, I saved them</value></data>
+  <data name="Деканатқа (Admin) email-іңізді студенттік жазбаңызға енгізуді сұраңыз;" xml:space="preserve"><value>Ask the dean's office (Admin) to add your email to your student record;</value></data>
+  <data name="Дерек жоқ." xml:space="preserve"><value>No data.</value></data>
+  <data name="Дүйсенбі" xml:space="preserve"><value>Monday</value></data>
+  <data name="Дәріс" xml:space="preserve"><value>Lecture</value></data>
+  <data name="Егер бұл email жүйеде тіркелген болса, оған құпиясөзді жаңарту сілтемесі жіберілді." xml:space="preserve"><value>If this email is registered, a password reset link has been sent to it.</value></data>
+  <data name="Егер деректер дұрыс болса, құпиясөз жаңартылды. Енді жүйеге кіре аласыз." xml:space="preserve"><value>If the details were correct, your password has been updated. You can now sign in.</value></data>
   <data name="Екі семестр" xml:space="preserve"><value>Both semesters</value></data>
   <data name="Екі факторлы аутентификация (2FA)" xml:space="preserve"><value>Two-factor authentication (2FA)</value></data>
+  <data name="Екі факторлы аутентификация өшірілді." xml:space="preserve"><value>Two-factor authentication disabled.</value></data>
+  <data name="Екі факторлы аутентификацияны қосу" xml:space="preserve"><value>Enable two-factor authentication</value></data>
+  <data name="Екі факторлы код қажет (twoFactorCode немесе recoveryCode)." xml:space="preserve"><value>A two-factor code is required (twoFactorCode or recoveryCode).</value></data>
+  <data name="Екі факторлы кіру" xml:space="preserve"><value>Two-factor sign-in</value></data>
+  <data name="Емтихан" xml:space="preserve"><value>Exam</value></data>
+  <data name="Емтихан тапсырылмады" xml:space="preserve"><value>Exam failed</value></data>
+  <data name="Емтиханға жіберілмеді" xml:space="preserve"><value>Not admitted to exam</value></data>
+  <data name="Ең көбі 5 МБ, 5000 жол. CSV: UTF-8 немесе Windows-1251, бөлгіш «;» немесе «,»." xml:space="preserve"><value>Up to 5 MB and 5000 rows. CSV: UTF-8 or Windows-1251, separator “;” or “,”.</value></data>
+  <data name="ЖР" xml:space="preserve"><value>AR</value></data>
+  <data name="ЖР &amp;lt; 50 — емтиханға жіберілмейді; емтихан &amp;lt; 50 — F." xml:space="preserve"><value>AR &amp;lt; 50 — not admitted to the exam; exam &amp;lt; 50 — F.</value></data>
   <data name="Жариялау" xml:space="preserve"><value>Publish</value></data>
+  <data name="Жаңа кодтар" xml:space="preserve"><value>New codes</value></data>
+  <data name="Жаңа мамандық" xml:space="preserve"><value>New programme</value></data>
   <data name="Жаңа оқу жылы: курс +1" xml:space="preserve"><value>New academic year: year +1</value></data>
+  <data name="Жаңа оқытушы" xml:space="preserve"><value>New teacher</value></data>
+  <data name="Жаңа пән" xml:space="preserve"><value>New course</value></data>
+  <data name="Жаңа студент" xml:space="preserve"><value>New student</value></data>
+  <data name="Жаңа топ" xml:space="preserve"><value>New group</value></data>
+  <data name="Жаңа факультет" xml:space="preserve"><value>New faculty</value></data>
   <data name="Жаңа хабарландыру" xml:space="preserve"><value>New announcement</value></data>
+  <data name="Жаңа құпиясөз" xml:space="preserve"><value>New password</value></data>
+  <data name="Жаңа құпиясөз міндетті" xml:space="preserve"><value>New password is required</value></data>
+  <data name="Жаңа құпиясөз орнату" xml:space="preserve"><value>Set a new password</value></data>
+  <data name="Жаңа құпиясөзді растау" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Жол" xml:space="preserve"><value>Row</value></data>
   <data name="Жою" xml:space="preserve"><value>Delete</value></data>
+  <data name="Жоқ 👍" xml:space="preserve"><value>None 👍</value></data>
   <data name="Журнал" xml:space="preserve"><value>Gradebook</value></data>
+  <data name="Журнал: {0} ({1})" xml:space="preserve"><value>Gradebook: {0} ({1})</value></data>
+  <data name="Жіберу %" xml:space="preserve"><value>Absent %</value></data>
+  <data name="Жіберу рейтингі" xml:space="preserve"><value>Admission rating</value></data>
+  <data name="Жіберу рейтингі (ЖР) = (РК1 + РК2) / 2. Қорытынды = ЖР × 0.6 + Емтихан × 0.4." xml:space="preserve"><value>Admission rating (AR) = (Midterm 1 + Midterm 2) / 2. Final = AR × 0.6 + Exam × 0.4.</value></data>
+  <data name="Жүйе" xml:space="preserve"><value>System</value></data>
+  <data name="Жүйеге кіру" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Жұма" xml:space="preserve"><value>Friday</value></data>
+  <data name="Зертхана" xml:space="preserve"><value>Lab</value></data>
+  <data name="ИСК243" xml:space="preserve"><value>ИСК243</value></data>
   <data name="Импорт" xml:space="preserve"><value>Import</value></data>
+  <data name="Импорттау" xml:space="preserve"><value>Import</value></data>
+  <data name="Иә, біржола жою" xml:space="preserve"><value>Yes, delete permanently</value></data>
+  <data name="Келді" xml:space="preserve"><value>Present</value></data>
   <data name="Келесі" xml:space="preserve"><value>Next</value></data>
+  <data name="Келмеді" xml:space="preserve"><value>Absent</value></data>
+  <data name="Кемінде 8 таңба, бір сан және бір бас әріп." xml:space="preserve"><value>At least 8 characters, one digit and one uppercase letter.</value></data>
+  <data name="Кемінде 8 таңба, бір сан, бір бас және бір кіші әріп." xml:space="preserve"><value>At least 8 characters, one digit, one uppercase and one lowercase letter.</value></data>
   <data name="Кесте" xml:space="preserve"><value>Schedule</value></data>
+  <data name="Кесте бос. Алдымен «Пән тағайындау» бөлімінде пәндерді топтарға беріңіз, содан кейін сабақ қосыңыз." xml:space="preserve"><value>The schedule is empty. First assign courses to groups under “Course assignments”, then add classes.</value></data>
+  <data name="Кесте әлі құрылмаған." xml:space="preserve"><value>The schedule has not been created yet.</value></data>
+  <data name="Кешікті" xml:space="preserve"><value>Late</value></data>
+  <data name="Кешіріңіз, қате орын алды." xml:space="preserve"><value>Sorry, an error occurred.</value></data>
+  <data name="Код 6 саннан тұрады" xml:space="preserve"><value>The code has 6 digits</value></data>
+  <data name="Код қате." xml:space="preserve"><value>Invalid code.</value></data>
+  <data name="Код қате. Телефондағы уақыттың дұрыстығын тексеріңіз." xml:space="preserve"><value>Invalid code. Check that the time on your phone is correct.</value></data>
+  <data name="Кодтар аз қалды — жаңаларын жасаңыз." xml:space="preserve"><value>Few codes left — generate new ones.</value></data>
+  <data name="Кодты енгізіңіз" xml:space="preserve"><value>Enter the code</value></data>
+  <data name="Коды" xml:space="preserve"><value>Code</value></data>
+  <data name="Кредит" xml:space="preserve"><value>Credits</value></data>
+  <data name="Кредит (ECTS)" xml:space="preserve"><value>Credits (ECTS)</value></data>
+  <data name="Кредит 1-ден 30-ға дейін" xml:space="preserve"><value>Credits must be 1 to 30</value></data>
   <data name="Курс" xml:space="preserve"><value>Year</value></data>
+  <data name="Курс 1-ден 6-ға дейін" xml:space="preserve"><value>Year must be 1 to 6</value></data>
+  <data name="Курс:" xml:space="preserve"><value>Year:</value></data>
   <data name="Курстар бойынша" xml:space="preserve"><value>By year of study</value></data>
+  <data name="Курсты таңдаңыз" xml:space="preserve"><value>Choose a year</value></data>
+  <data name="Курсқа" xml:space="preserve"><value>To a year</value></data>
+  <data name="Кім, қашан, қандай жазбаны өзгерткені (бағалар, студенттер, қатысу, кесте т.б.). Жазбаларды өзгертуге немесе өшіруге болмайды." xml:space="preserve"><value>Who changed which record and when (grades, students, attendance, schedule, etc.). Log entries cannot be edited or deleted.</value></data>
+  <data name="Кімге" xml:space="preserve"><value>Audience</value></data>
+  <data name="Кіргенде құпиясөзден бөлек телефондағы код сұралады. Admin мен оқытушыларға ұсынылады." xml:space="preserve"><value>At sign-in, a code from your phone is required in addition to the password. Recommended for admins and teachers.</value></data>
   <data name="Кіру" xml:space="preserve"><value>Log in</value></data>
+  <data name="Кіру бетіне" xml:space="preserve"><value>Go to sign-in</value></data>
+  <data name="Кіру үшін алдымен email-ді растаңыз." xml:space="preserve"><value>Confirm your email before signing in.</value></data>
+  <data name="Күн" xml:space="preserve"><value>Day</value></data>
+  <data name="Күн 1–6 (дүйсенбі–сенбі)" xml:space="preserve"><value>Day 1–6 (Monday–Saturday)</value></data>
+  <data name="Күні" xml:space="preserve"><value>Date</value></data>
+  <data name="Күні:" xml:space="preserve"><value>Date:</value></data>
+  <data name="Лауазымы" xml:space="preserve"><value>Position</value></data>
   <data name="Мамандығы" xml:space="preserve"><value>Programme</value></data>
+  <data name="Мамандығы:" xml:space="preserve"><value>Programme:</value></data>
+  <data name="Мамандық" xml:space="preserve"><value>Programme</value></data>
+  <data name="Мамандық пен курс топтан алынады." xml:space="preserve"><value>Programme and year come from the group.</value></data>
   <data name="Мамандықтар" xml:space="preserve"><value>Programmes</value></data>
+  <data name="Мамандықты таңдаңыз" xml:space="preserve"><value>Choose a programme</value></data>
+  <data name="Мамандықты өзгерту" xml:space="preserve"><value>Edit programme</value></data>
+  <data name="Мені есте сақта" xml:space="preserve"><value>Remember me</value></data>
   <data name="Менің бетім" xml:space="preserve"><value>My page</value></data>
   <data name="Менің пәндерім" xml:space="preserve"><value>My courses</value></data>
+  <data name="Мұндай мамандық бар" xml:space="preserve"><value>This programme already exists</value></data>
+  <data name="Мұндай топ бар" xml:space="preserve"><value>This group already exists</value></data>
+  <data name="Мұндай топ жоқ" xml:space="preserve"><value>No such group</value></data>
+  <data name="Мұндай факультет бар" xml:space="preserve"><value>This faculty already exists</value></data>
   <data name="Мұрағат" xml:space="preserve"><value>Archive</value></data>
   <data name="Мұрағат бос." xml:space="preserve"><value>The archive is empty.</value></data>
+  <data name="Мұрағатта:" xml:space="preserve"><value>Archived:</value></data>
+  <data name="Мұрағаттан қайтару" xml:space="preserve"><value>Restore from archive</value></data>
   <data name="Мұрағатқа" xml:space="preserve"><value>Archive</value></data>
+  <data name="Мұрағатқа жіберу" xml:space="preserve"><value>Archive</value></data>
+  <data name="Мәзір" xml:space="preserve"><value>Menu</value></data>
+  <data name="Мәртебе" xml:space="preserve"><value>Status</value></data>
+  <data name="Мәтін" xml:space="preserve"><value>Text</value></data>
+  <data name="Мәтін міндетті" xml:space="preserve"><value>Text is required</value></data>
+  <data name="Нәтиже" xml:space="preserve"><value>Result</value></data>
   <data name="Орташа GPA" xml:space="preserve"><value>Average GPA</value></data>
+  <data name="Оқу жылы" xml:space="preserve"><value>Academic year</value></data>
+  <data name="Оқу жылы міндетті" xml:space="preserve"><value>Academic year is required</value></data>
+  <data name="Оқу жылы қатар жылдар болуы керек (мысалы, 2026-2027)" xml:space="preserve"><value>The academic year must be consecutive years (e.g. 2026-2027)</value></data>
+  <data name="Оқу жылы:" xml:space="preserve"><value>Academic year:</value></data>
+  <data name="Оқудан шығарылды" xml:space="preserve"><value>Expelled</value></data>
+  <data name="Оқытушы" xml:space="preserve"><value>Teacher</value></data>
+  <data name="Оқытушы {0} бос емес: {1} — {2} ({3})." xml:space="preserve"><value>Teacher {0} is busy: {1} — {2} ({3}).</value></data>
+  <data name="Оқытушы тек өзі сабақ беретін топқа хабарландыру жібере алады." xml:space="preserve"><value>Teachers can post announcements only to groups they teach.</value></data>
+  <data name="Оқытушы қолы:" xml:space="preserve"><value>Teacher's signature:</value></data>
+  <data name="Оқытушы:" xml:space="preserve"><value>Teacher:</value></data>
   <data name="Оқытушылар" xml:space="preserve"><value>Teachers</value></data>
+  <data name="Оқытушыларға" xml:space="preserve"><value>Teachers</value></data>
+  <data name="Оқытушыны таңдаңыз" xml:space="preserve"><value>Choose a teacher</value></data>
+  <data name="Оқытушыны өзгерту" xml:space="preserve"><value>Edit teacher</value></data>
+  <data name="Пайдаланушы" xml:space="preserve"><value>User</value></data>
+  <data name="Пайдаланушы (email)" xml:space="preserve"><value>User (email)</value></data>
+  <data name="Поштаңызды тексеріңіз" xml:space="preserve"><value>Check your inbox</value></data>
+  <data name="Практика" xml:space="preserve"><value>Practical</value></data>
   <data name="Профиль" xml:space="preserve"><value>Profile</value></data>
   <data name="Профиль және қауіпсіздік" xml:space="preserve"><value>Profile and security</value></data>
+  <data name="Пән" xml:space="preserve"><value>Course</value></data>
+  <data name="Пән / топ" xml:space="preserve"><value>Course / group</value></data>
+  <data name="Пән тағайындалды." xml:space="preserve"><value>Course assigned.</value></data>
   <data name="Пән тағайындау" xml:space="preserve"><value>Course assignments</value></data>
+  <data name="Пән/топ табылмады." xml:space="preserve"><value>Course/group not found.</value></data>
+  <data name="Пән:" xml:space="preserve"><value>Course:</value></data>
   <data name="Пәндер" xml:space="preserve"><value>Courses</value></data>
+  <data name="Пәндері" xml:space="preserve"><value>Courses</value></data>
+  <data name="Пәнді таңдаңыз" xml:space="preserve"><value>Choose a course</value></data>
+  <data name="Пәнді өзгерту" xml:space="preserve"><value>Edit course</value></data>
+  <data name="РК1" xml:space="preserve"><value>Midterm 1</value></data>
+  <data name="РК2" xml:space="preserve"><value>Midterm 2</value></data>
+  <data name="Растау және қосу" xml:space="preserve"><value>Verify and enable</value></data>
+  <data name="Растау коды" xml:space="preserve"><value>Verification code</value></data>
+  <data name="Растау хаты қайта жіберілді." xml:space="preserve"><value>Confirmation email sent again.</value></data>
+  <data name="Растау хатын қайта жіберу" xml:space="preserve"><value>Resend confirmation email</value></data>
+  <data name="Рахмет! Егер деканат сіздің email-ді студент немесе оқытушы жазбасына енгізген болса, аккаунтыңыз оған байланысты." xml:space="preserve"><value>Thank you! If the dean's office has added your email to a student or teacher record, your account is now linked to it.</value></data>
+  <data name="Рұқсат жоқ" xml:space="preserve"><value>Access denied</value></data>
+  <data name="Рөл:" xml:space="preserve"><value>Role:</value></data>
+  <data name="Сабақ кестеге қосылды." xml:space="preserve"><value>Class added to the schedule.</value></data>
+  <data name="Сабақ кестеден алынды." xml:space="preserve"><value>Class removed from the schedule.</value></data>
   <data name="Сабақ кестесі" xml:space="preserve"><value>Class schedule</value></data>
+  <data name="Сабақ түрі" xml:space="preserve"><value>Class type</value></data>
   <data name="Сабақ қосу" xml:space="preserve"><value>Add class</value></data>
+  <data name="Сабақты өзгерту" xml:space="preserve"><value>Edit class</value></data>
   <data name="Сабаққа қатысу, сабақ кестесі және хабарландырулар" xml:space="preserve"><value>Attendance, schedule and announcements</value></data>
+  <data name="Сақталды." xml:space="preserve"><value>Saved.</value></data>
   <data name="Сақтау" xml:space="preserve"><value>Save</value></data>
+  <data name="Сақтағанда аудитория, оқытушы және топ бойынша уақыт қақтығысы тексеріледі." xml:space="preserve"><value>On save, time clashes are checked for the room, the teacher and the group.</value></data>
   <data name="Себебі" xml:space="preserve"><value>Reason</value></data>
+  <data name="Себебін таңдаңыз" xml:space="preserve"><value>Choose a reason</value></data>
+  <data name="Себебін тізімнен таңдаңыз" xml:space="preserve"><value>Choose a reason from the list</value></data>
+  <data name="Себепсіз жіберілген сабақ {0}%-дан асса, жол қызылмен белгіленеді." xml:space="preserve"><value>Rows are highlighted in red when unexcused absences exceed {0}%.</value></data>
+  <data name="Себепті" xml:space="preserve"><value>Excused</value></data>
+  <data name="Сейсенбі" xml:space="preserve"><value>Tuesday</value></data>
+  <data name="Семестр" xml:space="preserve"><value>Semester</value></data>
+  <data name="Семестр 1 немесе 2" xml:space="preserve"><value>Semester must be 1 or 2</value></data>
+  <data name="Сенбі" xml:space="preserve"><value>Saturday</value></data>
+  <data name="Соңғы белгіленген күндер:" xml:space="preserve"><value>Recently recorded dates:</value></data>
   <data name="Соңғы хабарландырулар" xml:space="preserve"><value>Latest announcements</value></data>
+  <data name="Студент" xml:space="preserve"><value>Student</value></data>
+  <data name="Студент осы email-мен тіркеліп, оны растаса — аккаунты осы жазбаға байланысады." xml:space="preserve"><value>If the student registers with this email and confirms it, their account is linked to this record.</value></data>
   <data name="Студент қосу" xml:space="preserve"><value>Add student</value></data>
   <data name="Студенттер" xml:space="preserve"><value>Students</value></data>
   <data name="Студенттер тізімі" xml:space="preserve"><value>Student list</value></data>
   <data name="Студенттерді импорттау" xml:space="preserve"><value>Import students</value></data>
+  <data name="Студенттерді файлдан импорттау" xml:space="preserve"><value>Import students from a file</value></data>
+  <data name="Студентті біржола жою" xml:space="preserve"><value>Delete student permanently</value></data>
+  <data name="Студентті өзгерту" xml:space="preserve"><value>Edit student</value></data>
+  <data name="Студенттің аты-жөні" xml:space="preserve"><value>Student name</value></data>
+  <data name="Сурет жоқ" xml:space="preserve"><value>No photo</value></data>
+  <data name="Сіздің аккаунтыңыз әлі оқытушы жазбасына байланыспаған. Деканаттан email-іңізді оқытушылар тізіміне енгізуді сұраңыз, содан кейін &lt;a href=&quot;{0}&quot;&gt;профильде&lt;/a&gt; email-ді растаңыз." xml:space="preserve"><value>Your account is not linked to a teacher record yet. Ask the dean's office to add your email to the teacher list, then confirm your email in your &lt;a href="{0}"&gt;profile&lt;/a&gt;.</value></data>
+  <data name="Сілтеме жарамсыз" xml:space="preserve"><value>Invalid link</value></data>
+  <data name="Сілтеме жарамсыз немесе мерзімі өтіп кеткен." xml:space="preserve"><value>The link is invalid or has expired.</value></data>
+  <data name="Сілтеме жарамсыз." xml:space="preserve"><value>The link is invalid.</value></data>
+  <data name="Сілтеме жіберу" xml:space="preserve"><value>Send link</value></data>
+  <data name="Сілтеменің мерзімі өтіп кеткен немесе ол бұрын қолданылған. Профиль бетінен хатты қайта жіберіңіз." xml:space="preserve"><value>The link has expired or was already used. Resend the email from your profile page.</value></data>
+  <data name="Сұраныс нөмірі:" xml:space="preserve"><value>Request ID:</value></data>
+  <data name="Сұранысты өңдеу кезінде күтпеген қате шықты. Техникалық мәлімет журналға жазылды." xml:space="preserve"><value>An unexpected error occurred while processing the request. Technical details were logged.</value></data>
+  <data name="Сәлеметсіз бе, {0}!" xml:space="preserve"><value>Hello, {0}!</value></data>
+  <data name="Сәрсенбі" xml:space="preserve"><value>Wednesday</value></data>
   <data name="Тазалау" xml:space="preserve"><value>Clear</value></data>
+  <data name="Тағайындау өшірілді." xml:space="preserve"><value>Assignment deleted.</value></data>
+  <data name="Тағайындауды өзгерту" xml:space="preserve"><value>Edit assignment</value></data>
+  <data name="Тақырып" xml:space="preserve"><value>Title</value></data>
+  <data name="Тақырып жолында «Тегі», «Аты», «Топ» бағандары болуы керек (Email — міндетті емес)." xml:space="preserve"><value>The header row must contain “Last name”, “First name” and “Group” columns (Email is optional).</value></data>
+  <data name="Тақырып міндетті" xml:space="preserve"><value>Title is required</value></data>
   <data name="Таңдалған сүзгі бойынша ештеңе табылмады." xml:space="preserve"><value>Nothing matches the selected filter.</value></data>
+  <data name="Тегі" xml:space="preserve"><value>Last name</value></data>
+  <data name="Тегі 2–50 таңба" xml:space="preserve"><value>Last name: 2–50 characters</value></data>
+  <data name="Тегі 2–50 таңба болуы керек" xml:space="preserve"><value>Last name must be 2–50 characters</value></data>
+  <data name="Тегі міндетті" xml:space="preserve"><value>Last name is required</value></data>
   <data name="Тегі, аты" xml:space="preserve"><value>Surname, name</value></data>
+  <data name="Тек .jpg, .jpeg және .png суреттеріне рұқсат етіледі." xml:space="preserve"><value>Only .jpg, .jpeg and .png images are allowed.</value></data>
+  <data name="Тек .xlsx немесе .csv файлдары" xml:space="preserve"><value>Only .xlsx or .csv files</value></data>
+  <data name="Тек .xlsx немесе .csv файлдары қолдау табады." xml:space="preserve"><value>Only .xlsx or .csv files are supported.</value></data>
+  <data name="Тек JPG/PNG, ең көбі 2 МБ. Файл атауы серверде қайта жасалады." xml:space="preserve"><value>JPG/PNG only, up to 2 MB. The file name is generated on the server.</value></data>
+  <data name="Телефонға аутентификатор қолданбасын орнатыңыз (Google Authenticator, Microsoft Authenticator, Aegis т.б.)." xml:space="preserve"><value>Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Aegis, etc.).</value></data>
+  <data name="Телефонға қол жетпей ме?" xml:space="preserve"><value>Cannot access your phone?</value></data>
   <data name="Тобы" xml:space="preserve"><value>Group</value></data>
+  <data name="Тобы:" xml:space="preserve"><value>Group:</value></data>
+  <data name="Толық емес" xml:space="preserve"><value>Incomplete</value></data>
+  <data name="Толық кесте →" xml:space="preserve"><value>Full schedule →</value></data>
+  <data name="Топ" xml:space="preserve"><value>Group</value></data>
+  <data name="Топ:" xml:space="preserve"><value>Group:</value></data>
   <data name="Топтар" xml:space="preserve"><value>Groups</value></data>
   <data name="Топтар бойынша GPA" xml:space="preserve"><value>GPA by group</value></data>
+  <data name="Топты таңдаңыз" xml:space="preserve"><value>Choose a group</value></data>
+  <data name="Топты өзгерту" xml:space="preserve"><value>Edit group</value></data>
+  <data name="Топқа" xml:space="preserve"><value>To a group</value></data>
+  <data name="Тізімге оралу" xml:space="preserve"><value>Back to list</value></data>
+  <data name="Тіл / Язык / Language" xml:space="preserve"><value>Тіл / Язык / Language</value></data>
   <data name="Тіркелу" xml:space="preserve"><value>Register</value></data>
+  <data name="Тіркелу кезінде сервер қатесі. Кейінірек қайталап көріңіз." xml:space="preserve"><value>A server error occurred during registration. Please try again later.</value></data>
+  <data name="Тіркелу сәтті өтті! Email-ге жіберілген сілтеме арқылы поштаңызды растаңыз." xml:space="preserve"><value>Registration successful! Confirm your email using the link we sent.</value></data>
+  <data name="Тіркелу сәтті өтті! Сіздің рөліңіз: Student. Email-ді растасаңыз, аккаунтыңыз студент жазбасына байланысады." xml:space="preserve"><value>Registration successful! Your role: Student. Once you confirm your email, your account will be linked to your student record.</value></data>
+  <data name="Түрі" xml:space="preserve"><value>Type</value></data>
+  <data name="Уақыт" xml:space="preserve"><value>Time</value></data>
+  <data name="Уақыты" xml:space="preserve"><value>Time</value></data>
   <data name="Университетке арналған оқу процесін басқару жүйесі" xml:space="preserve"><value>Academic management system for universities</value></data>
+  <data name="Файл (.xlsx немесе .csv)" xml:space="preserve"><value>File (.xlsx or .csv)</value></data>
+  <data name="Файл бос." xml:space="preserve"><value>The file is empty.</value></data>
+  <data name="Файл нақты JPEG немесе PNG суреті емес." xml:space="preserve"><value>The file is not a real JPEG or PNG image.</value></data>
+  <data name="Файл өлшемі 2 МБ-тан аспауы керек (жіберілгені: {0:0.0} МБ)." xml:space="preserve"><value>The file must not exceed 2 MB (uploaded: {0:0.0} MB).</value></data>
+  <data name="Файлдағы жол:" xml:space="preserve"><value>Rows in file:</value></data>
+  <data name="Файлды оқу мүмкін болмады (бүлінген немесе қате формат)." xml:space="preserve"><value>Could not read the file (corrupted or wrong format).</value></data>
+  <data name="Файлды таңдаңыз" xml:space="preserve"><value>Choose a file</value></data>
+  <data name="Файлдың мазмұн түрі (Content-Type) кеңейтіміне сәйкес емес." xml:space="preserve"><value>The content type does not match the file extension.</value></data>
+  <data name="Факультет" xml:space="preserve"><value>Faculty</value></data>
   <data name="Факультет, мамандық, топ құрылымы және студенттер базасы" xml:space="preserve"><value>Faculties, programmes, groups and the student register</value></data>
+  <data name="Факультет:" xml:space="preserve"><value>Faculty:</value></data>
+  <data name="Факультетке" xml:space="preserve"><value>To a faculty</value></data>
   <data name="Факультеттер" xml:space="preserve"><value>Faculties</value></data>
   <data name="Факультеттер бойынша студенттер" xml:space="preserve"><value>Students by faculty</value></data>
+  <data name="Факультетті таңдаңыз" xml:space="preserve"><value>Choose a faculty</value></data>
+  <data name="Факультетті өзгерту" xml:space="preserve"><value>Edit faculty</value></data>
+  <data name="Форматы: 2026-2027" xml:space="preserve"><value>Format: 2026-2027</value></data>
+  <data name="Хабарландыру жарияланды және {0} адамға email арқылы жіберілді." xml:space="preserve"><value>Announcement published and emailed to {0} recipients.</value></data>
+  <data name="Хабарландыру жарияланды, бірақ email жіберілмеді (SMTP қатесі)." xml:space="preserve"><value>Announcement published, but the email could not be sent (SMTP error).</value></data>
+  <data name="Хабарландыру жарияланды." xml:space="preserve"><value>Announcement published.</value></data>
+  <data name="Хабарландыру жоқ." xml:space="preserve"><value>No announcements.</value></data>
+  <data name="Хабарландыру өшірілді." xml:space="preserve"><value>Announcement deleted.</value></data>
   <data name="Хабарландырулар" xml:space="preserve"><value>Announcements</value></data>
+  <data name="Хат жіберілді" xml:space="preserve"><value>Email sent</value></data>
+  <data name="Шақыру" xml:space="preserve"><value>Invite</value></data>
+  <data name="Шақыру жіберілмеді: {0}" xml:space="preserve"><value>Invitation not sent: {0}</value></data>
   <data name="Шығу" xml:space="preserve"><value>Log out</value></data>
   <data name="Электрондық журнал: РК1, РК2, емтихан, әріптік баға және GPA" xml:space="preserve"><value>Electronic gradebook: midterms 1 and 2, exam, letter grade and GPA</value></data>
+  <data name="байланыспаған" xml:space="preserve"><value>not linked</value></data>
+  <data name="байланысқан ✓" xml:space="preserve"><value>linked ✓</value></data>
+  <data name="бар" xml:space="preserve"><value>yes</value></data>
+  <data name="к" xml:space="preserve"><value>L</value></data>
+  <data name="мұрағатта: {0}" xml:space="preserve"><value>archived: {0}</value></data>
+  <data name="н" xml:space="preserve"><value>A</value></data>
+  <data name="пәндер: {0}" xml:space="preserve"><value>courses: {0}</value></data>
+  <data name="расталмаған" xml:space="preserve"><value>not confirmed</value></data>
+  <data name="расталған" xml:space="preserve"><value>confirmed</value></data>
+  <data name="с" xml:space="preserve"><value>E</value></data>
+  <data name="Қазіргі сурет" xml:space="preserve"><value>Current photo</value></data>
+  <data name="Қазіргі құпиясөз" xml:space="preserve"><value>Current password</value></data>
+  <data name="Қазіргі құпиясөз міндетті" xml:space="preserve"><value>Current password is required</value></data>
+  <data name="Қазіргі құпиясөз қате." xml:space="preserve"><value>The current password is incorrect.</value></data>
   <data name="Қайтару" xml:space="preserve"><value>Restore</value></data>
+  <data name="Қалпына келтіру кодтары" xml:space="preserve"><value>Recovery codes</value></data>
+  <data name="Қалпына келтіру коды" xml:space="preserve"><value>Recovery code</value></data>
+  <data name="Қалпына келтіру коды қате." xml:space="preserve"><value>Invalid recovery code.</value></data>
+  <data name="Қалпына келтіру кодымен кіру" xml:space="preserve"><value>Sign in with a recovery code</value></data>
+  <data name="Қалған қалпына келтіру кодтары:" xml:space="preserve"><value>Recovery codes left:</value></data>
   <data name="Қарыз" xml:space="preserve"><value>Failed</value></data>
   <data name="Қарызы бар" xml:space="preserve"><value>With failed courses</value></data>
+  <data name="Қате" xml:space="preserve"><value>Error</value></data>
+  <data name="Қате жолдарды өткізіп, дұрыстарын қосу" xml:space="preserve"><value>Skip invalid rows and import the valid ones</value></data>
+  <data name="Қателер болғандықтан ештеңе қосылмады. Файлды түзетіңіз немесе «Қате жолдарды өткізу» белгісін қойыңыз." xml:space="preserve"><value>Nothing was imported because of errors. Fix the file or tick “Skip invalid rows”.</value></data>
   <data name="Қатысу" xml:space="preserve"><value>Attendance</value></data>
   <data name="Қатысу есебі" xml:space="preserve"><value>Attendance report</value></data>
+  <data name="Қатысу есебі: {0}" xml:space="preserve"><value>Attendance report: {0}</value></data>
+  <data name="Қатысу: {0}" xml:space="preserve"><value>Attendance: {0}</value></data>
+  <data name="Қатысу: {0} ({1})" xml:space="preserve"><value>Attendance: {0} ({1})</value></data>
+  <data name="Қатысуды белгілеу" xml:space="preserve"><value>Record attendance</value></data>
   <data name="Қатысуы төмен студенттер" xml:space="preserve"><value>Students with low attendance</value></data>
+  <data name="Қолданба көрсеткен 6 таңбалы кодты төменге жазыңыз." xml:space="preserve"><value>Enter the 6-digit code shown in the app below.</value></data>
+  <data name="Қолданбадағы 6 таңбалы код" xml:space="preserve"><value>6-digit code from the app</value></data>
+  <data name="Қорытынды" xml:space="preserve"><value>Final</value></data>
   <data name="Қосу" xml:space="preserve"><value>Add</value></data>
+  <data name="Қосулы" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Қысқаша" xml:space="preserve"><value>Short</value></data>
+  <data name="Қысқаша атауы" xml:space="preserve"><value>Short name</value></data>
+  <data name="Құпиясөз" xml:space="preserve"><value>Password</value></data>
+  <data name="Құпиясөз жаңартылды" xml:space="preserve"><value>Password updated</value></data>
+  <data name="Құпиясөз кемінде 8 таңба" xml:space="preserve"><value>Password must be at least 8 characters</value></data>
+  <data name="Құпиясөз міндетті" xml:space="preserve"><value>Password is required</value></data>
+  <data name="Құпиясөз өзгертілді." xml:space="preserve"><value>Password changed.</value></data>
+  <data name="Құпиясөздер сәйкес емес" xml:space="preserve"><value>Passwords do not match</value></data>
+  <data name="Құпиясөзді растау" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Құпиясөзді қайталаңыз" xml:space="preserve"><value>Repeat the password</value></data>
+  <data name="Құпиясөзді қалпына келтіру" xml:space="preserve"><value>Password reset</value></data>
+  <data name="Құпиясөзді ұмыттыңыз ба?" xml:space="preserve"><value>Forgot your password?</value></data>
   <data name="Құпиясөзді өзгерту" xml:space="preserve"><value>Change password</value></data>
+  <data name="қазақша мәтін" xml:space="preserve"><value>Kazakh text</value></data>
+  <data name="қосылды" xml:space="preserve"><value>added</value></data>
+  <data name="Әзірге баға жоқ." xml:space="preserve"><value>No grades yet.</value></data>
   <data name="Әзірге бірде-бір студент жоқ." xml:space="preserve"><value>There are no students yet.</value></data>
+  <data name="Әзірге қатысу белгіленбеген." xml:space="preserve"><value>No attendance recorded yet.</value></data>
   <data name="Әрекет" xml:space="preserve"><value>Actions</value></data>
+  <data name="Әріп" xml:space="preserve"><value>Letter</value></data>
   <data name="Өзгерту" xml:space="preserve"><value>Edit</value></data>
+  <data name="Өзгерістер" xml:space="preserve"><value>Changes</value></data>
   <data name="Өзгерістер журналы" xml:space="preserve"><value>Audit log</value></data>
+  <data name="Өтті" xml:space="preserve"><value>Passed</value></data>
+  <data name="Өшіру" xml:space="preserve"><value>Disable</value></data>
+  <data name="Өшірілсін бе?" xml:space="preserve"><value>Delete?</value></data>
+  <data name="өзгертілді" xml:space="preserve"><value>modified</value></data>
+  <data name="өшірілді" xml:space="preserve"><value>deleted</value></data>
+  <data name="— таңдаңыз —" xml:space="preserve"><value>— choose —</value></data>
+  <data name="✓ — келді, к — кешікті, с — себепті, н — себепсіз келмеді." xml:space="preserve"><value>✓ — present, L — late, E — excused, A — unexcused absence.</value></data>
+  <data name="⭳ Excel ведомость" xml:space="preserve"><value>⭳ Excel grade sheet</value></data>
+  <data name="⭳ PDF ведомость" xml:space="preserve"><value>⭳ PDF grade sheet</value></data>
+  <data name="⭳ Үлгі файлды жүктеу (.xlsx)" xml:space="preserve"><value>⭳ Download template (.xlsx)</value></data>
+  <data name="🖶 Басып шығару" xml:space="preserve"><value>🖶 Print</value></data>
+  <data name="🖶 Басып шығару / PDF" xml:space="preserve"><value>🖶 Print / PDF</value></data>
+  <data name="🖶 Басып шығару / PDF сақтау" xml:space="preserve"><value>🖶 Print / save as PDF</value></data>
 </root>

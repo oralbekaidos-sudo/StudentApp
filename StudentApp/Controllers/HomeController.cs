@@ -7,7 +7,7 @@ using StudentApp.Data;
 
 namespace StudentApp.Controllers;
 
-public class HomeController : Controller
+public class HomeController : LocalizedController
 {
     private static readonly HashSet<string> Cultures = new() { "kk-KZ", "ru-RU", "en-US" };
     private readonly ILogger<HomeController> _logger;

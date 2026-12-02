@@ -1,18 +1,18 @@
 @model ArchiveViewModel
-@{ ViewData["Title"] = "Мұрағатқа жіберу"; }
-<h2>Мұрағатқа жіберу</h2>
-<p>«<b>@Model.FullName</b>» (@Model.GroupName) белсенді тізімнен алынады. Бағалары мен қатысуы сақталады, кейін қайтаруға болады.</p>
+@{ ViewData["Title"] = L["Мұрағатқа жіберу"].Value; }
+<h2>@L["Мұрағатқа жіберу"]</h2>
+<p>@L["«<b>{0}</b>» ({1}) белсенді тізімнен алынады. Бағалары мен қатысуы сақталады, кейін қайтаруға болады.", Model.FullName, Model.GroupName ?? ""]</p>
 <form asp-action="Archive" method="post" class="col-lg-5">
     <input type="hidden" asp-for="Id" />
     <input type="hidden" asp-for="FullName" />
     <input type="hidden" asp-for="GroupName" />
     <div class="mb-3">
         <label asp-for="Reason" class="form-label"></label>
-        <select asp-for="Reason" asp-items="@(new SelectList(ArchiveViewModel.Reasons))" class="form-select">
-            <option value="">— таңдаңыз —</option>
+        <select asp-for="Reason" asp-items="@(ArchiveViewModel.Reasons.Select(r => new SelectListItem(L[r].Value, r)))" class="form-select">
+            <option value="">@L["— таңдаңыз —"]</option>
         </select>
         <span asp-validation-for="Reason" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-warning">Мұрағатқа жіберу</button>
-    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Бас тарту</a>
+    <button type="submit" class="btn btn-warning">@L["Мұрағатқа жіберу"]</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">@L["Бас тарту"]</a>
 </form>

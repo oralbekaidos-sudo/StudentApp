@@ -1,10 +1,10 @@
-@{ ViewData["Title"] = "Қате"; }
+@{ ViewData["Title"] = L["Қате"].Value; }
 <div class="alert alert-danger">
-    <h2>Кешіріңіз, қате орын алды.</h2>
-    <p>Сұранысты өңдеу кезінде күтпеген қате шықты. Техникалық мәлімет журналға жазылды.</p>
+    <h2>@L["Кешіріңіз, қате орын алды."]</h2>
+    <p>@L["Сұранысты өңдеу кезінде күтпеген қате шықты. Техникалық мәлімет журналға жазылды."]</p>
     @if (ViewData["RequestId"] is string rid)
     {
-        <p class="small mb-0">Сұраныс нөмірі: <code>@rid</code></p>
+        <p class="small mb-0">@L["Сұраныс нөмірі:"] <code>@rid</code></p>
     }
 </div>
-<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Басты бетке</a>
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">@L["Басты бетке"]</a>

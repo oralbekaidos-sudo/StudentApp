@@ -9,21 +9,21 @@
 }
 @if (Model.IsArchived)
 {
-    <div class="alert alert-warning">Мұрағатта: <b>@Model.ArchiveReason</b> (@Model.ArchivedAtUtc?.ToLocalTime().ToString("dd.MM.yyyy"))</div>
+    <div class="alert alert-warning">@L["Мұрағатта:"] <b>@L[Model.ArchiveReason ?? ""]</b> (@Model.ArchivedAtUtc?.ToLocalTime().ToString("dd.MM.yyyy"))</div>
 }
 <div class="card col-lg-8">
     <div class="card-body d-flex gap-4 align-items-center">
         <partial name="_Avatar" model="Model" view-data='new ViewDataDictionary(ViewData) { ["Size"] = 120 }' />
         <div>
             <h3 class="card-title mb-1">@Model.FullName</h3>
-            <p class="mb-1"><b>Факультет:</b> @Model.Group?.Specialty?.Faculty?.Name</p>
-            <p class="mb-1"><b>Мамандығы:</b> @Model.Group?.Specialty?.Name</p>
-            <p class="mb-1"><b>Тобы:</b> @Model.Group?.Name · <b>Курс:</b> @Model.Group?.Course</p>
+            <p class="mb-1"><b>@L["Факультет:"]</b> @Model.Group?.Specialty?.Faculty?.Name</p>
+            <p class="mb-1"><b>@L["Мамандығы:"]</b> @Model.Group?.Specialty?.Name</p>
+            <p class="mb-1"><b>@L["Тобы:"]</b> @Model.Group?.Name · <b>@L["Курс:"]</b> @Model.Group?.Course</p>
             @if (isAdmin)
             {
-                <p class="mb-1"><b>Email:</b> @(Model.Email ?? "—") · <b>Аккаунт:</b> @(Model.UserId is null ? "байланыспаған" : "байланысқан ✓")</p>
+                <p class="mb-1"><b>Email:</b> @(Model.Email ?? "—") · <b>@L["Аккаунт:"]</b> @(Model.UserId is null ? L["байланыспаған"].Value : L["байланысқан ✓"].Value)</p>
             }
-            <p class="mb-0 text-muted small">@(Model.ProfileImagePath is null ? "Аватар жүктелмеген" : $"Аватар: {Model.ProfileImagePath}")</p>
+            <p class="mb-0 text-muted small">@(Model.ProfileImagePath is null ? L["Аватар жүктелмеген"].Value : L["Аватар: {0}", Model.ProfileImagePath].Value)</p>
         </div>
     </div>
 </div>
@@ -32,13 +32,13 @@
 {
     <div class="row g-3 mt-1 col-lg-8">
         <div class="col-6"><div class="card stat-card"><div class="card-body"><div class="text-muted small">GPA</div><div class="fs-3 fw-semibold">@(gpa?.ToString("0.00") ?? "—")</div></div></div></div>
-        <div class="col-6"><div class="card stat-card"><div class="card-body"><div class="text-muted small">Қатысу</div><div class="fs-3 fw-semibold">@(attendance is null ? "—" : attendance.Value.ToString("0.#") + "%")</div></div></div></div>
+        <div class="col-6"><div class="card stat-card"><div class="card-body"><div class="text-muted small">@L["Қатысу"]</div><div class="fs-3 fw-semibold">@(attendance is null ? "—" : attendance.Value.ToString("0.#") + "%")</div></div></div></div>
     </div>
     @if (grades is { Count: > 0 })
     {
-        <h5 class="mt-4">Бағалар</h5>
+        <h5 class="mt-4">@L["Бағалар"]</h5>
         <table class="table table-sm col-lg-8 bg-white">
-            <thead class="table-light"><tr><th>Пән</th><th>РК1</th><th>РК2</th><th>Емтихан</th><th>Қорытынды</th><th>Әріп</th></tr></thead>
+            <thead class="table-light"><tr><th>@L["Пән"]</th><th>@L["РК1"]</th><th>@L["РК2"]</th><th>@L["Емтихан"]</th><th>@L["Қорытынды"]</th><th>@L["Әріп"]</th></tr></thead>
             <tbody>
             @foreach (var (g, r) in grades)
             {
@@ -55,20 +55,20 @@
 }
 
 <div class="mt-3 d-flex gap-2">
-    <a asp-action="Index" class="btn btn-secondary">Тізімге оралу</a>
+    <a asp-action="Index" class="btn btn-secondary">@L["Тізімге оралу"]</a>
     @if (isAdmin && !Model.IsArchived)
     {
-        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Өзгерту</a>
-        <a asp-action="Archive" asp-route-id="@Model.Id" class="btn btn-outline-warning">Мұрағатқа</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@L["Өзгерту"]</a>
+        <a asp-action="Archive" asp-route-id="@Model.Id" class="btn btn-outline-warning">@L["Мұрағатқа"]</a>
         @if (Model.UserId is null && !string.IsNullOrEmpty(Model.Email))
         {
             <form asp-action="Invite" asp-route-id="@Model.Id" method="post">
-                <button class="btn btn-outline-success">Аккаунт ашып, шақыру жіберу</button>
+                <button class="btn btn-outline-success">@L["Аккаунт ашып, шақыру жіберу"]</button>
             </form>
         }
     }
     else if (isAdmin)
     {
-        <form asp-action="Restore" asp-route-id="@Model.Id" method="post"><button class="btn btn-success">Мұрағаттан қайтару</button></form>
+        <form asp-action="Restore" asp-route-id="@Model.Id" method="post"><button class="btn btn-success">@L["Мұрағаттан қайтару"]</button></form>
     }
 </div>

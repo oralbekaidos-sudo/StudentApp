@@ -7,7 +7,7 @@
     var isAdmin = User.IsInRole(IdentitySeeder.AdminRole);
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">@L["Журнал"] <small class="text-muted fs-6">@(isAdmin ? "барлық пәндер" : "менің пәндерім")</small></h2>
+    <h2 class="mb-0">@L["Журнал"] <small class="text-muted fs-6">@(isAdmin ? L["(барлық пәндер)"].Value : L["(менің пәндерім)"].Value)</small></h2>
     <form method="get">
         <select name="year" class="form-select" onchange="this.form.submit()">
             @foreach (var y in years) { <option value="@y" selected="@(y == year)">@y</option> }
@@ -16,7 +16,7 @@
 </div>
 @if (Model.Count == 0)
 {
-    <div class="alert alert-info">Бұл оқу жылына пән тағайындалмаған.</div>
+    <div class="alert alert-info">@L["Бұл оқу жылына пән тағайындалмаған."]</div>
 }
 else
 {
@@ -28,9 +28,9 @@ else
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <h5 class="card-title mb-1">@a.Subject?.Name</h5>
-                        <span class="badge bg-light text-primary border">@a.Semester-сем.</span>
+                        <span class="badge bg-light text-primary border">@L["{0}-сем.", a.Semester]</span>
                     </div>
-                    <p class="mb-1"><b>@a.Group?.Name</b> · @a.Subject?.Credits кредит</p>
+                    <p class="mb-1"><b>@a.Group?.Name</b> · @L["{0} кредит", a.Subject?.Credits ?? 0]</p>
                     @if (isAdmin) { <p class="small text-muted mb-0">@a.Teacher?.FullName</p> }
                 </div>
                 <div class="card-footer bg-white d-flex flex-wrap gap-1">

@@ -17,25 +17,25 @@
     <div class="col-md-6 mb-3">
         <label asp-for="GroupId" class="form-label"></label>
         <select asp-for="GroupId" asp-items="Model.Groups" class="form-select">
-            <option value="0">— таңдаңыз —</option>
+            <option value="0">@L["— таңдаңыз —"]</option>
         </select>
         <span asp-validation-for="GroupId" class="text-danger"></span>
-        <div class="form-text">Мамандық пен курс топтан алынады.</div>
+        <div class="form-text">@L["Мамандық пен курс топтан алынады."]</div>
     </div>
     <div class="col-md-6 mb-3">
         <label asp-for="Email" class="form-label"></label>
         <input asp-for="Email" class="form-control" />
         <span asp-validation-for="Email" class="text-danger"></span>
-        <div class="form-text">Студент осы email-мен тіркеліп, оны растаса — аккаунты осы жазбаға байланысады.</div>
+        <div class="form-text">@L["Студент осы email-мен тіркеліп, оны растаса — аккаунты осы жазбаға байланысады."]</div>
     </div>
 </div>
 <div class="mb-3">
     <label asp-for="Avatar" class="form-label"></label>
     @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
     {
-        <div class="mb-2"><img src="@Model.ExistingImagePath" alt="Қазіргі сурет" class="rounded border" width="80" height="80" style="object-fit:cover" /></div>
+        <div class="mb-2"><img src="@Model.ExistingImagePath" alt="@L["Қазіргі сурет"]" class="rounded border" width="80" height="80" style="object-fit:cover" /></div>
     }
     <input asp-for="Avatar" type="file" class="form-control" accept="image/jpeg,image/png" />
     <span asp-validation-for="Avatar" class="text-danger"></span>
-    <div class="form-text">Тек JPG/PNG, ең көбі 2 МБ. Файл атауы серверде қайта жасалады.</div>
+    <div class="form-text">@L["Тек JPG/PNG, ең көбі 2 МБ. Файл атауы серверде қайта жасалады."]</div>
 </div>

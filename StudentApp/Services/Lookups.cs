@@ -11,7 +11,18 @@ namespace StudentApp.Services;
 public class Lookups
 {
     private readonly AppDbContext _db;
-    public Lookups(AppDbContext db) => _db = db;
+    private readonly Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? _t;
+
+    public Lookups(AppDbContext db, Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? t = null)
+    {
+        _db = db;
+        _t = t;
+    }
+
+    // Аударма: localizer болмаса (unit-тест), қазақша мәтін форматталып қайтарылады
+    private string Tr(string key, params object[] args)
+        => _t is null ? string.Format(key, args) : _t[key, args].Value;
+
 
     public async Task<SelectList> FacultiesAsync(int? selected = null)
         => new(await _db.Faculties.AsNoTracking().OrderBy(f => f.Name).ToListAsync(), nameof(Faculty.Id), nameof(Faculty.Name), selected);
@@ -27,8 +38,8 @@ public class Lookups
     {
         var q = _db.Groups.AsNoTracking();
         if (specialtyId is not null) q = q.Where(g => g.SpecialtyId == specialtyId);
-        var items = await q.OrderBy(g => g.Name)
-            .Select(g => new { g.Id, Text = g.Name + " (" + g.Course + " курс)" }).ToListAsync();
+        var raw = await q.OrderBy(g => g.Name).Select(g => new { g.Id, g.Name, g.Course }).ToListAsync();
+        var items = raw.Select(g => new { g.Id, Text = $"{g.Name} ({Tr("{0} курс", g.Course)})" });
         return new(items, "Id", "Text", selected);
     }
 
@@ -54,13 +65,14 @@ public class Lookups
         return new(items, "Id", "Text", selected);
     }
 
-    public static IEnumerable<SelectListItem> Courses(int? selected = null)
-        => Enumerable.Range(1, 6).Select(c => new SelectListItem($"{c} курс", c.ToString(), c == selected));
+    /// <param name="format">Аударылған үлгі, мысалы "{0} курс" / "{0} course"</param>
+    public static IEnumerable<SelectListItem> Courses(int? selected = null, string format = "{0} курс")
+        => Enumerable.Range(1, 6).Select(c => new SelectListItem(string.Format(format, c), c.ToString(), c == selected));
 
     public static readonly string[] DayNames = { "", "Дүйсенбі", "Сейсенбі", "Сәрсенбі", "Бейсенбі", "Жұма", "Сенбі" };
 
-    public static IEnumerable<SelectListItem> Days(int? selected = null)
-        => Enumerable.Range(1, 6).Select(d => new SelectListItem(DayNames[d], d.ToString(), d == selected));
+    public static IEnumerable<SelectListItem> Days(int? selected = null, Func<string, string>? translate = null)
+        => Enumerable.Range(1, 6).Select(d => new SelectListItem(translate is null ? DayNames[d] : translate(DayNames[d]), d.ToString(), d == selected));
 
     /// <summary>Ағымдағы оқу жылы: қыркүйектен бастап жаңа жыл басталады (мысалы, 2026-2027).</summary>
     public static string CurrentAcademicYear(DateTime? now = null)

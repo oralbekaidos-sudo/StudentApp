@@ -1,10 +1,10 @@
 @model ScheduleEntry
 @{
     var isNew = Model.Id == 0;
-    ViewData["Title"] = isNew ? "Сабақ қосу" : "Сабақты өзгерту";
+    ViewData["Title"] = isNew ? L["Сабақ қосу"].Value : L["Сабақты өзгерту"].Value;
     var types = new SelectList(new[]
     {
-        new { V = nameof(LessonType.Lecture), T = "Дәріс" }, new { V = nameof(LessonType.Practice), T = "Практика" }, new { V = nameof(LessonType.Lab), T = "Зертхана" }
+        new { V = nameof(LessonType.Lecture), T = L["Дәріс"].Value }, new { V = nameof(LessonType.Practice), T = L["Практика"].Value }, new { V = nameof(LessonType.Lab), T = L["Зертхана"].Value }
     }, "V", "T", Model.LessonType.ToString());
 }
 <h2>@ViewData["Title"]</h2>
@@ -12,13 +12,13 @@
     <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
     <div class="mb-3">
         <label asp-for="TeachingAssignmentId" class="form-label"></label>
-        <select asp-for="TeachingAssignmentId" asp-items="ViewBag.Assignments" class="form-select"><option value="0">— таңдаңыз —</option></select>
+        <select asp-for="TeachingAssignmentId" asp-items="ViewBag.Assignments" class="form-select"><option value="0">@L["— таңдаңыз —"]</option></select>
         <span asp-validation-for="TeachingAssignmentId" class="text-danger"></span>
     </div>
     <div class="row">
         <div class="col-md-4 mb-3">
             <label asp-for="DayOfWeek" class="form-label"></label>
-            <select asp-for="DayOfWeek" asp-items="Lookups.Days(Model.DayOfWeek)" class="form-select"></select>
+            <select asp-for="DayOfWeek" asp-items="Lookups.Days(Model.DayOfWeek, d => L[d].Value)" class="form-select"></select>
         </div>
         <div class="col-md-4 mb-3">
             <label asp-for="StartTime" class="form-label"></label>
@@ -41,7 +41,7 @@
             <select asp-for="LessonType" asp-items="types" class="form-select"></select>
         </div>
     </div>
-    <p class="small text-muted">Сақтағанда аудитория, оқытушы және топ бойынша уақыт қақтығысы тексеріледі.</p>
+    <p class="small text-muted">@L["Сақтағанда аудитория, оқытушы және топ бойынша уақыт қақтығысы тексеріледі."]</p>
     <button type="submit" class="btn btn-primary">@L["Сақтау"]</button>
     <a asp-action="Index" class="btn btn-secondary">@L["Бас тарту"]</a>
 </form>

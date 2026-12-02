@@ -41,7 +41,7 @@ internal static class ApiMap
 /// Келесі сұраныстарда: Authorization: Bearer &lt;accessToken&gt;.
 /// </summary>
 [ApiController, Route("api/v1/auth"), EnableRateLimiting("auth")]
-public class AuthApiController : ControllerBase
+public class AuthApiController : LocalizedApiController
 {
     private readonly SignInManager<ApplicationUser> _signIn;
     public AuthApiController(SignInManager<ApplicationUser> signIn) => _signIn = signIn;
@@ -62,10 +62,10 @@ public class AuthApiController : ControllerBase
 
         if (!result.Succeeded)
         {
-            var detail = result.RequiresTwoFactor ? "Екі факторлы код қажет (twoFactorCode немесе recoveryCode)."
-                : result.IsLockedOut ? "Аккаунт уақытша бұғатталды."
-                : result.IsNotAllowed ? "Email расталмаған."
-                : "Email немесе құпиясөз қате.";
+            var detail = result.RequiresTwoFactor ? T["Екі факторлы код қажет (twoFactorCode немесе recoveryCode)."].Value
+                : result.IsLockedOut ? T["Аккаунт уақытша бұғатталды."].Value
+                : result.IsNotAllowed ? T["Email расталмаған."].Value
+                : T["Email немесе құпиясөз қате."].Value;
             return Problem(detail, statusCode: StatusCodes.Status401Unauthorized);
         }
         return new EmptyResult(); // SignIn токен жауабын өзі жазып қойды
@@ -81,7 +81,7 @@ public class AuthApiController : ControllerBase
         // Мерзімі өткен немесе security stamp өзгерген (құпиясөз ауыстырылған) токен қабылданбайды
         if (ticket?.Properties.ExpiresUtc is not { } expires || time.GetUtcNow() >= expires ||
             await _signIn.ValidateSecurityStampAsync(ticket.Principal) is not { } user)
-            return Problem("Refresh токен жарамсыз.", statusCode: StatusCodes.Status401Unauthorized);
+            return Problem(T["Refresh токен жарамсыз."].Value, statusCode: StatusCodes.Status401Unauthorized);
 
         var principal = await _signIn.CreateUserPrincipalAsync(user);
         return SignIn(principal, IdentityConstants.BearerScheme);
@@ -89,7 +89,7 @@ public class AuthApiController : ControllerBase
 }
 
 [ApiController, Route("api/v1/me"), Authorize(AuthenticationSchemes = "Identity.Bearer")]
-public class MeApiController : ControllerBase
+public class MeApiController : LocalizedApiController
 {
     private readonly AppDbContext _db;
     private readonly UserManager<ApplicationUser> _users;
@@ -118,7 +118,7 @@ public class MeApiController : ControllerBase
     public async Task<ActionResult<GradesDto>> Grades()
     {
         var student = await _current.StudentAsync(User);
-        if (student is null) return NotFound(new ProblemDetails { Detail = "Аккаунт студент жазбасына байланыспаған." });
+        if (student is null) return NotFound(new ProblemDetails { Detail = T["Аккаунт студент жазбасына байланыспаған."].Value });
 
         var grades = await _db.Grades.AsNoTracking().Where(g => g.StudentId == student.Id)
             .Include(g => g.TeachingAssignment).ThenInclude(a => a!.Subject)
@@ -139,7 +139,7 @@ public class MeApiController : ControllerBase
         if (teacher is not null) return (await _schedule.ForTeacherAsync(teacher.Id, year, sem)).Select(e => e.ToDto()).ToList();
         var student = await _current.StudentAsync(User);
         if (student is not null) return (await _schedule.ForGroupAsync(student.GroupId, year, sem)).Select(e => e.ToDto()).ToList();
-        return NotFound(new ProblemDetails { Detail = "Аккаунт студент немесе оқытушы жазбасына байланыспаған." });
+        return NotFound(new ProblemDetails { Detail = T["Аккаунт студент немесе оқытушы жазбасына байланыспаған."].Value });
     }
 
     [HttpGet("announcements")]
@@ -154,7 +154,7 @@ public class MeApiController : ControllerBase
 
 [ApiController, Route("api/v1/students"),
  Authorize(AuthenticationSchemes = "Identity.Bearer", Roles = IdentitySeeder.AdminRole + "," + IdentitySeeder.TeacherRole)]
-public class StudentsApiController : ControllerBase
+public class StudentsApiController : LocalizedApiController
 {
     private readonly AppDbContext _db;
     public StudentsApiController(AppDbContext db) => _db = db;
@@ -191,7 +191,7 @@ public class StudentsApiController : ControllerBase
 }
 
 [ApiController, Route("api/v1/groups"), Authorize(AuthenticationSchemes = "Identity.Bearer")]
-public class GroupsApiController : ControllerBase
+public class GroupsApiController : LocalizedApiController
 {
     private readonly AppDbContext _db;
     private readonly ScheduleService _schedule;

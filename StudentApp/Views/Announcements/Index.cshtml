@@ -7,11 +7,11 @@
     var me = UserManager.GetUserId(User);
     string Audience(Announcement a) => a.Audience switch
     {
-        AnnouncementAudience.All => "Барлығына",
-        AnnouncementAudience.Teachers => "Оқытушыларға",
-        AnnouncementAudience.Faculty => a.Faculty?.ShortName ?? "Факультет",
-        AnnouncementAudience.Course => $"{a.Course} курсқа",
-        _ => a.Group?.Name ?? "Топ"
+        AnnouncementAudience.All => L["Барлығына"].Value,
+        AnnouncementAudience.Teachers => L["Оқытушыларға"].Value,
+        AnnouncementAudience.Faculty => a.Faculty?.ShortName ?? L["Факультет"].Value,
+        AnnouncementAudience.Course => L["{0} курсқа", a.Course ?? 0].Value,
+        _ => a.Group?.Name ?? L["Топ"].Value
     };
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -20,7 +20,7 @@
 </div>
 @if (Model.Count == 0)
 {
-    <div class="alert alert-info">Хабарландыру жоқ.</div>
+    <div class="alert alert-info">@L["Хабарландыру жоқ."]</div>
 }
 @foreach (var a in Model)
 {
@@ -29,11 +29,11 @@
             <h5 class="card-title mb-1">@a.Title</h5>
             <span class="badge bg-light text-primary border align-self-start">@Audience(a)</span>
         </div>
-        <div class="small text-muted mb-2">@a.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm") · @(a.Author is null ? "Жүйе" : $"{a.Author.LastName} {a.Author.FirstName}")</div>
+        <div class="small text-muted mb-2">@a.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm") · @(a.Author is null ? L["Жүйе"].Value : $"{a.Author.LastName} {a.Author.FirstName}")</div>
         <div class="announcement-body">@a.Body</div>
         @if (isAdmin || (a.AuthorId is not null && a.AuthorId == me))
         {
-            <form asp-action="Delete" asp-route-id="@a.Id" method="post" class="mt-2" onsubmit="return confirm('Өшірілсін бе?')">
+            <form asp-action="Delete" asp-route-id="@a.Id" method="post" class="mt-2" onsubmit="return confirm('@L["Өшірілсін бе?"]')">
                 <button class="btn btn-sm btn-outline-danger">@L["Жою"]</button>
             </form>
         }

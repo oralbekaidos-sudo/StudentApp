@@ -1,12 +1,12 @@
 @model AttendanceTakeViewModel
 @{
     var a = Model.Assignment;
-    ViewData["Title"] = $"Қатысу: {a.Subject?.Name} ({a.Group?.Name})";
+    ViewData["Title"] = L["Қатысу: {0} ({1})", a.Subject?.Name ?? "", a.Group?.Name ?? ""].Value;
     var statuses = Enum.GetValues<AttendanceStatus>();
     string Label(AttendanceStatus s) => s switch
     {
-        AttendanceStatus.Present => "Келді", AttendanceStatus.Absent => "Келмеді",
-        AttendanceStatus.Late => "Кешікті", _ => "Себепті"
+        AttendanceStatus.Present => L["Келді"].Value, AttendanceStatus.Absent => L["Келмеді"].Value,
+        AttendanceStatus.Late => L["Кешікті"].Value, _ => L["Себепті"].Value
     };
     string Css(AttendanceStatus s) => s switch
     {
@@ -18,24 +18,24 @@
 }
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
     <div>
-        <h2 class="mb-0">Қатысу: @a.Subject?.Name</h2>
+        <h2 class="mb-0">@L["Қатысу: {0}", a.Subject?.Name ?? ""]</h2>
         <div class="text-muted">@a.Group?.Name · @a.Teacher?.FullName</div>
     </div>
     <div class="d-flex gap-2">
-        <a asp-action="Report" asp-route-id="@a.Id" class="btn btn-outline-secondary">Қатысу есебі</a>
-        <a asp-controller="Gradebook" asp-action="Edit" asp-route-id="@a.Id" class="btn btn-outline-primary">Бағалар</a>
+        <a asp-action="Report" asp-route-id="@a.Id" class="btn btn-outline-secondary">@L["Қатысу есебі"]</a>
+        <a asp-controller="Gradebook" asp-action="Edit" asp-route-id="@a.Id" class="btn btn-outline-primary">@L["Бағалар"]</a>
     </div>
 </div>
 <partial name="_Alerts" />
 <form method="get" class="row g-2 align-items-end mb-3">
     <div class="col-auto">
-        <label class="form-label">Күні</label>
+        <label class="form-label">@L["Күні"]</label>
         <input type="date" name="date" value="@iso" max="@today" class="form-control" onchange="this.form.submit()" />
     </div>
     @if (Model.RecentDates.Count > 0)
     {
         <div class="col">
-            <div class="small text-muted mb-1">Соңғы белгіленген күндер:</div>
+            <div class="small text-muted mb-1">@L["Соңғы белгіленген күндер:"]</div>
             @foreach (var d in Model.RecentDates)
             {
                 <a asp-action="Take" asp-route-id="@a.Id" asp-route-date="@d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
@@ -46,17 +46,17 @@
 </form>
 @if (Model.Rows.Count == 0)
 {
-    <div class="alert alert-info">Бұл топта белсенді студент жоқ.</div>
+    <div class="alert alert-info">@L["Бұл топта белсенді студент жоқ."]</div>
 }
 else
 {
 <form asp-action="Take" asp-route-id="@a.Id" method="post">
     <input type="hidden" name="date" value="@iso" />
     <div class="mb-2">
-        <button type="button" class="btn btn-sm btn-outline-success" onclick="document.querySelectorAll('input[value=Present]').forEach(r=>r.checked=true)">Барлығы келді</button>
+        <button type="button" class="btn btn-sm btn-outline-success" onclick="document.querySelectorAll('input[value=Present]').forEach(r=>r.checked=true)">@L["Барлығы келді"]</button>
     </div>
     <table class="table table-sm align-middle bg-white">
-        <thead class="table-light"><tr><th>№</th><th>Студент</th><th>Мәртебе</th></tr></thead>
+        <thead class="table-light"><tr><th>№</th><th>@L["Студент"]</th><th>@L["Мәртебе"]</th></tr></thead>
         <tbody>
         @for (var i = 0; i < Model.Rows.Count; i++)
         {

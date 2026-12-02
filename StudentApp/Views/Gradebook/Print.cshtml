@@ -7,7 +7,7 @@
 <html lang="kk">
 <head>
     <meta charset="utf-8" />
-    <title>Ведомость — @a.Subject?.Name — @a.Group?.Name</title>
+    <title>@L["Ведомость"] — @a.Subject?.Name — @a.Group?.Name</title>
     <style>
         body { font-family: "Times New Roman", serif; margin: 2cm; color: #000; }
         h1 { font-size: 18pt; text-align: center; margin-bottom: 4px; }
@@ -21,15 +21,15 @@
     </style>
 </head>
 <body>
-    <div class="no-print"><button onclick="window.print()">🖶 Басып шығару / PDF сақтау</button></div>
-    <h1>БАҒАЛАУ ВЕДОМОСІ</h1>
+    <div class="no-print"><button onclick="window.print()">@L["🖶 Басып шығару / PDF сақтау"]</button></div>
+    <h1 style="text-transform:uppercase">@L["Бағалау ведомосі"]</h1>
     <div class="meta">
-        <b>Пән:</b> @a.Subject?.Name (@a.Subject?.Credits кредит)<br />
-        <b>Топ:</b> @a.Group?.Name &nbsp; <b>Оқу жылы:</b> @a.AcademicYear, @a.Semester-семестр<br />
-        <b>Оқытушы:</b> @a.Teacher?.FullName
+        <b>@L["Пән:"]</b> @a.Subject?.Name (@L["{0} кредит", a.Subject?.Credits ?? 0])<br />
+        <b>@L["Топ:"]</b> @a.Group?.Name &nbsp; <b>@L["Оқу жылы:"]</b> @a.AcademicYear, @L["{0}-семестр", a.Semester]<br />
+        <b>@L["Оқытушы:"]</b> @a.Teacher?.FullName
     </div>
     <table>
-        <thead><tr><th>№</th><th>Студенттің аты-жөні</th><th>РК1</th><th>РК2</th><th>ЖР</th><th>Емтихан</th><th>Қорытынды</th><th>Әріп</th><th>GPA</th></tr></thead>
+        <thead><tr><th>№</th><th>@L["Студенттің аты-жөні"]</th><th>@L["РК1"]</th><th>@L["РК2"]</th><th>@L["ЖР"]</th><th>@L["Емтихан"]</th><th>@L["Қорытынды"]</th><th>@L["Әріп"]</th><th>GPA</th></tr></thead>
         <tbody>
         @for (var i = 0; i < Model.Rows.Count; i++)
         {
@@ -43,8 +43,8 @@
         </tbody>
     </table>
     <div class="sign">
-        <div>Оқытушы: ____________________ / @a.Teacher?.FullName /</div>
-        <div>Күні: @DateTime.Today.ToString("dd.MM.yyyy")</div>
+        <div>@L["Оқытушы:"] ____________________ / @a.Teacher?.FullName /</div>
+        <div>@L["Күні:"] @DateTime.Today.ToString("dd.MM.yyyy")</div>
     </div>
 </body>
 </html>

@@ -26,33 +26,40 @@ public class AvatarStorage : IAvatarStorage
 
     private readonly IWebHostEnvironment _env;
     private readonly ILogger<AvatarStorage> _logger;
+    private readonly Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? _t;
 
-    public AvatarStorage(IWebHostEnvironment env, ILogger<AvatarStorage> logger)
+    public AvatarStorage(IWebHostEnvironment env, ILogger<AvatarStorage> logger, Microsoft.Extensions.Localization.IStringLocalizer<SharedResource>? t = null)
     {
         _env = env;
         _logger = logger;
+        _t = t;
     }
+
+    // Аударма: localizer болмаса (unit-тест), қазақша мәтін форматталып қайтарылады
+    private string Tr(string key, params object[] args)
+        => _t is null ? string.Format(key, args) : _t[key, args].Value;
+
 
     public async Task<string?> ValidateAsync(IFormFile file)
     {
         if (file.Length == 0)
-            return "Файл бос.";
+            return Tr("Файл бос.");
 
         if (file.Length > MaxBytes)
-            return $"Файл өлшемі 2 МБ-тан аспауы керек (жіберілгені: {file.Length / 1024.0 / 1024.0:0.0} МБ).";
+            return Tr("Файл өлшемі 2 МБ-тан аспауы керек (жіберілгені: {0:0.0} МБ).", file.Length / 1024.0 / 1024.0);
 
         var ext = Path.GetExtension(file.FileName);
         if (string.IsNullOrEmpty(ext) || !Allowed.TryGetValue(ext, out var expectedMime))
-            return "Тек .jpg, .jpeg және .png суреттеріне рұқсат етіледі.";
+            return Tr("Тек .jpg, .jpeg және .png суреттеріне рұқсат етіледі.");
 
         if (!IsAcceptedContentType(file.ContentType, expectedMime))
-            return "Файлдың мазмұн түрі (Content-Type) кеңейтіміне сәйкес емес.";
+            return Tr("Файлдың мазмұн түрі (Content-Type) кеңейтіміне сәйкес емес.");
 
         // Кеңейтім мен Content-Type клиенттен келеді, сондықтан файлдың алғашқы байттарын (сигнатурасын) тексереміз
         if (!await HasImageSignatureAsync(file, expectedMime))
         {
             _logger.LogWarning("Сурет сигнатурасы сәйкес емес: {FileName}", file.FileName);
-            return "Файл нақты JPEG немесе PNG суреті емес.";
+            return Tr("Файл нақты JPEG немесе PNG суреті емес.");
         }
 
         return null;
